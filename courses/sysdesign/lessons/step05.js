@@ -92,3 +92,102 @@ window.LESSONS.push({
     { title: 'CAP theorem', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/cap-theorem.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'strong-vs-eventual',
+  step: 5,
+  title: 'Strong vs eventual consistency',
+  summary: 'One comment, three copies on three continents: wait for all of them (120 ms) or answer at once (8 ms) and let them catch up.',
+  nodes: [
+    { id: 'you', label: 'You', sub: 'post a comment', kind: 'user', icon: 'mobile', x: 95, y: 270, w: 150 },
+    { id: 'pri', label: 'Primary', sub: 'Virginia', kind: 'data', icon: 'database', x: 395, y: 270, w: 180 },
+    { id: 'fra', label: 'Frankfurt', sub: 'replica', kind: 'data', icon: 'database', x: 670, y: 95, w: 180 },
+    { id: 'tok', label: 'Tokyo', sub: 'replica', kind: 'data', icon: 'database', x: 670, y: 445, w: 180 },
+    { id: 'friend', label: 'Friend', sub: 'reads in Tokyo', kind: 'user', icon: 'user', x: 860, y: 270, w: 140, appear: 2 },
+  ],
+  edges: [
+    { id: 'w', from: 'you', to: 'pri', label: 'write', bend: -30 },
+    { id: 'ack', from: 'pri', to: 'you', label: 'ack', bend: -30, appear: 1 },
+    { id: 'r1', from: 'pri', to: 'fra', label: 'copy', appear: 1 },
+    { id: 'r2', from: 'pri', to: 'tok', label: 'copy', appear: 1 },
+    { id: 'rd', from: 'friend', to: 'tok', label: 'read', appear: 2 },
+  ],
+  steps: [
+    {
+      title: 'One write, three copies',
+      text: ['You post a comment from your phone. The write goes to the <b>primary</b> database in Virginia, which keeps replicas in Frankfurt and Tokyo so readers there get fast answers.', 'When should the primary tell you "saved"?'],
+      focus: ['you', 'pri', 'w'],
+      flows: [{ edge: 'w', label: 'comment' }],
+      metrics: [{ label: 'Copies', value: '3' }],
+    },
+    {
+      title: 'Strong: wait for every copy',
+      text: ['With <b>strong consistency</b>, the primary sends the comment to both replicas and waits until each one confirms. Only then does it ack you.', 'Crossing oceans twice is slow: your tap takes 120 ms to come back.'],
+      focus: ['pri', 'fra', 'tok', 'you', 'r1', 'r2', 'ack'],
+      flows: [
+        { edge: 'r1', label: 'copy' }, { edge: 'r2', label: 'copy', delay: 0 },
+        { edge: 'r1', label: 'ok', tone: 'good', reverse: true, delay: 1.2 }, { edge: 'r2', tone: 'good', reverse: true, delay: 1.2 },
+        { edge: 'ack', label: 'saved', tone: 'warn', delay: 2.4 },
+      ],
+      subs: { fra: 'has the comment', tok: 'has the comment' },
+      metrics: [{ label: 'Ack time', value: '120 ms', tone: 'warn' }],
+      takeaway: 'Strong: ack only after every copy has the write.',
+    },
+    {
+      title: 'The payoff: nobody reads old data',
+      text: ['Your friend in Tokyo opens the post right away. Tokyo already has the comment, because the ack waited for it. Every reader, anywhere, sees the latest write.'],
+      focus: ['friend', 'tok', 'rd'],
+      flows: [{ edge: 'rd', label: 'read' }, { edge: 'rd', label: 'comment', tone: 'good', reverse: true, delay: 1.0 }],
+      states: { friend: 'good' },
+      metrics: [{ label: 'Ack time', value: '120 ms', tone: 'warn' }, { label: 'Stale reads', value: '0', tone: 'good' }],
+    },
+    {
+      title: 'Eventual: ack now, copy later',
+      text: ['With <b>eventual consistency</b>, the primary saves locally and acks you at once. The copies to Frankfurt and Tokyo travel afterwards, in the background.', 'Your tap comes back in 8 ms.'],
+      focus: ['you', 'pri', 'fra', 'tok', 'ack', 'r1', 'r2'],
+      flows: [
+        { edge: 'ack', label: 'saved', tone: 'good' },
+        { edge: 'r1', label: 'copy', tone: 'info', delay: 1.0 }, { edge: 'r2', label: 'copy', tone: 'info', delay: 1.0 },
+      ],
+      subs: { fra: 'catching up', tok: 'catching up' },
+      states: { you: 'good' },
+      metrics: [{ label: 'Ack time', value: '8 ms', tone: 'good' }],
+    },
+    {
+      title: 'The cost: a short stale window',
+      text: ['If your friend reads Tokyo during the ~300 ms before the copy lands, the comment is not there yet. A moment later it is. Copies agree <b>eventually</b>, not instantly.'],
+      focus: ['friend', 'tok', 'rd'],
+      flows: [{ edge: 'rd', label: 'read' }, { edge: 'rd', label: 'no comment', tone: 'bad', reverse: true, delay: 1.0 }],
+      states: { friend: 'bad', tok: 'warn' },
+      metrics: [{ label: 'Ack time', value: '8 ms', tone: 'good' }, { label: 'Replication lag', value: '~300 ms', tone: 'warn' }],
+      takeaway: 'Eventual: fast acks, but readers may briefly see old data.',
+    },
+    {
+      title: 'Middle ground: read your own writes',
+      text: ['The stale read that annoys people most is their own: "I posted it, where did it go?" <b>Read-your-writes</b> sends your reads to the primary for a few seconds after you write, so you always see your comment.', 'Friends may still lag by a moment, and nobody notices.'],
+      focus: ['you', 'pri', 'w', 'ack'],
+      flows: [{ edge: 'w', label: 'read' }, { edge: 'ack', label: 'your comment', tone: 'good', delay: 1.0 }],
+      labels: { w: 'read', ack: 'fresh' },
+      states: { you: 'good' },
+      metrics: [{ label: 'Ack time', value: '8 ms', tone: 'good' }, { label: 'Your reads', value: 'always fresh', tone: 'good' }],
+      takeaway: 'Pick the weakest guarantee that users will not notice.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A shop shows "3 left in stock" from an eventually consistent replica. What is the risk?',
+      options: ['Writes become slower', 'The number may be a few hundred milliseconds old', 'The replica will lose the data', 'Readers see errors instead of a number'],
+      answer: 1,
+      why: 'Eventual consistency trades freshness for speed: reads can be briefly stale, but they still answer.',
+    },
+    {
+      q: 'A user edits their profile, refreshes, and sees the old name. Which guarantee fixes this with the least cost?',
+      options: ['Strong consistency for every read and write', 'Read-your-writes for that user', 'Turning off replication', 'A longer cache TTL'],
+      answer: 1,
+      why: 'Only the writer needs to see the change right away, so route their reads to an up-to-date copy and keep the rest fast.',
+    },
+  ],
+  readMore: [
+    { title: 'Consistency models', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/consistency-models.md' },
+  ],
+});
