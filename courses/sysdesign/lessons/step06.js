@@ -81,3 +81,83 @@ window.LESSONS.push({
     { title: 'Message queues', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/message-queues.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'backpressure',
+  step: 6,
+  title: 'Backpressure',
+  summary: 'Catalog importers push 3,000 items/s into a queue drained at 1,000/s; a 100k limit and a "429 retry later" keep the broker alive.',
+  nodes: [
+    { id: 'imp', label: 'Catalog importers', sub: 'sending 3,000 items/s', kind: 'client', icon: 'file', x: 125, y: 110, w: 210 },
+    { id: 'api', label: 'Ingest API', sub: 'accepts items', kind: 'service', icon: 'api', x: 125, y: 370, w: 190 },
+    { id: 'q', label: 'Queue broker', sub: 'RAM 16 GB', kind: 'data', icon: 'queue', x: 490, y: 370, w: 190 },
+    { id: 'wk', label: 'Workers', sub: '1,000 items/s', kind: 'service', icon: 'server', x: 835, y: 370, w: 170 },
+    { id: 'lim', label: 'Limit: 100,000 items', sub: 'full → refuse new work', kind: 'note', x: 490, y: 170, w: 240, appear: 2 },
+  ],
+  edges: [
+    { id: 'i-a', from: 'imp', to: 'api', label: 'items' },
+    { id: 'a-q', from: 'api', to: 'q', label: 'enqueue' },
+    { id: 'q-w', from: 'q', to: 'wk', label: 'pull' },
+  ],
+  steps: [
+    {
+      title: 'Producers outrun consumers',
+      text: ['Every night, partner shops upload their catalogs: 3,000 items per second. The workers that resize photos and index items manage 1,000/s.', 'The queue absorbs the difference, 2,000 more items every second, and it keeps growing.'],
+      focus: ['imp', 'api', 'q', 'wk', 'i-a', 'a-q', 'q-w'],
+      flows: [{ edge: 'i-a', label: '3,000/s', tone: 'warn', count: 3 }, { edge: 'a-q', tone: 'warn', count: 3, delay: 0.5 }, { edge: 'q-w', label: '1,000/s', tone: 'good', duration: 2.0, delay: 1.0 }],
+      states: { q: 'warn' },
+      subs: { q: '2M waiting · growing' },
+      metrics: [{ label: 'In', value: '3,000/s', tone: 'warn' }, { label: 'Out', value: '1,000/s' }, { label: 'Queue', value: '+2,000/s', tone: 'warn' }],
+    },
+    {
+      title: 'An unbounded queue only delays the crash',
+      text: ['Each item takes 2 KB. After about an hour, 8 million waiting items fill all 16 GB of the broker\'s memory and it crashes, losing everything it held.', 'A queue with <b>no limit</b> does not remove overload; it hides it until it explodes.'],
+      focus: ['q', 'a-q'],
+      flows: [{ edge: 'a-q', label: 'item', tone: 'bad', count: 2 }],
+      states: { q: 'bad', wk: 'bad' },
+      subs: { q: 'out of memory · down' },
+      metrics: [{ label: 'RAM used', value: '16 / 16 GB', tone: 'bad' }, { label: 'Items lost', value: '8M', tone: 'bad' }],
+      takeaway: 'Every queue needs a size limit.',
+    },
+    {
+      title: 'Give the queue a limit',
+      text: ['Cap the queue at 100,000 items, about 200 MB. That is 100 seconds of work for the workers: enough to smooth a burst, small enough to never threaten memory.'],
+      focus: ['q', 'lim'],
+      states: { q: 'good' },
+      subs: { q: 'max 100,000 items' },
+      metrics: [{ label: 'Limit', value: '100,000', tone: 'info' }, { label: 'Memory', value: '~200 MB', tone: 'good' }],
+    },
+    {
+      title: 'Full? Say "not now"',
+      text: ['Fifty seconds into the upload, the queue is full. Instead of accepting more, the API answers <code>429 Too Many Requests</code> with a hint to retry later. That push-back against the sender is called <b>backpressure</b>.'],
+      focus: ['imp', 'api', 'q', 'i-a', 'lim'],
+      flows: [{ edge: 'i-a', label: 'item', tone: 'warn', count: 2 }, { edge: 'i-a', label: '429', tone: 'bad', reverse: true, delay: 1.0, count: 2 }],
+      states: { api: 'warn', q: 'warn' },
+      subs: { q: 'full · 100,000' },
+      callout: { node: 'api', text: '429 Too Many Requests, retry in 5 s', below: true },
+      metrics: [{ label: 'Queue', value: '100k / 100k', tone: 'warn' }, { label: 'Rejected', value: '2,000/s', tone: 'warn' }],
+    },
+    {
+      title: 'Producers slow down, nothing breaks',
+      text: ['The importers wait 5 seconds and retry, so their real rate drops to what the workers can take. The upload finishes later, but every item arrives and the broker stays healthy.'],
+      focus: ['imp', 'api', 'q', 'wk', 'i-a', 'a-q', 'q-w'],
+      flows: [{ edge: 'i-a', label: '1,000/s', tone: 'good' }, { edge: 'a-q', tone: 'good', delay: 0.5 }, { edge: 'q-w', label: '1,000/s', tone: 'good', delay: 1.0, duration: 2.0 }],
+      states: { imp: 'good', api: 'good', q: 'good', wk: 'good' },
+      subs: { imp: 'slowed to 1,000/s', q: 'steady' },
+      metrics: [{ label: 'In', value: '1,000/s', tone: 'good' }, { label: 'Out', value: '1,000/s', tone: 'good' }, { label: 'Items lost', value: '0', tone: 'good' }],
+      takeaway: 'Backpressure moves the wait back to whoever can afford it: the sender.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Your log pipeline\'s queue keeps growing during peak hours and the broker crashed twice. What fixes the root cause?',
+      options: ['Give the broker twice the memory', 'Bound the queue and make producers slow down or drop low-value logs when it is full', 'Restart the broker every hour', 'Add a second unbounded queue in front'],
+      answer: 1,
+      why: 'More memory only buys time. A limit plus a signal back to producers keeps input matched to what consumers can process.',
+    },
+  ],
+  readMore: [
+    { title: 'Backpressure', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/backpressure.md' },
+    { title: 'Message queues', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/message-queues.md' },
+  ],
+});
