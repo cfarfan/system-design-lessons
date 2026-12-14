@@ -257,3 +257,121 @@ window.LESSONS.push({
     { title: 'Load balancing', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/load-balancing.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'api-gateway',
+  step: 2,
+  title: 'One front door: the API gateway',
+  summary: 'A mobile app calls three services; an API gateway checks logins, limits abuse and routes each call in one place, so the services stay simple.',
+  nodes: [
+    { id: 'app', label: 'Mobile app', sub: 'one of 2M phones', kind: 'client', icon: 'mobile', x: 110, y: 270, w: 160 },
+    { id: 'gw', label: 'API gateway', sub: 'api.shop.com', kind: 'infra', tag: 'gateway', icon: 'shield', x: 440, y: 270, w: 180, appear: 1 },
+    { id: 'users', label: 'Users service', sub: 'auth · limits · logic', kind: 'service', icon: 'user', x: 790, y: 90, w: 210 },
+    { id: 'orders', label: 'Orders service', sub: 'auth · limits · logic', kind: 'service', icon: 'receipt', x: 790, y: 270, w: 210 },
+    { id: 'pay', label: 'Payments service', sub: 'auth · limits · logic', kind: 'service', icon: 'card', x: 790, y: 450, w: 210 },
+  ],
+  edges: [
+    { id: 'a-u', from: 'app', to: 'users', hide: 1 },
+    { id: 'a-o', from: 'app', to: 'orders', hide: 1 },
+    { id: 'a-p', from: 'app', to: 'pay', hide: 1 },
+    { id: 'a-g', from: 'app', to: 'gw', label: 'HTTPS', appear: 1 },
+    { id: 'g-u', from: 'gw', to: 'users', label: '/users', appear: 1 },
+    { id: 'g-o', from: 'gw', to: 'orders', label: '/orders', appear: 1 },
+    { id: 'g-p', from: 'gw', to: 'pay', label: '/payments', appear: 1 },
+  ],
+  steps: [
+    {
+      title: 'Three services, three front doors',
+      text: [
+        'A shopping app talks to three backend services. Each is open to the internet, so each must check logins, block abusers and log calls.',
+        'That is the same <b>cross-cutting</b> code written three times, in three slightly different ways.',
+      ],
+      focus: ['app', 'users', 'orders', 'pay', 'a-u', 'a-o', 'a-p'],
+      flows: [
+        { edge: 'a-u', label: 'call' },
+        { edge: 'a-o', label: 'call', delay: 0.4 },
+        { edge: 'a-p', label: 'call', delay: 0.8 },
+      ],
+      states: { users: 'warn', orders: 'warn', pay: 'warn' },
+      metrics: [{ label: 'Copies of auth code', value: '3', tone: 'bad' }, { label: 'Public addresses', value: '3', tone: 'warn' }],
+    },
+    {
+      title: 'Put one door in front',
+      text: [
+        'An <b>API gateway</b> becomes the only public address. Every call from the app goes through it first.',
+        'The services move behind it, into the private network, and keep only their own business logic.',
+      ],
+      focus: ['app', 'gw', 'a-g', 'g-o', 'orders'],
+      flows: [{ edge: 'a-g', label: 'GET /orders' }, { edge: 'g-o', label: 'GET /orders', tone: 'good', delay: 0.9 }],
+      subs: { users: 'logic only', orders: 'logic only', pay: 'logic only' },
+      metrics: [{ label: 'Copies of auth code', value: '1', tone: 'good' }, { label: 'Public addresses', value: '1', tone: 'good' }],
+    },
+    {
+      title: 'Check the login once',
+      text: [
+        'A call arrives with an expired token. The gateway checks it and answers "401" immediately: this is <b>authentication</b> at the edge.',
+        'The orders service never sees the bad call and never needs its own login code.',
+      ],
+      focus: ['app', 'gw', 'a-g'],
+      flows: [
+        { edge: 'a-g', label: 'old token', tone: 'bad' },
+        { edge: 'a-g', label: '401', reverse: true, tone: 'bad', delay: 1.8 },
+      ],
+      states: { gw: 'good' },
+      callout: { node: 'gw', text: '401: token expired', below: false },
+    },
+    {
+      title: 'Limit how fast one client can call',
+      text: [
+        'A buggy app version retries in a loop, 500 calls a minute. The gateway allows 100 per minute per user and turns the rest away. That is a <b>rate limit</b>.',
+        'The services stay calm no matter what one client does.',
+      ],
+      focus: ['app', 'gw', 'a-g', 'g-p', 'pay'],
+      flows: [
+        { edge: 'a-g', label: 'call #101', tone: 'bad', count: 3 },
+        { edge: 'a-g', label: '429', reverse: true, tone: 'warn', delay: 1.8 },
+        { edge: 'g-p', label: 'call #7', tone: 'good', delay: 0.4 },
+      ],
+      states: { gw: 'good', pay: 'good' },
+      callout: { node: 'gw', text: '429: over 100 calls/min', below: false },
+      metrics: [{ label: 'Limit', value: '100 / min', tone: 'info' }, { label: 'Calls blocked', value: '400 / min', tone: 'good' }],
+    },
+    {
+      title: 'Route each path to its service',
+      text: [
+        'Valid calls are forwarded by path: <code>/users</code>, <code>/orders</code>, <code>/payments</code>. This <b>routing</b> table lives in one place, so you can split or move a service without changing the app.',
+      ],
+      focus: ['app', 'gw', 'users', 'orders', 'pay', 'a-g', 'g-u', 'g-o', 'g-p'],
+      flows: [
+        { edge: 'a-g', label: 'calls', count: 3 },
+        { edge: 'g-u', tone: 'good', delay: 0.9 },
+        { edge: 'g-o', tone: 'good', delay: 1.2 },
+        { edge: 'g-p', tone: 'good', delay: 1.5 },
+      ],
+      states: { gw: 'good', users: 'good', orders: 'good', pay: 'good' },
+      takeaway: 'One front door does auth, limits and routing once; services keep only their own logic.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Your team adds a fourth service, "reviews". With an API gateway in place, what must change in the mobile app?',
+      options: [
+        'It needs the new service\'s address and its own login flow',
+        'Nothing new: it calls /reviews on the same gateway address',
+        'It must be rewritten to talk to four servers',
+      ],
+      answer: 1,
+      why: 'Clients only know the gateway; adding a route there exposes the new service without new addresses or auth code in the app.',
+    },
+    {
+      q: 'Which job does NOT belong in an API gateway?',
+      options: ['Checking access tokens', 'Rate limiting per user', 'Routing /orders to the orders service', 'Calculating an order\'s tax'],
+      answer: 3,
+      why: 'Gateways handle cross-cutting concerns; business rules like tax stay in the service that owns them.',
+    },
+  ],
+  readMore: [
+    { title: 'API gateway', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/api-gateway.md' },
+    { title: 'Proxies', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/proxies.md' },
+  ],
+});
