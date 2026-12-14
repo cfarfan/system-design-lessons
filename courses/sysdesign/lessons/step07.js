@@ -193,3 +193,86 @@ window.LESSONS.push({
     { title: 'Circuit breaker', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/circuit-breaker.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'idempotency-keys',
+  step: 7,
+  title: 'Idempotency keys make retries safe',
+  summary: 'A $49 charge succeeds but the reply is lost; the app retries, and a key makes sure the card is charged once.',
+  nodes: [
+    { id: 'app', label: 'Shopping app', sub: 'on a train', kind: 'client', icon: 'mobile', x: 120, y: 230, w: 180 },
+    { id: 'api', label: 'Payments API', sub: 'your server', kind: 'service', icon: 'api', x: 470, y: 230, w: 190 },
+    { id: 'card', label: 'Card network', sub: 'moves the money', kind: 'external', icon: 'card', x: 820, y: 230, w: 180 },
+    { id: 'ks', label: 'Key store', sub: 'key → saved result', kind: 'data', icon: 'key', x: 470, y: 455, w: 190, appear: 2 },
+    { id: 'rule', label: 'Same key → same answer', sub: 'keys kept for 24 h', kind: 'note', x: 820, y: 455, w: 220, appear: 4 },
+  ],
+  edges: [
+    { id: 'a-p', from: 'app', to: 'api', label: 'pay $49' },
+    { id: 'p-c', from: 'api', to: 'card', label: 'charge' },
+    { id: 'p-k', from: 'api', to: 'ks', label: 'key?', appear: 2 },
+  ],
+  steps: [
+    {
+      title: 'The charge works, the reply gets lost',
+      text: ['You tap "Pay $49" on a train. The server charges the card successfully, but the train enters a tunnel and the reply never reaches your phone. The app only sees a <b>timeout</b>.', 'Did it pay or not? The app cannot tell.'],
+      focus: ['app', 'api', 'card', 'a-p', 'p-c'],
+      flows: [{ edge: 'a-p', label: '$49' }, { edge: 'p-c', label: 'charge', delay: 0.6 }, { edge: 'p-c', label: 'ok', tone: 'good', reverse: true, delay: 1.4 }, { edge: 'a-p', label: 'lost', tone: 'bad', reverse: true, delay: 2.2 }],
+      states: { card: 'good' },
+      callout: { node: 'app', text: 'Request timed out. Try again?', below: true },
+      metrics: [{ label: 'Charged', value: '$49', tone: 'info' }],
+    },
+    {
+      title: 'A blind retry charges twice',
+      text: ['The app does the sensible thing and retries. The server sees what looks like a brand-new payment and charges the card again. The customer pays $98 for one order and calls support.'],
+      focus: ['app', 'api', 'card', 'a-p', 'p-c'],
+      flows: [{ edge: 'a-p', label: 'retry $49', tone: 'warn' }, { edge: 'p-c', label: 'charge', tone: 'bad', delay: 0.6 }],
+      states: { card: 'bad', app: 'bad' },
+      metrics: [{ label: 'Charged', value: '$98', tone: 'bad' }],
+      takeaway: 'Networks fail after the work is done, so retries are unavoidable.',
+    },
+    {
+      title: 'Send a key with the request',
+      text: ['Fix it: when you tap Pay, the app makes one random <b>idempotency key</b> for this purchase and sends it with every attempt. The server looks the key up first. New key: charge the card and save the result under that key.'],
+      focus: ['app', 'api', 'ks', 'card', 'a-p', 'p-k', 'p-c'],
+      flows: [{ edge: 'a-p', label: 'key 7f3a' }, { edge: 'p-k', label: 'new?', tone: 'info', delay: 0.6 }, { edge: 'p-c', label: 'charge', tone: 'good', delay: 1.2 }, { edge: 'p-k', label: 'save', tone: 'good', delay: 1.8 }],
+      states: { card: 'good' },
+      subs: { ks: '7f3a → charged $49' },
+      callout: { node: 'app', text: 'Idempotency-Key: 7f3a…', below: true },
+      metrics: [{ label: 'Charged', value: '$49', tone: 'good' }],
+    },
+    {
+      title: 'The retry finds the key',
+      text: ['The reply is lost again, so the app retries with the same key. The server finds 7f3a in the store and returns the saved answer. It never calls the card network, so the customer still pays $49 once.'],
+      focus: ['app', 'api', 'ks', 'a-p', 'p-k'],
+      flows: [{ edge: 'a-p', label: 'retry 7f3a', tone: 'warn' }, { edge: 'p-k', label: 'lookup', tone: 'info', delay: 0.6 }, { edge: 'p-k', label: 'found', tone: 'good', reverse: true, delay: 1.2 }, { edge: 'a-p', label: 'paid $49', tone: 'good', reverse: true, delay: 1.8 }],
+      states: { app: 'good', ks: 'good' },
+      metrics: [{ label: 'Charged', value: '$49', tone: 'good' }, { label: 'Card calls', value: '1', tone: 'good' }],
+      takeaway: 'Same key, same result: a retry becomes a harmless replay.',
+    },
+    {
+      title: 'Retry freely',
+      text: ['Now the app can retry as often as it likes. Keys live for 24 hours, long enough for any retry. An operation that gives the same result no matter how many times it runs is <b>idempotent</b>.'],
+      focus: ['app', 'api', 'ks', 'card', 'rule', 'a-p'],
+      flows: [{ edge: 'a-p', label: 'retry', tone: 'warn', count: 3 }, { edge: 'a-p', label: 'paid $49', tone: 'good', reverse: true, delay: 1.0, count: 3 }],
+      states: { app: 'good', api: 'good', card: 'good' },
+      metrics: [{ label: 'Retries', value: '3', tone: 'info' }, { label: 'Charged', value: '$49', tone: 'good' }],
+    },
+  ],
+  quiz: [
+    {
+      q: 'Where should the idempotency key be created?',
+      options: ['On the server, for each request it receives', 'On the client, once per user action, reused on every retry', 'On the client, new for every retry', 'By the card network'],
+      answer: 1,
+      why: 'The key must identify the intent ("this purchase"), so the client creates it once and sends the same one on every retry.',
+    },
+    {
+      q: 'Which request is already idempotent without any key?',
+      options: ['POST /charge amount=49', 'PUT /users/42/email = "a@b.com"', 'POST /orders', 'POST /counter/increment'],
+      answer: 1,
+      why: 'Setting a value to the same thing twice leaves the same state. Creating, charging or incrementing changes state on every call.',
+    },
+  ],
+  readMore: [
+    { title: 'Idempotency', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/idempotency.md' },
+  ],
+});
