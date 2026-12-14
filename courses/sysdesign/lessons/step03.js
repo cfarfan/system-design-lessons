@@ -112,3 +112,118 @@ window.LESSONS.push({
     { title: 'Database indexing', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/database-indexing.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'leader-follower',
+  step: 3,
+  title: 'Leader, followers and replication lag',
+  summary: 'Writes go to one leader and reads to copies that trail 200 ms behind, so a user who just edited their profile can read the old one.',
+  nodes: [
+    { id: 'user', label: 'Maya', sub: 'edits her profile', kind: 'user', icon: 'user', x: 100, y: 270, w: 160 },
+    { id: 'leader', label: 'Leader', sub: 'takes every write', kind: 'data', icon: 'database', x: 460, y: 270, w: 200 },
+    { id: 'f1', label: 'Follower 1', sub: 'read copy', kind: 'data', icon: 'database', x: 810, y: 100, w: 200, appear: 1 },
+    { id: 'f2', label: 'Follower 2', sub: 'read copy', kind: 'data', icon: 'database', x: 810, y: 440, w: 200, appear: 1 },
+  ],
+  edges: [
+    { id: 'u-l', from: 'user', to: 'leader', label: 'write' },
+    { id: 'l-f1', from: 'leader', to: 'f1', label: 'replicate', dashed: true, appear: 1 },
+    { id: 'l-f2', from: 'leader', to: 'f2', label: 'replicate', dashed: true, appear: 1 },
+    { id: 'u-f1', from: 'user', to: 'f1', label: 'read', appear: 1 },
+    { id: 'u-f2', from: 'user', to: 'f2', label: 'read', appear: 1 },
+  ],
+  steps: [
+    {
+      title: 'One leader takes all the writes',
+      text: [
+        'A social app keeps its profiles in one database, the <b>leader</b>. Every change, like Maya\'s new bio, is written there.',
+        'But 95% of traffic is reads, and one machine cannot serve them all.',
+      ],
+      focus: ['user', 'leader', 'u-l'],
+      flows: [{ edge: 'u-l', label: 'new bio' }],
+      metrics: [{ label: 'Reads', value: '95%', tone: 'warn' }, { label: 'Writes', value: '5%', tone: 'info' }],
+    },
+    {
+      title: 'Followers copy the leader and serve reads',
+      text: [
+        'Add two <b>followers</b>: each receives a stream of the leader\'s changes and applies them to its own copy.',
+        'Reads are spread over the followers, so read capacity grows with every copy you add.',
+      ],
+      focus: ['leader', 'f1', 'f2', 'l-f1', 'l-f2', 'user', 'u-f1', 'u-f2'],
+      flows: [
+        { edge: 'l-f1', label: 'changes' },
+        { edge: 'l-f2', label: 'changes', delay: 0.3 },
+        { edge: 'u-f1', label: 'read', tone: 'good', delay: 0.9 },
+        { edge: 'u-f2', label: 'read', tone: 'good', delay: 1.2 },
+      ],
+      states: { f1: 'good', f2: 'good' },
+      metrics: [{ label: 'Read copies', value: '2', tone: 'good' }],
+    },
+    {
+      title: 'Copies arrive a little late',
+      text: [
+        'Copying takes time: the change crosses the network and waits in line. Follower 1 is 200 ms behind the leader.',
+        'That delay is <b>replication lag</b>. Usually small, it grows when a follower is busy or far away.',
+      ],
+      focus: ['leader', 'f1', 'l-f1'],
+      flows: [{ edge: 'l-f1', label: 'new bio', tone: 'warn', duration: 3 }],
+      subs: { f1: '200 ms behind' },
+      states: { f1: 'warn' },
+      metrics: [{ label: 'Lag', value: '200 ms', tone: 'warn' }],
+    },
+    {
+      title: 'Maya reads her old profile',
+      text: [
+        'Maya saves her new bio and the page reloads at once. The reload is a read, sent to follower 1, which has not received the change yet.',
+        'She sees her old bio. This breaks <b>read-your-writes</b>: you should always see your own changes.',
+      ],
+      focus: ['user', 'leader', 'f1', 'u-l', 'u-f1', 'l-f1'],
+      flows: [
+        { edge: 'u-l', label: 'new bio' },
+        { edge: 'u-f1', label: 'reload', delay: 0.5 },
+        { edge: 'u-f1', label: 'old bio', reverse: true, tone: 'bad', delay: 1.6 },
+        { edge: 'l-f1', label: 'new bio', tone: 'warn', delay: 0.6, duration: 3 },
+      ],
+      states: { user: 'bad', f1: 'warn' },
+      callout: { node: 'user', text: '"Where did my new bio go?"', below: true },
+    },
+    {
+      title: 'Fix: read your own data from the leader',
+      text: [
+        'For a few seconds after Maya writes, the app sends her own profile reads to the leader, which always has the latest data.',
+        'Everyone else keeps reading from followers. This <b>read-from-leader</b> rule fixes the bug while followers still carry most of the load.',
+      ],
+      focus: ['user', 'leader', 'u-l', 'f2', 'u-f2'],
+      flows: [
+        { edge: 'u-l', label: 'new bio' },
+        { edge: 'u-l', label: 'reload', delay: 0.8 },
+        { edge: 'u-l', label: 'new bio', reverse: true, tone: 'good', delay: 2.4 },
+        { edge: 'u-f2', label: 'others', tone: 'good', delay: 0.3 },
+      ],
+      labels: { 'u-l': 'write + own reads' },
+      states: { user: 'good', leader: 'good' },
+      metrics: [{ label: 'Own reads', value: 'leader', tone: 'good' }, { label: 'Other reads', value: 'followers', tone: 'good' }],
+      takeaway: 'Followers scale reads but lag; send a user\'s own fresh reads to the leader.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A user posts a comment and refreshes; the comment is missing, then appears a second later. What is the most likely cause?',
+      options: ['The write failed and was retried', 'The refresh read from a follower that had not caught up yet', 'The cache TTL is too long', 'The load balancer dropped the request'],
+      answer: 1,
+      why: 'Replication lag: the read hit a follower before the leader\'s change reached it.',
+    },
+    {
+      q: 'Why not send all reads to the leader to avoid lag?',
+      options: [
+        'The leader cannot answer reads',
+        'Then followers would add no read capacity and the leader would be overloaded',
+        'Leader reads are always stale',
+      ],
+      answer: 1,
+      why: 'Followers exist to share the read load; route only the reads that must be fresh to the leader.',
+    },
+  ],
+  readMore: [
+    { title: 'Replication', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/replication.md' },
+  ],
+});
