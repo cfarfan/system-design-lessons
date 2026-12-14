@@ -1,1 +1,88 @@
 // Step 10: Push to Clients
+
+window.LESSONS.push({
+  id: 'polling-vs-push',
+  step: 10,
+  title: 'Polling, long polling, WebSockets',
+  summary: 'A chat app must show Ben\'s message on Ana\'s phone; compare asking every 2 s, waiting on the line, and keeping a socket open.',
+  nodes: [
+    { id: 'ana', label: 'Ana\'s phone', sub: 'chat open', kind: 'client', icon: 'mobile', x: 120, y: 270, w: 180 },
+    { id: 'srv', label: 'Chat server', sub: 'holds new messages', kind: 'service', icon: 'server', x: 500, y: 270, w: 210 },
+    { id: 'ben', label: 'Ben', sub: 'writes "on my way"', kind: 'user', icon: 'user', x: 840, y: 270, w: 200 },
+    { id: 'pick', label: 'Which one?', sub: 'rare updates: poll · feeds: SSE · chat: WebSocket', kind: 'note', x: 500, y: 465, w: 420, appear: 5 },
+  ],
+  edges: [
+    { id: 'b-s', from: 'ben', to: 'srv', label: 'send' },
+    { id: 'ask', from: 'ana', to: 'srv', label: 'any news?', bend: -70, appear: 1, hide: 3 },
+    { id: 'ans', from: 'srv', to: 'ana', label: 'nothing', bend: -70, appear: 1, hide: 3 },
+    { id: 'ws', from: 'ana', to: 'srv', label: 'WebSocket', both: true, appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'The server knows, the phone does not',
+      text: ['Ben sends Ana "on my way". The message reaches the chat server. Ana\'s phone has no idea yet.', 'Plain HTTP only lets the client ask. So how does news travel from server to client? That is the <b>push</b> problem.'],
+      focus: ['ben', 'srv', 'b-s'],
+      flows: [{ edge: 'b-s', label: 'msg', tone: 'info' }],
+      metrics: [{ label: 'Users online', value: '1M', tone: 'info' }],
+    },
+    {
+      title: 'Polling: ask every 2 seconds',
+      text: ['With <b>polling</b>, the phone asks "anything new?" every 2 s. Almost every answer is "nothing".', 'That is 30 requests a minute per user, each with full HTTP headers, and a message still waits up to 2 s to be seen.'],
+      focus: ['ana', 'srv', 'ask', 'ans'],
+      flows: [{ edge: 'ask', label: 'GET', count: 3 }, { edge: 'ans', label: 'empty', tone: 'warn', delay: 0.8, count: 3 }],
+      states: { srv: 'warn' },
+      metrics: [{ label: 'Requests / min', value: '30', tone: 'bad' }, { label: 'Empty', value: '29 of 30', tone: 'bad' }, { label: 'Delay', value: '≤ 2 s', tone: 'warn' }],
+      takeaway: 'Polling is simple and wasteful.',
+    },
+    {
+      title: 'Long polling: ask, then wait',
+      text: ['With <b>long polling</b>, the server holds the request open until a message arrives or 30 s pass. Ben\'s message goes out at once, then the phone asks again.', 'Far fewer empty answers, but every message still costs a new request.'],
+      focus: ['ana', 'srv', 'ben', 'ask', 'ans', 'b-s'],
+      flows: [{ edge: 'ask', label: 'GET (held)' }, { edge: 'b-s', label: 'msg', tone: 'info', delay: 1 }, { edge: 'ans', label: 'msg', tone: 'good', delay: 2 }],
+      labels: { ask: 'held ≤ 30 s', ans: 'msg' },
+      states: { srv: 'pulse' },
+      metrics: [{ label: 'Requests / min', value: '≈ 2', tone: 'warn' }, { label: 'Delay', value: '≈ 0 s', tone: 'good' }],
+    },
+    {
+      title: 'WebSocket: one line, kept open',
+      text: ['A <b>WebSocket</b> upgrades one HTTP connection into a two-way channel that stays open. Either side can send a small frame at any time.', 'Ben\'s message is pushed to Ana the moment it arrives, with no request at all.'],
+      focus: ['ana', 'srv', 'ben', 'ws', 'b-s'],
+      flows: [{ edge: 'b-s', label: 'msg', tone: 'info' }, { edge: 'ws', label: 'on my way', tone: 'good', reverse: true, delay: 1 }],
+      states: { ana: 'good' },
+      metrics: [{ label: 'Requests / min', value: '0', tone: 'good' }, { label: 'Connections', value: '1', tone: 'info' }, { label: 'Delay', value: '< 100 ms', tone: 'good' }],
+      takeaway: 'Push means the connection is already there.',
+    },
+    {
+      title: 'The cost moves to open connections',
+      text: ['Nothing is free: 1M users online means 1M open sockets. Each one holds memory on a server, and those servers must survive deploys and reconnect storms.', 'Teams run dedicated <b>connection gateways</b>, about 50k sockets per box.'],
+      focus: ['srv', 'ws'],
+      states: { srv: 'warn' },
+      flows: [{ edge: 'ws', label: 'ping', tone: 'info', count: 2 }],
+      subs: { srv: '1M sockets, 20 boxes' },
+      metrics: [{ label: 'Open sockets', value: '1M', tone: 'warn' }, { label: 'Gateway boxes', value: '20', tone: 'info' }],
+    },
+    {
+      title: 'Pick by how often news happens',
+      text: ['Updates every few minutes: polling is fine. Server-to-client only, like a live score: <b>Server-Sent Events</b> (SSE) over plain HTTP. Two-way and chatty, like chat or games: WebSocket.', 'Long polling remains the fallback when nothing else gets through.'],
+      focus: ['pick', 'ana', 'srv', 'ws'],
+      flows: [{ edge: 'ws', label: 'typing…', tone: 'info' }, { edge: 'ws', label: 'seen', tone: 'good', reverse: true, delay: 0.9 }],
+      states: { ana: 'good', srv: 'good' },
+      takeaway: 'Match the channel to the traffic, not to fashion.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A stock dashboard shows prices that change every second; users never send anything back. Which channel fits best?',
+      options: ['Polling every 30 s', 'Server-Sent Events', 'A WebSocket per tab plus polling as backup', 'Email notifications'],
+      answer: 1,
+      why: 'Updates flow one way, from server to client. SSE streams them over plain HTTP, simpler than a two-way socket.',
+    },
+    {
+      q: '100,000 users poll every 2 s. Roughly how many requests per second hit the servers?',
+      options: ['2,000', '50,000', '200,000', '100,000'],
+      answer: 1,
+      why: 'Each user sends 0.5 requests a second, so 100,000 × 0.5 = 50,000 per second, most of them empty.',
+    },
+  ],
+  readMore: [{ title: 'Long polling, WebSockets and SSE', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/long-polling-websockets-sse.md' }],
+});
