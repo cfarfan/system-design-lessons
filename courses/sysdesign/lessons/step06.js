@@ -1,1 +1,83 @@
 // Step 6: Queues & Streams
+window.LESSONS.push({
+  id: 'queue-spike',
+  step: 6,
+  title: 'A queue absorbs the spike',
+  summary: 'On Black Friday 5,000 orders/s hit workers that handle 1,000/s; a queue turns the overload into a short wait.',
+  nodes: [
+    { id: 'shop', label: 'Shoppers', sub: 'Black Friday', kind: 'user', icon: 'cart', x: 115, y: 110, w: 170 },
+    { id: 'api', label: 'Checkout API', sub: 'takes orders', kind: 'service', icon: 'api', x: 115, y: 340, w: 170 },
+    { id: 'q', label: 'Order queue', sub: 'empty', kind: 'data', icon: 'queue', x: 490, y: 340, w: 180, appear: 1 },
+    { id: 'wk', label: 'Workers', sub: '1,000 orders/s', kind: 'service', icon: 'server', x: 850, y: 340, w: 170 },
+  ],
+  edges: [
+    { id: 's-a', from: 'shop', to: 'api', label: 'checkout' },
+    { id: 'a-w', from: 'api', to: 'wk', label: 'call and wait', bend: -110, hide: 1 },
+    { id: 'a-q', from: 'api', to: 'q', label: 'enqueue', appear: 1 },
+    { id: 'q-w', from: 'q', to: 'wk', label: 'pull', appear: 2 },
+  ],
+  steps: [
+    {
+      title: 'The spike: 5× more orders than workers can take',
+      text: ['At midnight on Black Friday, shoppers send 5,000 orders per second. The workers that charge cards and reserve stock handle 1,000/s.', 'If the API calls them directly and waits, 4 of every 5 requests time out and the shopper sees an error.'],
+      focus: ['shop', 'api', 'wk', 's-a', 'a-w'],
+      flows: [{ edge: 's-a', label: 'order', count: 3 }, { edge: 'a-w', label: 'order', count: 3, delay: 0.5 }, { edge: 's-a', label: 'timeout', tone: 'bad', reverse: true, delay: 2.0 }],
+      states: { wk: 'bad' },
+      metrics: [{ label: 'Incoming', value: '5,000/s', tone: 'warn' }, { label: 'Capacity', value: '1,000/s' }, { label: 'Errors', value: '80%', tone: 'bad' }],
+    },
+    {
+      title: 'Drop the order in a queue and answer at once',
+      text: ['Put a <b>message queue</b> between them. The API writes the order to the queue, which takes a millisecond, and immediately tells the shopper "order received".', 'Nobody waits for the slow part anymore.'],
+      focus: ['shop', 'api', 'q', 's-a', 'a-q'],
+      flows: [{ edge: 's-a', label: 'order', count: 3 }, { edge: 'a-q', label: 'order', count: 3, delay: 0.5 }, { edge: 's-a', label: 'received', tone: 'good', reverse: true, delay: 1.2 }],
+      states: { shop: 'good' },
+      subs: { q: 'orders waiting' },
+      metrics: [{ label: 'Response', value: '30 ms', tone: 'good' }, { label: 'Errors', value: '0%', tone: 'good' }],
+      takeaway: 'The producer returns right away; the work happens later.',
+    },
+    {
+      title: 'Workers pull at their own pace',
+      text: ['The workers take orders off the queue as fast as they can, 1,000 per second, no faster. They never see the spike; they just see a queue that is never empty.', 'This split is called <b>decoupling</b>: each side runs at its own speed.'],
+      focus: ['q', 'wk', 'q-w'],
+      flows: [{ edge: 'q-w', label: 'order', tone: 'good', count: 2, duration: 2.0 }],
+      states: { wk: 'good' },
+      metrics: [{ label: 'Drain rate', value: '1,000/s', tone: 'good' }],
+    },
+    {
+      title: 'Meanwhile the queue grows',
+      text: ['In 5,000/s, out 1,000/s: the queue gains 4,000 orders every second. After a 5-minute spike it holds 1.2 million orders. That <b>backlog</b> is the overload, stored safely instead of turned into errors.'],
+      focus: ['api', 'q', 'wk', 'a-q', 'q-w'],
+      flows: [{ edge: 'a-q', label: '5,000/s', tone: 'warn', count: 3 }, { edge: 'q-w', label: '1,000/s', tone: 'good', duration: 2.0 }],
+      states: { q: 'warn' },
+      subs: { q: '1.2M waiting' },
+      metrics: [{ label: 'In', value: '5,000/s', tone: 'warn' }, { label: 'Out', value: '1,000/s' }, { label: 'Backlog', value: '1.2M', tone: 'warn' }],
+    },
+    {
+      title: 'The spike ends, the queue empties',
+      text: ['After midnight traffic drops to 200 orders/s. Workers keep going at 1,000/s, so the backlog shrinks by 800 per second and is gone in about 25 minutes. Every order was kept; some confirmation emails just came later.'],
+      focus: ['shop', 'api', 'q', 'wk', 's-a', 'a-q', 'q-w'],
+      flows: [{ edge: 's-a', label: '200/s' }, { edge: 'a-q', delay: 0.6 }, { edge: 'q-w', label: '1,000/s', tone: 'good', count: 3, duration: 2.0 }],
+      states: { q: 'good', wk: 'good' },
+      subs: { q: 'empty again' },
+      metrics: [{ label: 'Backlog', value: '0', tone: 'good' }, { label: 'Drained in', value: '~25 min', tone: 'info' }, { label: 'Orders lost', value: '0', tone: 'good' }],
+      takeaway: 'A queue turns a spike into a delay instead of errors. Size workers for the average, not the peak.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Uploads of profile videos spike to 10× normal every evening. Transcoding takes 30 s each. What does a queue in front of the transcoders give you?',
+      options: ['Faster transcoding of each video', 'Uploads that return at once, with transcoding finishing a bit later', 'No need for any transcoding workers', 'A guarantee the backlog never grows'],
+      answer: 1,
+      why: 'A queue does not make the work faster; it decouples accepting work from doing it, so the spike becomes a wait.',
+    },
+    {
+      q: 'Orders arrive at 1,500/s all day and workers handle 1,000/s. What happens with a queue?',
+      options: ['It absorbs the difference forever', 'The backlog grows without end; you need more workers', 'Workers speed up to match', 'Orders are processed out of order'],
+      answer: 1,
+      why: 'A queue only smooths bursts. If the average input exceeds the drain rate, the backlog grows until something breaks.',
+    },
+  ],
+  readMore: [
+    { title: 'Message queues', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/message-queues.md' },
+  ],
+});
