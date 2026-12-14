@@ -253,3 +253,116 @@ window.LESSONS.push({
     { title: 'Caching', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/caching.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'cdn-edge',
+  step: 1,
+  title: 'CDN: serve from the edge',
+  summary: 'A shopper in Lima loads photos from a server in Virginia; a CDN edge in Lima keeps a copy, so only the first request makes the long trip.',
+  groups: [
+    { id: 'lima', label: 'Lima, Peru', x: 20, y: 250, w: 500, h: 270 },
+    { id: 'va', label: 'Virginia, USA', x: 560, y: 30, w: 380, h: 200 },
+  ],
+  nodes: [
+    { id: 'user', label: 'Shopper', sub: 'phone in Lima', kind: 'user', icon: 'mobile', x: 115, y: 330, w: 160 },
+    { id: 'more', label: 'More shoppers', sub: 'same city', kind: 'user', icon: 'users', x: 115, y: 455, w: 160, appear: 4 },
+    { id: 'edge', label: 'CDN edge', sub: 'empty cache', kind: 'infra', tag: 'edge server', icon: 'globe', x: 420, y: 395, w: 170, appear: 1 },
+    { id: 'origin', label: 'Origin', sub: 'photo.jpg', kind: 'service', icon: 'server', x: 750, y: 130, w: 170 },
+  ],
+  edges: [
+    { id: 'u-o', from: 'user', to: 'origin', label: '6,000 km', hide: 1 },
+    { id: 'u-e', from: 'user', to: 'edge', label: 'GET', appear: 1 },
+    { id: 'e-o', from: 'edge', to: 'origin', label: 'first time only', appear: 2 },
+    { id: 'm-e', from: 'more', to: 'edge', label: 'GET', appear: 4 },
+  ],
+  steps: [
+    {
+      title: 'Every photo crosses a continent',
+      text: [
+        'An online store runs its servers in Virginia. That server is the <b>origin</b>: it holds the real copy of every product photo.',
+        'A shopper in Lima loads a page with 30 photos. Each request travels about 6,000 km and back.',
+      ],
+      focus: ['user', 'origin', 'u-o'],
+      flows: [{ edge: 'u-o', label: 'GET' }, { edge: 'u-o', label: 'photo', reverse: true, tone: 'warn', delay: 1.2 }],
+      metrics: [{ label: 'Round trip', value: '180 ms', tone: 'bad' }, { label: 'Photos / page', value: '30', tone: 'info' }],
+    },
+    {
+      title: 'Put a server near the user',
+      text: [
+        'A CDN (content delivery network) runs servers in hundreds of cities. The one closest to the shopper is the <b>edge server</b>.',
+        'The shopper\'s requests now go to Lima, a few kilometres away, instead of Virginia.',
+      ],
+      focus: ['user', 'edge', 'u-e', 'lima'],
+      flows: [{ edge: 'u-e', label: 'GET' }],
+      metrics: [{ label: 'Distance', value: '~10 km', tone: 'good' }],
+    },
+    {
+      title: 'The first request goes to the origin',
+      text: [
+        'The edge has never seen <code>photo.jpg</code>, so it fetches it from Virginia, keeps a copy, and passes it on. This is a <b>pull</b> CDN: it fills itself on demand.',
+        'This first shopper still waits the long trip.',
+      ],
+      focus: ['user', 'edge', 'origin', 'u-e', 'e-o'],
+      flows: [
+        { edge: 'u-e', label: 'GET' },
+        { edge: 'e-o', label: 'miss', tone: 'warn', delay: 0.7 },
+        { edge: 'e-o', label: 'photo', reverse: true, delay: 1.7 },
+        { edge: 'u-e', label: 'photo', reverse: true, tone: 'good', delay: 2.6 },
+      ],
+      subs: { edge: 'photo.jpg cached' },
+      metrics: [{ label: 'First request', value: '~195 ms', tone: 'warn' }],
+    },
+    {
+      title: 'Every later request stays local',
+      text: [
+        'The next time, the edge already has the photo and answers right away: an <b>edge hit</b>.',
+        '15 ms instead of 180 ms. For a page with 30 photos, that is the difference between instant and sluggish.',
+      ],
+      focus: ['user', 'edge', 'u-e'],
+      flows: [{ edge: 'u-e', label: 'GET' }, { edge: 'u-e', label: 'photo', reverse: true, tone: 'good', delay: 0.8 }],
+      states: { edge: 'good' },
+      metrics: [{ label: 'Edge hit', value: '15 ms', tone: 'good' }, { label: 'Origin', value: '180 ms', tone: 'bad' }],
+      takeaway: 'Distance is latency: serve files from the city the user is in.',
+    },
+    {
+      title: 'The origin barely notices',
+      text: [
+        'Thousands of shoppers in Lima now get the photo from the edge. The origin sent it once.',
+        'This <b>offload</b> is the second win: the origin serves each file roughly once per city, not once per visitor.',
+      ],
+      focus: ['user', 'more', 'edge', 'origin', 'u-e', 'm-e', 'e-o'],
+      flows: [
+        { edge: 'u-e', label: 'GET', count: 2 },
+        { edge: 'm-e', label: 'GET', count: 3, delay: 0.3 },
+        { edge: 'u-e', label: 'photo', reverse: true, tone: 'good', delay: 0.9 },
+        { edge: 'm-e', label: 'photo', reverse: true, tone: 'good', delay: 1.2 },
+      ],
+      states: { edge: 'good', origin: 'good' },
+      metrics: [{ label: 'Hits at edge', value: '99%', tone: 'good' }, { label: 'Origin load', value: '1 per file', tone: 'good' }],
+      takeaway: 'A CDN is a cache for files, placed near users: faster pages and a quieter origin.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A video site adds a CDN. Which request is still slow?',
+      options: [
+        'Every request from far away',
+        'The first request for a video at each edge',
+        'Requests for popular videos',
+        'None: the CDN makes every request fast',
+      ],
+      answer: 1,
+      why: 'A pull CDN fills on demand: the first request for a file at an edge goes to the origin; later ones are served locally.',
+    },
+    {
+      q: 'Which content benefits most from a CDN?',
+      options: ['A user\'s private bank balance', 'Product images seen by millions', 'A one-time password'],
+      answer: 1,
+      why: 'CDNs shine for files that many people request and that rarely change, like images, video and scripts.',
+    },
+  ],
+  readMore: [
+    { title: 'CDN', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/cdn.md' },
+    { title: 'Caching', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/caching.md' },
+  ],
+});
