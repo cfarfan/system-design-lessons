@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cfarfan.github.io</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="assets/pixel-font.css">
+<script src="courses/index.js"></script>
+<script src="i18n/core.js"></script>  <!-- picks the course and language, then loads courses/<id>/... -->
+<script src="i18n/ui.js"></script>
+<script>
+  // apply saved theme before first paint
+  (function(){var t=localStorage.getItem('fr.theme');if(t)document.documentElement.dataset.theme=t;})();
+</script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">◆</span>
+      <span><strong id="siteName">cfarfan.github.io</strong><small data-i18n="brand.sub"></small></span>
+    </a>
+    <label class="search">
+      <span class="sr-only" data-i18n="search.label">Search lessons</span>
+      <input id="search" type="search" placeholder="Search lessons  ( / )" data-i18n-attr="placeholder:search.placeholder" autocomplete="off">
+    </label>
+    <div class="overall" id="overall"></div>
+    <nav id="nav" aria-label="Lessons" data-i18n-attr="aria-label:nav.label"></nav>
+    <div class="sidebar-foot">
+      <button class="ghost" id="resetBtn" type="button" data-i18n="reset">Reset progress</button>
+    </div>
+  </aside>
+  <button class="nav-toggle" id="navToggle" type="button" aria-label="Show lessons" data-i18n-attr="aria-label:nav.show">☰</button>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<script src="layout.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

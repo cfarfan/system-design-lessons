@@ -1,0 +1,13 @@
+System design in animated lessons
+https://github.com/cfarfan/system-design-lessons
+
+courses/sysdesign/roadmap.js (step topics, intros and reading lists) is adapted from:
+
+  Grokking System Design, https://github.com/design-gurus/grokking-system-design
+  Copyright 2026 DesignGurus.io. Created by Arslan Ahmad and the original Grokking team.
+  Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+Changes: the source's patterns and questions were regrouped into 13 steps; step titles and intros were rewritten.
+The lessons (courses/sysdesign/lessons/) and the engine are original work and are not covered by this notice.
+This project is not affiliated with or endorsed by DesignGurus.io.

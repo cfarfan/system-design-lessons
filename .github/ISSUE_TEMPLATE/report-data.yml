@@ -1,0 +1,32 @@
+name: "Wrong or outdated information"
+description: "A fact, number, link or explanation in a lesson is wrong or out of date."
+title: "[Wrong info] "
+labels: ["report", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: The site's "Report a problem" button fills in the page details for you.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: Link to the page where you saw the problem.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the page
+      description: Course, roadmap step, lesson id and lesson step.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: The language the site was shown in.
+  - type: textarea
+    id: details
+    attributes:
+      label: What's wrong?
+      description: What you saw, and what it should say or do instead.
+    validations:
+      required: true
