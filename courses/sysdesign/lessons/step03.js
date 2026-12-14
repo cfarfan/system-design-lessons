@@ -227,3 +227,148 @@ window.LESSONS.push({
     { title: 'Replication', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/replication.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'quorum',
+  step: 3,
+  title: 'Quorum reads and writes',
+  summary: 'With 3 copies, writing to 2 and reading from 2 always overlaps the latest write, and keeps working with one copy down.',
+  nodes: [
+    { id: 'svc', label: 'Cart service', sub: 'saves carts', kind: 'service', icon: 'cart', x: 140, y: 250, w: 180 },
+    { id: 'rule', label: 'Rule: R + W > N', sub: 'N = 3 · W = 2 · R = 2', kind: 'note', x: 140, y: 440, w: 220 },
+    { id: 'r1', label: 'Replica A', sub: 'cart v1', kind: 'data', icon: 'database', x: 780, y: 90, w: 200 },
+    { id: 'r2', label: 'Replica B', sub: 'cart v1', kind: 'data', icon: 'database', x: 780, y: 270, w: 200 },
+    { id: 'r3', label: 'Replica C', sub: 'cart v1', kind: 'data', icon: 'database', x: 780, y: 450, w: 200 },
+  ],
+  edges: [
+    { id: 's-1', from: 'svc', to: 'r1', label: 'write' },
+    { id: 's-2', from: 'svc', to: 'r2', label: 'write' },
+    { id: 's-3', from: 'svc', to: 'r3', label: 'write' },
+  ],
+  steps: [
+    {
+      title: 'Three copies of every cart',
+      text: [
+        'A shop keeps each shopping cart on three machines, so a dead disk loses nothing. Each copy is a <b>replica</b>; N = 3.',
+        'The question: how many replicas must answer before a write or a read counts?',
+      ],
+      focus: ['svc', 'r1', 'r2', 'r3', 's-1', 's-2', 's-3'],
+      flows: [
+        { edge: 's-1', label: 'v1' },
+        { edge: 's-2', label: 'v1', delay: 0.2 },
+        { edge: 's-3', label: 'v1', delay: 0.4 },
+      ],
+      metrics: [{ label: 'Copies (N)', value: '3', tone: 'info' }],
+    },
+    {
+      title: 'Write: wait for 2 of 3',
+      text: [
+        'The shopper adds shoes, creating cart v2. The service sends it to all three and reports success as soon as two confirm. W = 2 is the <b>write quorum</b>.',
+        'Replica C is slow and misses it for now.',
+      ],
+      focus: ['svc', 'r1', 'r2', 'r3', 's-1', 's-2', 's-3', 'rule'],
+      flows: [
+        { edge: 's-1', label: 'v2' },
+        { edge: 's-2', label: 'v2', delay: 0.2 },
+        { edge: 's-3', label: 'v2', tone: 'warn', delay: 0.4, duration: 3.5 },
+        { edge: 's-1', label: 'ok', reverse: true, tone: 'good', delay: 1.8 },
+        { edge: 's-2', label: 'ok', reverse: true, tone: 'good', delay: 2 },
+      ],
+      subs: { r1: 'cart v2', r2: 'cart v2', r3: 'cart v1 (behind)' },
+      states: { r1: 'good', r2: 'good', r3: 'warn' },
+      metrics: [{ label: 'Acks needed (W)', value: '2 of 3', tone: 'good' }],
+    },
+    {
+      title: 'Read: ask 2 of 3, keep the newest',
+      text: [
+        'To show the cart, the service reads from two replicas, R = 2: the <b>read quorum</b>. It happens to ask B and C.',
+        'B says v2, C says v1. Every value carries a version number, so the service keeps v2.',
+      ],
+      focus: ['svc', 'r2', 'r3', 's-2', 's-3', 'rule'],
+      flows: [
+        { edge: 's-2', label: 'read' },
+        { edge: 's-3', label: 'read', delay: 0.2 },
+        { edge: 's-2', label: 'v2', reverse: true, tone: 'good', delay: 1.6 },
+        { edge: 's-3', label: 'v1', reverse: true, tone: 'warn', delay: 1.8 },
+      ],
+      labels: { 's-1': 'read', 's-2': 'read', 's-3': 'read' },
+      states: { r2: 'good', r3: 'warn' },
+      callout: { node: 'svc', text: 'v2 is newer than v1: show v2', below: false },
+    },
+    {
+      title: 'Why it always works: R + W > N',
+      text: [
+        'Whichever two replicas you read, at least one of them was among the two that took the write, because 2 + 2 = 4 is more than 3.',
+        'That guaranteed <b>overlap</b> means every quorum read sees the latest quorum write.',
+      ],
+      focus: ['svc', 'r1', 'r3', 's-1', 's-3', 'rule'],
+      flows: [
+        { edge: 's-1', label: 'read' },
+        { edge: 's-3', label: 'read', delay: 0.2 },
+        { edge: 's-1', label: 'v2', reverse: true, tone: 'good', delay: 1.6 },
+        { edge: 's-3', label: 'v1', reverse: true, tone: 'warn', delay: 1.8 },
+      ],
+      states: { rule: 'pulse', r1: 'good', r3: 'warn' },
+      metrics: [{ label: 'R + W', value: '4', tone: 'good' }, { label: 'N', value: '3', tone: 'info' }],
+      takeaway: 'If R + W > N, every read overlaps the latest write.',
+    },
+    {
+      title: 'One replica down? Still fine',
+      text: [
+        'Replica C\'s machine dies. Writes still get 2 acks from A and B, and reads still get 2 answers.',
+        'The system keeps working with one copy gone: that is the <b>availability</b> quorums buy you.',
+      ],
+      focus: ['svc', 'r1', 'r2', 'r3', 's-1', 's-2'],
+      flows: [
+        { edge: 's-1', label: 'v3' },
+        { edge: 's-2', label: 'v3', delay: 0.2 },
+        { edge: 's-1', label: 'ok', reverse: true, tone: 'good', delay: 1.6 },
+        { edge: 's-2', label: 'ok', reverse: true, tone: 'good', delay: 1.8 },
+      ],
+      labels: { 's-1': 'write', 's-2': 'write', 's-3': 'write' },
+      subs: { r1: 'cart v3', r2: 'cart v3', r3: 'down' },
+      states: { r1: 'good', r2: 'good', r3: 'bad' },
+      metrics: [{ label: 'Replicas up', value: '2 / 3', tone: 'warn' }, { label: 'Reads + writes', value: 'working', tone: 'good' }],
+    },
+    {
+      title: 'The dial: W = 1, R = 1 is faster but can be stale',
+      text: [
+        'Waiting for one replica is faster. But 1 + 1 = 2 is not more than 3: a write can land on A and the next read can ask C, which never saw it.',
+        'Quorums are a <b>tunable</b> dial between speed and freshness.',
+      ],
+      focus: ['svc', 'r1', 'r3', 's-1', 's-3', 'rule'],
+      flows: [
+        { edge: 's-1', label: 'v4' },
+        { edge: 's-3', label: 'read', delay: 1 },
+        { edge: 's-3', label: 'v3 (old)', reverse: true, tone: 'bad', delay: 2.4 },
+      ],
+      labels: { 's-3': 'read' },
+      subs: { r1: 'cart v4', r2: 'cart v3', r3: 'cart v3', rule: 'N = 3 · W = 1 · R = 1' },
+      states: { r1: 'good', r3: 'bad' },
+      metrics: [{ label: 'W + R', value: '2 ≤ 3', tone: 'bad' }, { label: 'Stale reads', value: 'possible', tone: 'bad' }],
+      takeaway: 'Raise R and W for freshness, lower them for speed; R + W > N is the line.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A store keeps N = 5 copies and writes with W = 3. What is the smallest R that guarantees reads see the latest write?',
+      options: ['R = 1', 'R = 2', 'R = 3', 'R = 5'],
+      answer: 2,
+      why: 'You need R + W > N: R + 3 > 5, so R must be at least 3.',
+    },
+    {
+      q: 'With N = 3, W = 2, R = 2, two replicas crash at once. What happens?',
+      options: [
+        'Everything keeps working normally',
+        'Writes and quorum reads fail until a replica returns',
+        'Reads work but return random data',
+      ],
+      answer: 1,
+      why: 'Only one replica is left, so neither 2 write acks nor 2 read answers are possible; a quorum tolerates N − W failures for writes.',
+    },
+  ],
+  readMore: [
+    { title: 'Quorum', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/quorum.md' },
+    { title: 'Replication', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/replication.md' },
+  ],
+});
