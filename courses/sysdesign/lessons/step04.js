@@ -259,3 +259,132 @@ window.LESSONS.push({
     { title: 'Sharding and partitioning', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/sharding-partitioning.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'hot-keys',
+  step: 4,
+  title: 'Hot keys',
+  summary: 'A celebrity post draws 50,000 reads a second to one shard that can handle 10,000; caching the key or splitting it into sub-keys spreads the heat.',
+  nodes: [
+    { id: 'fans', label: 'Fans', sub: '50k reads/s', kind: 'user', icon: 'users', x: 100, y: 270, w: 150 },
+    { id: 'app', label: 'App servers', sub: 'hash(key) → shard', kind: 'service', icon: 'server', x: 410, y: 280, w: 190 },
+    { id: 'cache', label: 'Cache', sub: 'post:777 in memory', kind: 'data', icon: 'zap', x: 410, y: 80, w: 210, appear: 2 },
+    { id: 'more', label: '+ shards 4–10', sub: 'same story', kind: 'note', x: 410, y: 460, w: 190, appear: 3 },
+    { id: 's1', label: 'Shard 1', sub: '2k reads/s', kind: 'data', icon: 'database', x: 790, y: 90, w: 220 },
+    { id: 's2', label: 'Shard 2', sub: 'holds post:777', kind: 'data', icon: 'database', x: 790, y: 270, w: 220 },
+    { id: 's3', label: 'Shard 3', sub: '2k reads/s', kind: 'data', icon: 'database', x: 790, y: 450, w: 220 },
+  ],
+  edges: [
+    { id: 'f-a', from: 'fans', to: 'app', label: 'GET' },
+    { id: 'a-1', from: 'app', to: 's1' },
+    { id: 'a-2', from: 'app', to: 's2' },
+    { id: 'a-3', from: 'app', to: 's3' },
+    { id: 'a-c', from: 'app', to: 'cache', appear: 2 },
+  ],
+  steps: [
+    {
+      title: 'One post, one shard, 50,000 readers',
+      text: [
+        'A pop star posts a photo. Every fan\'s app asks for <code>post:777</code>, 50,000 times a second.',
+        'Hashing sends that one key to one shard, which tops out at 10,000 reads a second. A single key this popular is a <b>hot key</b>.',
+      ],
+      focus: ['fans', 'app', 's2', 'f-a', 'a-2'],
+      flows: [
+        { edge: 'f-a', label: 'post:777', count: 3 },
+        { edge: 'a-2', label: '50k/s', tone: 'bad', count: 3, delay: 0.8 },
+      ],
+      states: { s2: 'bad' },
+      metrics: [{ label: 'Reads on shard 2', value: '50k / s', tone: 'bad' }, { label: 'Shard limit', value: '10k / s', tone: 'info' }],
+    },
+    {
+      title: 'More shards would not help',
+      text: [
+        'Shards 1 and 3 are nearly idle at 2,000 reads a second. Load is fine on average; it is just piled on one key.',
+        'This <b>skew</b> is why adding shards does not help: the same key still hashes to one place.',
+      ],
+      focus: ['app', 's1', 's2', 's3', 'a-1', 'a-2', 'a-3'],
+      flows: [
+        { edge: 'a-2', label: 'post:777', tone: 'bad', count: 3 },
+        { edge: 'a-1', tone: 'good', delay: 0.5 },
+        { edge: 'a-3', tone: 'good', delay: 0.9 },
+      ],
+      subs: { s2: 'post:777 · 50k reads/s' },
+      states: { s2: 'bad', s1: 'good', s3: 'good' },
+      metrics: [{ label: 'Shard 2', value: '500%', tone: 'bad' }, { label: 'Shards 1, 3', value: '20%', tone: 'good' }],
+    },
+    {
+      title: 'Fix 1: cache the hot key',
+      text: [
+        'Keep <code>post:777</code> in an in-memory cache next to the app servers. Almost every read is answered there and never reaches the shard.',
+        'For a read-heavy hot key, <b>caching</b> is the first and cheapest fix.',
+      ],
+      focus: ['app', 'cache', 'a-c', 's2', 'a-2'],
+      flows: [
+        { edge: 'a-c', label: '99% hits', tone: 'good', count: 3 },
+        { edge: 'a-2', label: 'misses', tone: 'warn', delay: 0.8 },
+      ],
+      subs: { s2: 'post:777 · 500 reads/s' },
+      states: { cache: 'good', s2: 'good' },
+      metrics: [{ label: 'Cache hits', value: '99%', tone: 'good' }, { label: 'Shard 2', value: '500 / s', tone: 'good' }],
+      takeaway: 'Absorb a hot read in a cache before it reaches the database.',
+    },
+    {
+      title: 'Fix 2: split the key into sub-keys',
+      text: [
+        'Or store ten copies: <code>post:777#0</code> to <code>post:777#9</code>. Hashing spreads them over ten shards, and each read picks a random copy.',
+        'With this <b>key splitting</b>, each shard serves about 5,000 reads a second. Writes must now update all ten copies.',
+      ],
+      focus: ['app', 's1', 's2', 's3', 'a-1', 'a-2', 'a-3', 'more'],
+      flows: [
+        { edge: 'a-1', label: '#3', tone: 'good' },
+        { edge: 'a-2', label: '#0', tone: 'good', delay: 0.3 },
+        { edge: 'a-3', label: '#7', tone: 'good', delay: 0.6 },
+      ],
+      subs: { s1: 'post:777#3 · 5k/s', s2: 'post:777#0 · 5k/s', s3: 'post:777#7 · 5k/s' },
+      states: { s1: 'good', s2: 'good', s3: 'good' },
+      metrics: [{ label: 'Per shard', value: '5k / s', tone: 'good' }, { label: 'Copies', value: '10', tone: 'info' }],
+    },
+    {
+      title: 'Splitting also fixes hot writes',
+      text: [
+        'Likes on the post arrive at 30,000 a second; a cache cannot absorb writes. Split the counter into ten sub-counters, add each like to a random one, and sum them when you read.',
+        'Use a cache for hot reads and <b>sub-keys</b> for hot writes.',
+      ],
+      focus: ['fans', 'app', 's1', 's2', 's3', 'f-a', 'a-1', 'a-2', 'a-3', 'more'],
+      flows: [
+        { edge: 'f-a', label: '+1 like', count: 3 },
+        { edge: 'a-1', label: '+1', tone: 'good', delay: 0.8 },
+        { edge: 'a-2', label: '+1', tone: 'good', delay: 1 },
+        { edge: 'a-3', label: '+1', tone: 'good', delay: 1.2 },
+      ],
+      labels: { 'f-a': 'likes' },
+      subs: { fans: '30k likes/s', s1: 'likes#3 · 3k/s', s2: 'likes#0 · 3k/s', s3: 'likes#7 · 3k/s' },
+      states: { s1: 'good', s2: 'good', s3: 'good' },
+      callout: { node: 'app', text: 'likes = sum of 10 sub-counters', below: true },
+      metrics: [{ label: 'Writes per shard', value: '3k / s', tone: 'good' }],
+      takeaway: 'One famous key beats any hash function; cache it or split it.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'A flash sale sends 80,000 reads/s to one product key on a sharded database. What should you try first?',
+      options: ['Add more shards', 'Cache the product in memory in front of the database', 'Switch from hash to range sharding', 'Make the shard\'s disk bigger'],
+      answer: 1,
+      why: 'More shards do not help one key; a cache absorbs repeated reads of the same value cheaply.',
+    },
+    {
+      q: 'A view counter on one viral video gets 40,000 increments a second. Why does a cache not fix it?',
+      options: [
+        'Caches cannot store numbers',
+        'The load is writes; every increment must still be recorded, so split the counter into sub-keys',
+        'The video is too large to cache',
+      ],
+      answer: 1,
+      why: 'Caches help reads. Hot writes need to be spread, for example across sub-counters that are summed on read.',
+    },
+  ],
+  readMore: [
+    { title: 'Sharding and partitioning', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/sharding-partitioning.md' },
+    { title: 'Consistent hashing', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/consistent-hashing.md' },
+  ],
+});
