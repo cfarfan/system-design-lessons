@@ -102,3 +102,154 @@ window.LESSONS.push({
     { title: 'Caching', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/caching.md' },
   ],
 });
+
+window.LESSONS.push({
+  id: 'cache-invalidation',
+  step: 1,
+  title: 'Stale data and TTLs',
+  summary: 'A shop cuts a price from $20 to $15, but the cached copy keeps showing $20 until a TTL expires or the app deletes it on write.',
+  nodes: [
+    { id: 'admin', label: 'Shop admin', sub: 'edits prices', kind: 'user', icon: 'edit', x: 110, y: 110, w: 160 },
+    { id: 'shop', label: 'Shopper', sub: 'views product 42', kind: 'user', icon: 'cart', x: 110, y: 430, w: 160 },
+    { id: 'app', label: 'App server', sub: 'cache-aside', kind: 'service', icon: 'server', x: 410, y: 270, w: 160 },
+    { id: 'cache', label: 'Cache', sub: 'p:42 = $20 · TTL 60 s', kind: 'data', tag: 'redis', icon: 'zap', x: 790, y: 100, w: 230 },
+    { id: 'db', label: 'Database', sub: 'p:42 = $20', kind: 'data', icon: 'database', x: 780, y: 440, w: 200 },
+  ],
+  edges: [
+    { id: 'ad-a', from: 'admin', to: 'app', label: 'new price', appear: 1 },
+    { id: 's-a', from: 'shop', to: 'app', label: 'GET', bend: 30 },
+    { id: 'a-s', from: 'app', to: 'shop', label: 'price', bend: 30 },
+    { id: 'a-c', from: 'app', to: 'cache', label: 'get p:42', bend: -55 },
+    { id: 'c-a', from: 'cache', to: 'app', label: 'hit', bend: -55 },
+    { id: 'a-d', from: 'app', to: 'db', label: 'UPDATE', bend: 55, appear: 1 },
+    { id: 'd-a', from: 'db', to: 'app', label: 'row', bend: 55, appear: 3 },
+  ],
+  steps: [
+    {
+      title: 'A cached price with a 60-second TTL',
+      text: [
+        'Product 42 costs $20, and the cache holds a copy. Each cached key has a <b>TTL</b> (time to live): after 60 seconds the cache drops it on its own.',
+        'Shoppers get the price from memory in 1 ms.',
+      ],
+      focus: ['shop', 'app', 'cache', 's-a', 'a-c', 'c-a', 'a-s'],
+      flows: [
+        { edge: 's-a', label: 'GET' },
+        { edge: 'a-c', label: 'p:42?', delay: 0.6 },
+        { edge: 'c-a', label: '$20', tone: 'good', delay: 1.2 },
+        { edge: 'a-s', label: '$20', tone: 'good', delay: 1.8 },
+      ],
+      metrics: [{ label: 'Price', value: '$20', tone: 'info' }, { label: 'TTL', value: '60 s', tone: 'info' }],
+    },
+    {
+      title: 'The admin cuts the price to $15',
+      text: [
+        'A sale starts. The admin sets the price to $15, and the app writes it to the database, the <b>source of truth</b>.',
+        'Nobody told the cache. It still holds $20 for up to 60 more seconds.',
+      ],
+      focus: ['admin', 'app', 'db', 'cache', 'ad-a', 'a-d'],
+      flows: [{ edge: 'ad-a', label: '$15' }, { edge: 'a-d', label: 'UPDATE $15', tone: 'good', delay: 0.8 }],
+      subs: { db: 'p:42 = $15' },
+      states: { db: 'good', cache: 'warn' },
+      metrics: [{ label: 'Database', value: '$15', tone: 'good' }, { label: 'Cache', value: '$20', tone: 'warn' }],
+    },
+    {
+      title: 'Shoppers still see $20',
+      text: [
+        'The next shopper hits the cache and gets $20. The copy has outlived the change: it is <b>stale</b>.',
+        'Customers see one price on the page and another at checkout. Support tickets follow.',
+      ],
+      focus: ['shop', 'app', 'cache', 's-a', 'a-c', 'c-a', 'a-s'],
+      flows: [
+        { edge: 's-a', label: 'GET' },
+        { edge: 'a-c', label: 'p:42?', delay: 0.6 },
+        { edge: 'c-a', label: '$20', tone: 'bad', delay: 1.2 },
+        { edge: 'a-s', label: '$20', tone: 'bad', delay: 1.8 },
+      ],
+      states: { cache: 'bad', shop: 'bad' },
+      callout: { node: 'shop', text: 'Page: $20. Checkout: $15?', below: true },
+      metrics: [{ label: 'Stale for', value: 'up to 60 s', tone: 'bad' }],
+    },
+    {
+      title: 'Fix 1: the TTL runs out',
+      text: [
+        'After 60 seconds the key <b>expires</b>. The next read misses, the app loads $15 from the database and fills the cache again.',
+        'A shorter TTL means less staleness but more misses. The TTL is how stale you are willing to be.',
+      ],
+      focus: ['app', 'cache', 'db', 'a-c', 'c-a', 'a-d', 'd-a'],
+      flows: [
+        { edge: 'c-a', label: 'miss', tone: 'warn' },
+        { edge: 'a-d', label: 'read', delay: 0.7 },
+        { edge: 'd-a', label: '$15', tone: 'good', delay: 1.3 },
+        { edge: 'a-c', label: 'set $15', tone: 'good', delay: 2 },
+      ],
+      labels: { 'c-a': 'miss', 'a-d': 'SELECT', 'a-c': 'set p:42' },
+      subs: { cache: 'p:42 = $15 · TTL 60 s' },
+      states: { cache: 'good' },
+      metrics: [{ label: 'Worst case', value: '60 s stale', tone: 'warn' }],
+      takeaway: 'A TTL caps how long a stale copy can live.',
+    },
+    {
+      title: 'Fix 2: delete the key on every write',
+      text: [
+        'Better: when the app writes a new price, it also deletes the cached key. This is <b>invalidation</b> on write.',
+        'Next time the price changes, to $12, the old copy disappears in the same request.',
+      ],
+      focus: ['admin', 'app', 'db', 'cache', 'ad-a', 'a-d', 'a-c'],
+      flows: [
+        { edge: 'ad-a', label: '$12' },
+        { edge: 'a-d', label: 'UPDATE $12', tone: 'good', delay: 0.7 },
+        { edge: 'a-c', label: 'DEL p:42', tone: 'warn', delay: 1.4 },
+      ],
+      labels: { 'a-d': 'UPDATE', 'a-c': 'DEL p:42' },
+      subs: { db: 'p:42 = $12', cache: 'p:42 deleted' },
+      states: { db: 'good' },
+      metrics: [{ label: 'Database', value: '$12', tone: 'good' }, { label: 'Cache', value: 'empty', tone: 'info' }],
+    },
+    {
+      title: 'The next read gets the new price',
+      text: [
+        'The next shopper misses, the app reads $12 and fills the cache. Staleness drops from up to 60 s to almost <b>zero</b>.',
+        'Keep the TTL too, as a safety net in case a delete ever fails.',
+      ],
+      focus: ['shop', 'app', 'cache', 'db', 's-a', 'a-d', 'd-a', 'a-c', 'a-s'],
+      flows: [
+        { edge: 's-a', label: 'GET' },
+        { edge: 'a-d', label: 'read', delay: 0.6 },
+        { edge: 'd-a', label: '$12', tone: 'good', delay: 1.2 },
+        { edge: 'a-c', label: 'set $12', tone: 'good', delay: 1.8 },
+        { edge: 'a-s', label: '$12', tone: 'good', delay: 2.2 },
+      ],
+      labels: { 'a-d': 'SELECT', 'a-c': 'set p:42' },
+      subs: { cache: 'p:42 = $12 · TTL 60 s' },
+      states: { cache: 'good', db: 'good', shop: 'good' },
+      metrics: [{ label: 'Stale for', value: '≈ 0 s', tone: 'good' }],
+      takeaway: 'Delete on write for freshness; keep a TTL as the backstop.',
+    },
+  ],
+  quiz: [
+    {
+      q: 'Your cache uses only a 10-minute TTL. A user changes their display name. What is the worst case?',
+      options: [
+        'The old name shows for up to 10 minutes',
+        'The new name is lost',
+        'The cache crashes',
+        'The database keeps the old name',
+      ],
+      answer: 0,
+      why: 'The database has the new name right away; a cached copy can keep showing the old one until its TTL expires.',
+    },
+    {
+      q: 'Why keep a TTL even when you delete keys on every write?',
+      options: [
+        'It makes cache hits faster',
+        'It removes the need for a database',
+        'If a delete ever fails, the stale copy still expires',
+      ],
+      answer: 2,
+      why: 'Deletes can be lost (a crash, a network error). A TTL guarantees that any stale copy dies eventually.',
+    },
+  ],
+  readMore: [
+    { title: 'Caching', url: 'https://github.com/design-gurus/grokking-system-design/blob/main/patterns/caching.md' },
+  ],
+});
