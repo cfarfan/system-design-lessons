@@ -295,7 +295,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Llama al proveedor de pagos",
         "text": [
-          "El servicio registra el pago como <b>pendiente</b> y luego le pide al proveedor de tarjetas (PSP) que cobre $30, pasándole la misma key para que el proveedor también deduplique.",
+          "El servicio registra el pago como <b>pendiente</b> y luego le pide al proveedor de tarjetas (proveedor de servicios de pago, o PSP) que cobre $30, pasándole la misma key para que el proveedor también deduplique.",
           "El proveedor habla con las redes de tarjetas y el banco; eso puede tardar segundos."
         ],
         "subs": { "pay": "pago: pendiente" },

@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gọi nhà cung cấp thanh toán",
         "text": [
-          "Service ghi khoản thanh toán là <b>pending</b>, rồi nhờ nhà cung cấp thẻ (PSP) trừ $30, chuyển kèm cùng key để nhà cung cấp cũng lọc trùng.",
+          "Service ghi khoản thanh toán là <b>pending</b>, rồi nhờ nhà cung cấp thẻ (nhà cung cấp dịch vụ thanh toán, hay PSP) trừ $30, chuyển kèm cùng key để nhà cung cấp cũng lọc trùng.",
           "Nhà cung cấp nói chuyện với các mạng thẻ và ngân hàng; việc đó có thể mất vài giây."
         ],
         "subs": {

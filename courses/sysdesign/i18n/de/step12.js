@@ -293,7 +293,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Den Zahlungsanbieter aufrufen",
         "text": [
-          "Der Service hält die Zahlung als <b>ausstehend</b> fest und bittet dann den Kartenanbieter (PSP), 30 $ zu belasten, wobei er denselben Key mitgibt, damit auch der Anbieter dedupliziert.",
+          "Der Service hält die Zahlung als <b>ausstehend</b> fest und bittet dann den Kartenanbieter (Payment Service Provider, kurz PSP), 30 $ zu belasten, wobei er denselben Key mitgibt, damit auch der Anbieter dedupliziert.",
           "Der Anbieter spricht mit den Kartennetzwerken und der Bank; das kann Sekunden dauern."
         ],
         "subs": { "pay": "Zahlung: ausstehend" },

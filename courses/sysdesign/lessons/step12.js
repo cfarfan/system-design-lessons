@@ -251,7 +251,7 @@ window.LESSONS.push({
     },
     {
       title: 'Call the payment provider',
-      text: ['The service records the payment as <b>pending</b>, then asks the card provider (PSP) to charge $30, passing the same key along so the provider dedupes too.', 'The provider talks to the card networks and the bank; that can take seconds.'],
+      text: ['The service records the payment as <b>pending</b>, then asks the card provider (a payment service provider, or PSP) to charge $30, passing the same key along so the provider dedupes too.', 'The provider talks to the card networks and the bank; that can take seconds.'],
       focus: ['pay', 'psp', 'p-x'],
       flows: [{ edge: 'p-x', label: 'charge $30' }],
       subs: { pay: 'payment: pending' },

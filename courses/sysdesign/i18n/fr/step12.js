@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Appeler le prestataire de paiement",
         "text": [
-          "Le service enregistre le paiement comme <b>en attente</b> (pending), puis demande au prestataire carte (PSP) de débiter 30 $, en transmettant la même clé pour que le prestataire déduplique aussi.",
+          "Le service enregistre le paiement comme <b>en attente</b> (pending), puis demande au prestataire carte (prestataire de services de paiement, ou PSP) de débiter 30 $, en transmettant la même clé pour que le prestataire déduplique aussi.",
           "Le prestataire parle aux réseaux de cartes et à la banque ; cela peut prendre des secondes."
         ],
         "subs": {

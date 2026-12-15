@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wywołaj dostawcę płatności",
         "text": [
-          "Usługa zapisuje płatność jako <b>pending</b>, a potem prosi dostawcę kart (PSP) o obciążenie 30 $, przekazując ten sam klucz, żeby dostawca też deduplikował.",
+          "Usługa zapisuje płatność jako <b>pending</b>, a potem prosi dostawcę kart (dostawcę usług płatniczych, czyli PSP) o obciążenie 30 $, przekazując ten sam klucz, żeby dostawca też deduplikował.",
           "Dostawca rozmawia z sieciami kartowymi i bankiem; to może trwać sekundy."
         ],
         "subs": {

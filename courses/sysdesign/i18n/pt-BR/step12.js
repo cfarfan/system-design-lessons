@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chame o provedor de pagamento",
         "text": [
-          "O serviço registra o pagamento como <b>pendente</b> e depois pede ao provedor de cartão (PSP) para cobrar $30, repassando a mesma chave para o provedor também deduplicar.",
+          "O serviço registra o pagamento como <b>pendente</b> e depois pede ao provedor de cartão (provedor de serviços de pagamento, ou PSP) para cobrar $30, repassando a mesma chave para o provedor também deduplicar.",
           "O provedor fala com as bandeiras e o banco; isso pode levar segundos."
         ],
         "subs": {

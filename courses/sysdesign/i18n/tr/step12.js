@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ödeme sağlayıcısını çağır",
         "text": [
-          "Servis ödemeyi <b>pending</b> olarak kaydeder, sonra kart sağlayıcısından (PSP) $30 çekmesini ister ve sağlayıcı da tekrarları ayıklasın diye aynı key'i iletir.",
+          "Servis ödemeyi <b>pending</b> olarak kaydeder, sonra kart sağlayıcısından (ödeme hizmeti sağlayıcısı, yani PSP) $30 çekmesini ister ve sağlayıcı da tekrarları ayıklasın diye aynı key'i iletir.",
           "Sağlayıcı kart ağları ve bankayla konuşur; bu saniyeler sürebilir."
         ],
         "subs": {

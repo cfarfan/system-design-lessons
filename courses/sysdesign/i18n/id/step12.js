@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Panggil penyedia pembayaran",
         "text": [
-          "Service mencatat pembayaran sebagai <b>pending</b>, lalu meminta penyedia kartu (PSP) menagih $30, sambil meneruskan key yang sama agar penyedia juga melakukan dedupe.",
+          "Service mencatat pembayaran sebagai <b>pending</b>, lalu meminta penyedia kartu (payment service provider, atau PSP) menagih $30, sambil meneruskan key yang sama agar penyedia juga melakukan dedupe.",
           "Penyedia berbicara dengan jaringan kartu dan bank; itu bisa makan beberapa detik."
         ],
         "subs": {

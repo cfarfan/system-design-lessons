@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chiama il provider di pagamenti",
         "text": [
-          "Il servizio registra il pagamento come <b>pending</b>, poi chiede al provider carte (PSP) di addebitare $30, passando la stessa chiave così anche il provider elimina i duplicati.",
+          "Il servizio registra il pagamento come <b>pending</b>, poi chiede al provider carte (payment service provider, o PSP) di addebitare $30, passando la stessa chiave così anche il provider elimina i duplicati.",
           "Il provider parla con i circuiti delle carte e con la banca; può richiedere secondi."
         ],
         "subs": {

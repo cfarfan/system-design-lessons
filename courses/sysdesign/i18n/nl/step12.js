@@ -494,7 +494,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Roep de betaalprovider aan",
         "text": [
-          "De service legt de betaling vast als <b>pending</b> en vraagt dan de kaartprovider (PSP) om $30 af te schrijven, met dezelfde key erbij zodat ook de provider dubbele verzoeken eruit filtert.",
+          "De service legt de betaling vast als <b>pending</b> en vraagt dan de kaartprovider (payment service provider, of PSP) om $30 af te schrijven, met dezelfde key erbij zodat ook de provider dubbele verzoeken eruit filtert.",
           "De provider praat met de kaartnetwerken en de bank; dat kan seconden duren."
         ],
         "subs": {
