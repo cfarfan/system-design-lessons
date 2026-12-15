@@ -410,7 +410,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Quem está vivo? Ninguém está no comando",
         "text": [
-          "Um cluster de storage não tem registro central de membros. Cada nó mantém a própria lista de quais pares estão vivos. Quando um morre, todo nó precisa descobrir, sem um servidor que avise todo mundo.",
+          "Um cluster de storage não tem registro central de membros. Cada nó mantém a própria <b>lista de membros</b>: quais pares estão vivos. Quando um morre, todo nó precisa descobrir, sem um servidor que avise todo mundo.",
           "Aqui são 8 nós; clusters reais têm 1.000."
         ],
         "metrics": [
@@ -427,7 +427,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 percebe que N8 sumiu",
         "text": [
-          "N8 cai. N1 o pinga, não recebe resposta depois de algumas tentativas e o marca como morto. Agora só N1 sabe. Mandar a notícia ele mesmo para os outros 999 nós faria de N1 um gargalo num cluster grande."
+          "N8 cai. N1 o pinga, não recebe resposta depois de algumas tentativas e o marca como morto: isso é <b>detecção de falhas</b>. Agora só N1 sabe. Mandar a notícia ele mesmo para os outros 999 nós faria de N1 um gargalo num cluster grande."
         ],
         "metrics": [
           {
@@ -485,7 +485,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Rodada 3: todos sabem",
         "text": [
-          "Na rodada 3, N4 conta a N5, o último. Todo nó vivo agora tem N8 marcado como morto e para de mandar tráfego para ele. Nenhum nó mandou mais de 2 mensagens por rodada, e nenhum nó foi especial."
+          "Na rodada 3, N4 conta a N5, o último. Todo nó vivo agora tem N8 marcado como morto e para de mandar tráfego para ele: o cluster <b>convergiu</b>. Nenhum nó mandou mais de 2 mensagens por rodada, e nenhum nó foi especial."
         ],
         "takeaway": "Gossip: sem coordenador, pouco tráfego por nó, e a notícia ainda chega a todos.",
         "metrics": [
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Por que escala: O(log N) rodadas",
         "text": [
-          "Dobrar a cada rodada significa que as rodadas necessárias crescem como log₂ N. Para 1.000 nós, são umas 10 rodadas, então uns 10 segundos a uma rodada por segundo. Cada nó continua mandando só 2 mensagens por segundo, seja qual for o tamanho do cluster. Cassandra e Consul espalham membership assim."
+          "Dobrar a cada rodada significa que as rodadas necessárias crescem como <b>log₂ N</b>. Para 1.000 nós, são umas 10 rodadas, então uns 10 segundos a uma rodada por segundo. Cada nó continua mandando só 2 mensagens por segundo, seja qual for o tamanho do cluster. Cassandra e Consul espalham membership assim."
         ],
         "takeaway": "Gossip alcança N nós em O(log N) rodadas com trabalho constante por nó.",
         "metrics": [

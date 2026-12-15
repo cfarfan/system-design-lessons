@@ -410,7 +410,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ai còn sống? Không ai quản cả",
         "text": [
-          "Một cụm storage không có registry thành viên trung tâm. Mỗi node giữ danh sách riêng xem peer nào còn sống. Khi một node chết, mọi node phải biết, mà không có server nào báo cho tất cả.",
+          "Một cụm storage không có registry thành viên trung tâm. Mỗi node giữ <b>danh sách thành viên</b> riêng: peer nào còn sống. Khi một node chết, mọi node phải biết, mà không có server nào báo cho tất cả.",
           "Đây là 8 node; cụm thật có 1,000."
         ],
         "metrics": [
@@ -427,7 +427,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 nhận ra N8 đã mất",
         "text": [
-          "N8 crash. N1 ping nó, không nhận được trả lời sau vài lần thử, và đánh dấu nó đã chết. Lúc này chỉ N1 biết. Tự gửi tin cho cả 999 node khác sẽ biến N1 thành điểm nghẽn trong một cụm lớn."
+          "N8 crash. N1 ping nó, không nhận được trả lời sau vài lần thử, và đánh dấu nó đã chết: đó là <b>failure detection</b>. Lúc này chỉ N1 biết. Tự gửi tin cho cả 999 node khác sẽ biến N1 thành điểm nghẽn trong một cụm lớn."
         ],
         "metrics": [
           {
@@ -485,7 +485,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vòng 3: ai cũng biết",
         "text": [
-          "Ở vòng 3, N4 báo N5, node cuối cùng. Mọi node còn sống giờ đã đánh dấu N8 chết và ngừng gửi traffic tới nó. Không node nào gửi quá 2 tin mỗi vòng, và không node nào đặc biệt."
+          "Ở vòng 3, N4 báo N5, node cuối cùng. Mọi node còn sống giờ đã đánh dấu N8 chết và ngừng gửi traffic tới nó: cụm đã <b>hội tụ</b>. Không node nào gửi quá 2 tin mỗi vòng, và không node nào đặc biệt."
         ],
         "takeaway": "Gossip: không cần điều phối viên, ít traffic mỗi node, mà tin vẫn tới được mọi người.",
         "metrics": [
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Vì sao nó mở rộng được: O(log N) vòng",
         "text": [
-          "Gấp đôi mỗi vòng nghĩa là số vòng cần tăng theo log₂ N. Với 1,000 node là khoảng 10 vòng, tức khoảng 10 giây nếu mỗi giây một vòng. Mỗi node vẫn chỉ gửi 2 tin mỗi giây, dù cụm lớn tới đâu. Cassandra và Consul lan truyền thành viên theo cách này."
+          "Gấp đôi mỗi vòng nghĩa là số vòng cần tăng theo <b>log₂ N</b>. Với 1,000 node là khoảng 10 vòng, tức khoảng 10 giây nếu mỗi giây một vòng. Mỗi node vẫn chỉ gửi 2 tin mỗi giây, dù cụm lớn tới đâu. Cassandra và Consul lan truyền thành viên theo cách này."
         ],
         "takeaway": "Gossip tới N node trong O(log N) vòng với khối lượng việc không đổi mỗi node.",
         "metrics": [

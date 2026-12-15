@@ -410,7 +410,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chi è vivo? Nessuno comanda",
         "text": [
-          "Un cluster di storage non ha un registro centrale dei membri. Ogni nodo tiene la sua lista dei peer vivi. Quando uno muore, ogni nodo deve scoprirlo, senza un server che lo dica a tutti.",
+          "Un cluster di storage non ha un registro centrale dei membri. Ogni nodo tiene la sua <b>lista dei membri</b>: quali peer sono vivi. Quando uno muore, ogni nodo deve scoprirlo, senza un server che lo dica a tutti.",
           "Qui ci sono 8 nodi; i cluster reali ne hanno 1,000."
         ],
         "metrics": [
@@ -427,7 +427,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 si accorge che N8 non c'è più",
         "text": [
-          "N8 va in crash. N1 gli fa ping, non riceve risposta dopo qualche tentativo, e lo segna come morto. Per ora lo sa solo N1. Mandare lui stesso la notizia a tutti gli altri 999 nodi renderebbe N1 un collo di bottiglia in un cluster grande."
+          "N8 va in crash. N1 gli fa ping, non riceve risposta dopo qualche tentativo, e lo segna come morto: è la <b>failure detection</b>. Per ora lo sa solo N1. Mandare lui stesso la notizia a tutti gli altri 999 nodi renderebbe N1 un collo di bottiglia in un cluster grande."
         ],
         "metrics": [
           {
@@ -485,7 +485,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Round 3: lo sanno tutti",
         "text": [
-          "Nel round 3, N4 lo dice a N5, l'ultimo. Ogni nodo vivo ora ha N8 segnato come morto e smette di mandargli traffico. Nessun nodo ha mandato più di 2 messaggi per round, e nessun nodo era speciale."
+          "Nel round 3, N4 lo dice a N5, l'ultimo. Ogni nodo vivo ora ha N8 segnato come morto e smette di mandargli traffico: il cluster è <b>converso</b>. Nessun nodo ha mandato più di 2 messaggi per round, e nessun nodo era speciale."
         ],
         "takeaway": "Gossip: nessun coordinatore, poco traffico per nodo, e la notizia arriva comunque a tutti.",
         "metrics": [
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Perché scala: O(log N) round",
         "text": [
-          "Raddoppiare a ogni round significa che i round necessari crescono come log₂ N. Per 1,000 nodi sono circa 10 round, quindi circa 10 secondi a un round al secondo. Ogni nodo manda comunque solo 2 messaggi al secondo, qualunque sia la dimensione del cluster. Cassandra e Consul diffondono così l'appartenenza al cluster."
+          "Raddoppiare a ogni round significa che i round necessari crescono come <b>log₂ N</b>. Per 1,000 nodi sono circa 10 round, quindi circa 10 secondi a un round al secondo. Ogni nodo manda comunque solo 2 messaggi al secondo, qualunque sia la dimensione del cluster. Cassandra e Consul diffondono così l'appartenenza al cluster."
         ],
         "takeaway": "Il gossip raggiunge N nodi in O(log N) round con lavoro costante per nodo.",
         "metrics": [

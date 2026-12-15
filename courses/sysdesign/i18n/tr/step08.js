@@ -410,7 +410,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kim canlı? Kimse sorumlu değil",
         "text": [
-          "Bir depolama cluster'ının merkezi bir üye kaydı yok. Her node hangi eşlerin canlı olduğunun kendi listesini tutar. Biri öldüğünde, herkese söyleyen bir sunucu olmadan her node'un bunu öğrenmesi gerekir.",
+          "Bir depolama cluster'ının merkezi bir üye kaydı yok. Her node kendi <b>üyelik listesini</b> tutar: hangi eşler canlı. Biri öldüğünde, herkese söyleyen bir sunucu olmadan her node'un bunu öğrenmesi gerekir.",
           "Burada 8 node var; gerçek cluster'larda 1,000."
         ],
         "metrics": [
@@ -427,7 +427,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1, N8'in gittiğini fark eder",
         "text": [
-          "N8 çöker. N1 onu ping'ler, birkaç denemeden sonra cevap alamaz ve onu ölü olarak işaretler. Şu an yalnızca N1 biliyor. Haberi diğer 999 node'a kendisi göndermek, büyük bir cluster'da N1'i bir darboğaz yapar."
+          "N8 çöker. N1 onu ping'ler, birkaç denemeden sonra cevap alamaz ve onu ölü olarak işaretler: buna <b>hata tespiti</b> denir. Şu an yalnızca N1 biliyor. Haberi diğer 999 node'a kendisi göndermek, büyük bir cluster'da N1'i bir darboğaz yapar."
         ],
         "metrics": [
           {
@@ -485,7 +485,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Tur 3: herkes biliyor",
         "text": [
-          "3. turda N4 sonuncuya, N5'e anlatır. Artık her canlı node N8'i ölü olarak işaretlemiştir ve ona trafik göndermeyi bırakır. Hiçbir node turda 2'den fazla mesaj göndermedi ve hiçbir node özel değildi."
+          "3. turda N4 sonuncuya, N5'e anlatır. Artık her canlı node N8'i ölü olarak işaretlemiştir ve ona trafik göndermeyi bırakır: cluster <b>yakınsamıştır</b>. Hiçbir node turda 2'den fazla mesaj göndermedi ve hiçbir node özel değildi."
         ],
         "takeaway": "Gossip: koordinatör yok, node başına az trafik, ve haber yine herkese ulaşır.",
         "metrics": [
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Neden ölçeklenir: O(log N) tur",
         "text": [
-          "Her turda ikiye katlanmak, gereken tur sayısının log₂ N gibi büyümesi demektir. 1,000 node için bu yaklaşık 10 tur, yani saniyede bir turla yaklaşık 10 saniye. Cluster boyutu ne olursa olsun her node yine saniyede yalnızca 2 mesaj gönderir. Cassandra ve Consul üyeliği bu şekilde yayar."
+          "Her turda ikiye katlanmak, gereken tur sayısının <b>log₂ N</b> gibi büyümesi demektir. 1,000 node için bu yaklaşık 10 tur, yani saniyede bir turla yaklaşık 10 saniye. Cluster boyutu ne olursa olsun her node yine saniyede yalnızca 2 mesaj gönderir. Cassandra ve Consul üyeliği bu şekilde yayar."
         ],
         "takeaway": "Gossip, node başına sabit işle N node'a O(log N) turda ulaşır.",
         "metrics": [

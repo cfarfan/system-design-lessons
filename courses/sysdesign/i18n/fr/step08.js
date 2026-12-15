@@ -410,7 +410,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Qui est vivant ? Personne n'est aux commandes",
         "text": [
-          "Un cluster de stockage n'a pas de registre central des membres. Chaque nœud tient sa propre liste des pairs vivants. Quand l'un meurt, chaque nœud doit l'apprendre, sans serveur qui prévient tout le monde.",
+          "Un cluster de stockage n'a pas de registre central des membres. Chaque nœud tient sa propre <b>liste des membres</b> : les pairs vivants. Quand l'un meurt, chaque nœud doit l'apprendre, sans serveur qui prévient tout le monde.",
           "Voici 8 nœuds ; les vrais clusters en ont 1 000."
         ],
         "metrics": [
@@ -427,7 +427,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 remarque que N8 a disparu",
         "text": [
-          "N8 plante. N1 le pingue, n'obtient pas de réponse après quelques essais, et le marque mort. Pour l'instant, seul N1 le sait. Envoyer lui-même la nouvelle aux 999 autres nœuds ferait de N1 un goulot d'étranglement dans un grand cluster."
+          "N8 plante. N1 le pingue, n'obtient pas de réponse après quelques essais, et le marque mort : c'est la <b>détection de pannes</b>. Pour l'instant, seul N1 le sait. Envoyer lui-même la nouvelle aux 999 autres nœuds ferait de N1 un goulot d'étranglement dans un grand cluster."
         ],
         "metrics": [
           {
@@ -485,7 +485,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Round 3 : tout le monde sait",
         "text": [
-          "Au round 3, N4 prévient N5, le dernier. Chaque nœud vivant a maintenant N8 marqué mort et cesse de lui envoyer du trafic. Aucun nœud n'a envoyé plus de 2 messages par round, et aucun n'était spécial."
+          "Au round 3, N4 prévient N5, le dernier. Chaque nœud vivant a maintenant N8 marqué mort et cesse de lui envoyer du trafic : le cluster a <b>convergé</b>. Aucun nœud n'a envoyé plus de 2 messages par round, et aucun n'était spécial."
         ],
         "takeaway": "Gossip : pas de coordinateur, peu de trafic par nœud, et la nouvelle atteint quand même tout le monde.",
         "metrics": [
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pourquoi ça scale : O(log N) rounds",
         "text": [
-          "Doubler à chaque round veut dire que le nombre de rounds croît comme log₂ N. Pour 1 000 nœuds, c'est environ 10 rounds, donc environ 10 secondes à un round par seconde. Chaque nœud n'envoie toujours que 2 messages par seconde, quelle que soit la taille du cluster. Cassandra et Consul propagent l'appartenance de cette façon."
+          "Doubler à chaque round veut dire que le nombre de rounds croît comme <b>log₂ N</b>. Pour 1 000 nœuds, c'est environ 10 rounds, donc environ 10 secondes à un round par seconde. Chaque nœud n'envoie toujours que 2 messages par seconde, quelle que soit la taille du cluster. Cassandra et Consul propagent l'appartenance de cette façon."
         ],
         "takeaway": "Le gossip atteint N nœuds en O(log N) rounds avec un travail constant par nœud.",
         "metrics": [

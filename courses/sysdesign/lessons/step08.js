@@ -218,13 +218,13 @@ window.LESSONS.push({
   steps: [
     {
       title: 'Who is alive? No one is in charge',
-      text: ['A storage cluster has no central registry of members. Each node keeps its own list of which peers are alive. When one dies, every node must find out, without a server that tells everyone.', 'Here are 8 nodes; real clusters have 1,000.'],
+      text: ['A storage cluster has no central registry of members. Each node keeps its own <b>membership list</b>: which peers are alive. When one dies, every node must find out, without a server that tells everyone.', 'Here are 8 nodes; real clusters have 1,000.'],
       focus: ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8'],
       metrics: [{ label: 'Nodes', value: '8' }, { label: 'Central server', value: 'none', tone: 'info' }],
     },
     {
       title: 'N1 notices that N8 is gone',
-      text: ['N8 crashes. N1 pings it, gets no answer after a few tries, and marks it dead. Right now only N1 knows. Sending the news to all 999 other nodes itself would make N1 a bottleneck in a big cluster.'],
+      text: ['N8 crashes. N1 pings it, gets no answer after a few tries, and marks it dead: that is <b>failure detection</b>. Right now only N1 knows. Sending the news to all 999 other nodes itself would make N1 a bottleneck in a big cluster.'],
       focus: ['n1', 'n8', 'n1-n8'],
       flows: [{ edge: 'n1-n8', label: 'ping', count: 2 }],
       states: { n8: 'bad', n1: 'warn' },
@@ -249,7 +249,7 @@ window.LESSONS.push({
     },
     {
       title: 'Round 3: everyone knows',
-      text: ['In round 3, N4 tells N5, the last one. Every live node now has N8 marked dead and stops sending it traffic. No node sent more than 2 messages per round, and no node was special.'],
+      text: ['In round 3, N4 tells N5, the last one. Every live node now has N8 marked dead and stops sending it traffic: the cluster has <b>converged</b>. No node sent more than 2 messages per round, and no node was special.'],
       focus: ['n4', 'n5', 'n4-n5', 'n1', 'n2', 'n3', 'n6', 'n7'],
       flows: [{ edge: 'n4-n5', label: 'N8 dead', tone: 'good' }],
       states: { n8: 'bad', n1: 'good', n2: 'good', n3: 'good', n4: 'good', n6: 'good', n7: 'good', n5: ['good', 'pulse'] },
@@ -258,7 +258,7 @@ window.LESSONS.push({
     },
     {
       title: 'Why it scales: O(log N) rounds',
-      text: ['Doubling each round means the rounds needed grow like log₂ N. For 1,000 nodes that is about 10 rounds, so about 10 seconds at one round per second. Each node still sends just 2 messages a second, whatever the cluster size. Cassandra and Consul spread membership this way.'],
+      text: ['Doubling each round means the rounds needed grow like <b>log₂ N</b>. For 1,000 nodes that is about 10 rounds, so about 10 seconds at one round per second. Each node still sends just 2 messages a second, whatever the cluster size. Cassandra and Consul spread membership this way.'],
       focus: ['rule', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7'],
       states: { n8: 'bad', n1: 'good', n2: 'good', n3: 'good', n4: 'good', n5: 'good', n6: 'good', n7: 'good' },
       metrics: [{ label: 'Nodes', value: '1,000', tone: 'info' }, { label: 'Rounds', value: '~10', tone: 'good' }, { label: 'Msgs / node / s', value: '2', tone: 'good' }],

@@ -410,7 +410,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Siapa yang hidup? Tak ada yang memimpin",
         "text": [
-          "Sebuah cluster storage tak punya registry anggota pusat. Setiap node menyimpan daftarnya sendiri tentang peer mana yang hidup. Saat satu mati, setiap node harus tahu, tanpa server yang memberi tahu semua orang.",
+          "Sebuah cluster storage tak punya registry anggota pusat. Setiap node menyimpan <b>daftar anggota</b> sendiri: peer mana yang hidup. Saat satu mati, setiap node harus tahu, tanpa server yang memberi tahu semua orang.",
           "Di sini ada 8 node; cluster nyata punya 1,000."
         ],
         "metrics": [
@@ -427,7 +427,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 sadar bahwa N8 hilang",
         "text": [
-          "N8 crash. N1 melakukan ping, tak mendapat jawaban setelah beberapa kali coba, dan menandainya mati. Saat ini hanya N1 yang tahu. Mengirim kabar ke 999 node lain sendirian akan menjadikan N1 bottleneck di cluster besar."
+          "N8 crash. N1 melakukan ping, tak mendapat jawaban setelah beberapa kali coba, dan menandainya mati: inilah <b>failure detection</b>. Saat ini hanya N1 yang tahu. Mengirim kabar ke 999 node lain sendirian akan menjadikan N1 bottleneck di cluster besar."
         ],
         "metrics": [
           {
@@ -485,7 +485,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Putaran 3: semua tahu",
         "text": [
-          "Di putaran 3, N4 memberi tahu N5, yang terakhir. Setiap node hidup kini menandai N8 mati dan berhenti mengirim traffic ke sana. Tak ada node yang mengirim lebih dari 2 pesan per putaran, dan tak ada node yang istimewa."
+          "Di putaran 3, N4 memberi tahu N5, yang terakhir. Setiap node hidup kini menandai N8 mati dan berhenti mengirim traffic ke sana: cluster sudah <b>konvergen</b>. Tak ada node yang mengirim lebih dari 2 pesan per putaran, dan tak ada node yang istimewa."
         ],
         "takeaway": "Gossip: tanpa koordinator, sedikit traffic per node, dan kabarnya tetap sampai ke semua.",
         "metrics": [
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kenapa bisa scale: O(log N) putaran",
         "text": [
-          "Berlipat dua setiap putaran berarti jumlah putaran yang dibutuhkan tumbuh seperti log₂ N. Untuk 1,000 node itu sekitar 10 putaran, jadi sekitar 10 detik dengan satu putaran per detik. Setiap node tetap hanya mengirim 2 pesan per detik, berapa pun ukuran cluster-nya. Cassandra dan Consul menyebarkan keanggotaan dengan cara ini."
+          "Berlipat dua setiap putaran berarti jumlah putaran yang dibutuhkan tumbuh seperti <b>log₂ N</b>. Untuk 1,000 node itu sekitar 10 putaran, jadi sekitar 10 detik dengan satu putaran per detik. Setiap node tetap hanya mengirim 2 pesan per detik, berapa pun ukuran cluster-nya. Cassandra dan Consul menyebarkan keanggotaan dengan cara ini."
         ],
         "takeaway": "Gossip menjangkau N node dalam O(log N) putaran dengan kerja konstan per node.",
         "metrics": [

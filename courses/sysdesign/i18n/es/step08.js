@@ -242,7 +242,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "¿Quién está vivo? Nadie está a cargo",
         "text": [
-          "Un cluster de almacenamiento no tiene un registro central de miembros. Cada nodo lleva su propia lista de qué pares están vivos. Cuando uno muere, todos los nodos deben enterarse, sin un servidor que avise a todos.",
+          "Un cluster de almacenamiento no tiene un registro central de miembros. Cada nodo lleva su propia <b>lista de miembros</b>: qué pares están vivos. Cuando uno muere, todos los nodos deben enterarse, sin un servidor que avise a todos.",
           "Aquí hay 8 nodos; los clusters reales tienen 1,000."
         ],
         "metrics": [
@@ -253,7 +253,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 nota que N8 no está",
         "text": [
-          "N8 se cae. N1 le hace ping, no recibe respuesta tras unos intentos y lo marca muerto. Ahora solo N1 lo sabe. Enviar la noticia él mismo a los otros 999 nodos haría de N1 un cuello de botella en un cluster grande."
+          "N8 se cae. N1 le hace ping, no recibe respuesta tras unos intentos y lo marca muerto: eso es <b>detección de fallos</b>. Ahora solo N1 lo sabe. Enviar la noticia él mismo a los otros 999 nodos haría de N1 un cuello de botella en un cluster grande."
         ],
         "metrics": [ { "label": "Saben que N8 murió", "value": "1 / 7" } ],
         "flows": [ "ping" ],
@@ -284,7 +284,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ronda 3: todos lo saben",
         "text": [
-          "En la ronda 3, N4 le cuenta a N5, el último. Cada nodo vivo tiene ahora a N8 marcado como muerto y deja de enviarle tráfico. Ningún nodo envió más de 2 mensajes por ronda, y ninguno fue especial."
+          "En la ronda 3, N4 le cuenta a N5, el último. Cada nodo vivo tiene ahora a N8 marcado como muerto y deja de enviarle tráfico: el cluster <b>convergió</b>. Ningún nodo envió más de 2 mensajes por ronda, y ninguno fue especial."
         ],
         "takeaway": "Gossip: sin coordinador, poco tráfico por nodo, y la noticia igual llega a todos.",
         "metrics": [
@@ -296,7 +296,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Por qué escala: O(log N) rondas",
         "text": [
-          "Duplicar en cada ronda significa que las rondas necesarias crecen como log₂ N. Para 1,000 nodos son unas 10 rondas, o sea unos 10 segundos a una ronda por segundo. Cada nodo sigue enviando solo 2 mensajes por segundo, sea cual sea el tamaño del cluster. Cassandra y Consul difunden la membresía así."
+          "Duplicar en cada ronda significa que las rondas necesarias crecen como <b>log₂ N</b>. Para 1,000 nodos son unas 10 rondas, o sea unos 10 segundos a una ronda por segundo. Cada nodo sigue enviando solo 2 mensajes por segundo, sea cual sea el tamaño del cluster. Cassandra y Consul difunden la membresía así."
         ],
         "takeaway": "El gossip llega a N nodos en O(log N) rondas con trabajo constante por nodo.",
         "metrics": [

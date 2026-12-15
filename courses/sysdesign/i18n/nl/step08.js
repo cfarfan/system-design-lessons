@@ -394,7 +394,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wie leeft er? Niemand is de baas",
         "text": [
-          "Een storagecluster heeft geen centraal register van leden. Elke node houdt zijn eigen lijst bij van welke peers leven. Als er een sterft, moet elke node het te weten komen, zonder een server die het iedereen vertelt.",
+          "Een storagecluster heeft geen centraal register van leden. Elke node houdt zijn eigen <b>ledenlijst</b> bij: welke peers leven. Als er een sterft, moet elke node het te weten komen, zonder een server die het iedereen vertelt.",
           "Hier zijn 8 nodes; echte clusters hebben er 1.000."
         ],
         "metrics": [
@@ -411,7 +411,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 merkt dat N8 weg is",
         "text": [
-          "N8 crasht. N1 pingt hem, krijgt na een paar pogingen geen antwoord en markeert hem als dood. Nu weet alleen N1 het. Als N1 het nieuws zelf naar alle 999 andere nodes stuurt, wordt hij in een groot cluster een bottleneck."
+          "N8 crasht. N1 pingt hem, krijgt na een paar pogingen geen antwoord en markeert hem als dood: dat is <b>failure detection</b>. Nu weet alleen N1 het. Als N1 het nieuws zelf naar alle 999 andere nodes stuurt, wordt hij in een groot cluster een bottleneck."
         ],
         "metrics": [
           {
@@ -469,7 +469,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ronde 3: iedereen weet het",
         "text": [
-          "In ronde 3 vertelt N4 het aan N5, de laatste. Elke levende node heeft N8 nu als dood gemarkeerd en stuurt er geen verkeer meer heen. Geen node stuurde meer dan 2 berichten per ronde, en geen node was speciaal."
+          "In ronde 3 vertelt N4 het aan N5, de laatste. Elke levende node heeft N8 nu als dood gemarkeerd en stuurt er geen verkeer meer heen: het cluster is <b>geconvergeerd</b>. Geen node stuurde meer dan 2 berichten per ronde, en geen node was speciaal."
         ],
         "takeaway": "Gossip: geen coördinator, weinig verkeer per node, en het nieuws bereikt toch iedereen.",
         "metrics": [
@@ -489,7 +489,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Waarom het schaalt: O(log N) rondes",
         "text": [
-          "Elke ronde verdubbelen betekent dat het aantal nodige rondes groeit als log₂ N. Voor 1.000 nodes is dat zo'n 10 rondes, dus zo'n 10 seconden bij één ronde per seconde. Elke node stuurt nog steeds maar 2 berichten per seconde, hoe groot het cluster ook is. Cassandra en Consul verspreiden zo het lidmaatschap."
+          "Elke ronde verdubbelen betekent dat het aantal nodige rondes groeit als <b>log₂ N</b>. Voor 1.000 nodes is dat zo'n 10 rondes, dus zo'n 10 seconden bij één ronde per seconde. Elke node stuurt nog steeds maar 2 berichten per seconde, hoe groot het cluster ook is. Cassandra en Consul verspreiden zo het lidmaatschap."
         ],
         "takeaway": "Gossip bereikt N nodes in O(log N) rondes met constant werk per node.",
         "metrics": [

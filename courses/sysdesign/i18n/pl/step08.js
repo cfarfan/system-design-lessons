@@ -410,7 +410,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kto żyje? Nikt tu nie rządzi",
         "text": [
-          "Klaster magazynu nie ma centralnego rejestru członków. Każdy węzeł trzyma własną listę żywych sąsiadów. Gdy jeden pada, każdy węzeł musi się o tym dowiedzieć, bez serwera, który mówi wszystkim.",
+          "Klaster magazynu nie ma centralnego rejestru członków. Każdy węzeł trzyma własną <b>listę członków</b>: którzy sąsiedzi żyją. Gdy jeden pada, każdy węzeł musi się o tym dowiedzieć, bez serwera, który mówi wszystkim.",
           "Tu jest 8 węzłów; prawdziwe klastry mają 1000."
         ],
         "metrics": [
@@ -427,7 +427,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 zauważa, że N8 zniknął",
         "text": [
-          "N8 pada. N1 go pinguje, po kilku próbach nie dostaje odpowiedzi i oznacza go jako martwego. Na razie wie tylko N1. Gdyby N1 sam wysłał wieść do wszystkich 999 pozostałych węzłów, w dużym klastrze stałby się wąskim gardłem."
+          "N8 pada. N1 go pinguje, po kilku próbach nie dostaje odpowiedzi i oznacza go jako martwego: to <b>wykrywanie awarii</b>. Na razie wie tylko N1. Gdyby N1 sam wysłał wieść do wszystkich 999 pozostałych węzłów, w dużym klastrze stałby się wąskim gardłem."
         ],
         "metrics": [
           {
@@ -485,7 +485,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Runda 3: wszyscy wiedzą",
         "text": [
-          "W rundzie 3 N4 mówi N5, ostatniemu. Każdy żywy węzeł ma teraz N8 oznaczonego jako martwy i przestaje wysyłać mu ruch. Żaden węzeł nie wysłał więcej niż 2 wiadomości na rundę i żaden nie był wyjątkowy."
+          "W rundzie 3 N4 mówi N5, ostatniemu. Każdy żywy węzeł ma teraz N8 oznaczonego jako martwy i przestaje wysyłać mu ruch: klaster <b>osiągnął zbieżność</b>. Żaden węzeł nie wysłał więcej niż 2 wiadomości na rundę i żaden nie był wyjątkowy."
         ],
         "takeaway": "Gossip: bez koordynatora, mało ruchu na węzeł, a wieść i tak dociera do wszystkich.",
         "metrics": [
@@ -505,7 +505,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dlaczego to się skaluje: O(log N) rund",
         "text": [
-          "Podwajanie co rundę znaczy, że liczba potrzebnych rund rośnie jak log₂ N. Dla 1000 węzłów to około 10 rund, czyli około 10 sekund przy jednej rundzie na sekundę. Każdy węzeł wciąż wysyła tylko 2 wiadomości na sekundę, niezależnie od rozmiaru klastra. Cassandra i Consul roznoszą członkostwo właśnie tak."
+          "Podwajanie co rundę znaczy, że liczba potrzebnych rund rośnie jak <b>log₂ N</b>. Dla 1000 węzłów to około 10 rund, czyli około 10 sekund przy jednej rundzie na sekundę. Każdy węzeł wciąż wysyła tylko 2 wiadomości na sekundę, niezależnie od rozmiaru klastra. Cassandra i Consul roznoszą członkostwo właśnie tak."
         ],
         "takeaway": "Gossip dociera do N węzłów w O(log N) rundach przy stałej pracy na węzeł.",
         "metrics": [

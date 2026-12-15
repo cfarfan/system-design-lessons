@@ -245,7 +245,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wer lebt? Niemand hat das Sagen",
         "text": [
-          "Ein Speicher-Cluster hat kein zentrales Register seiner Mitglieder. Jeder Knoten führt seine eigene Liste, welche Peers leben. Stirbt einer, muss jeder Knoten es erfahren, ohne einen Server, der es allen sagt.",
+          "Ein Speicher-Cluster hat kein zentrales Register seiner Mitglieder. Jeder Knoten führt seine eigene <b>Mitgliederliste</b>: welche Peers leben. Stirbt einer, muss jeder Knoten es erfahren, ohne einen Server, der es allen sagt.",
           "Hier sind es 8 Knoten; echte Cluster haben 1.000."
         ],
         "metrics": [
@@ -256,7 +256,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "N1 bemerkt, dass N8 weg ist",
         "text": [
-          "N8 stürzt ab. N1 pingt ihn an, bekommt nach ein paar Versuchen keine Antwort und markiert ihn als tot. Gerade weiß es nur N1. Die Nachricht selbst an alle 999 anderen Knoten zu schicken, würde N1 in einem großen Cluster zum Engpass machen."
+          "N8 stürzt ab. N1 pingt ihn an, bekommt nach ein paar Versuchen keine Antwort und markiert ihn als tot: das ist <b>Failure Detection</b>. Gerade weiß es nur N1. Die Nachricht selbst an alle 999 anderen Knoten zu schicken, würde N1 in einem großen Cluster zum Engpass machen."
         ],
         "metrics": [ { "label": "Wissen: N8 tot", "value": "1 / 7" } ],
         "flows": [ "Ping" ],
@@ -287,7 +287,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Runde 3: Alle wissen es",
         "text": [
-          "In Runde 3 erzählt N4 es N5, dem Letzten. Jeder lebende Knoten hat N8 jetzt als tot markiert und schickt ihm keinen Traffic mehr. Kein Knoten schickte mehr als 2 Nachrichten pro Runde, und kein Knoten war besonders."
+          "In Runde 3 erzählt N4 es N5, dem Letzten. Jeder lebende Knoten hat N8 jetzt als tot markiert und schickt ihm keinen Traffic mehr: der Cluster ist <b>konvergiert</b>. Kein Knoten schickte mehr als 2 Nachrichten pro Runde, und kein Knoten war besonders."
         ],
         "takeaway": "Gossip: kein Koordinator, wenig Traffic pro Knoten, und die Nachricht erreicht trotzdem alle.",
         "metrics": [
@@ -299,7 +299,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Warum es skaliert: O(log N) Runden",
         "text": [
-          "Verdopplung pro Runde heißt, die nötigen Runden wachsen wie log₂ N. Bei 1.000 Knoten sind das etwa 10 Runden, also etwa 10 Sekunden bei einer Runde pro Sekunde. Jeder Knoten schickt weiter nur 2 Nachrichten pro Sekunde, egal wie groß der Cluster ist. Cassandra und Consul verbreiten Mitgliedschaft auf diese Weise."
+          "Verdopplung pro Runde heißt, die nötigen Runden wachsen wie <b>log₂ N</b>. Bei 1.000 Knoten sind das etwa 10 Runden, also etwa 10 Sekunden bei einer Runde pro Sekunde. Jeder Knoten schickt weiter nur 2 Nachrichten pro Sekunde, egal wie groß der Cluster ist. Cassandra und Consul verbreiten Mitgliedschaft auf diese Weise."
         ],
         "takeaway": "Gossip erreicht N Knoten in O(log N) Runden bei konstanter Arbeit pro Knoten.",
         "metrics": [
