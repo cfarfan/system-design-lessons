@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "1% chậm nhất",
+            "label": "p99 (1% chậm nhất)",
             "value": "4 s"
           }
         ],
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "1% chậm nhất",
+            "label": "p99 (1% chậm nhất)",
             "value": "400 ms"
           }
         ],
@@ -137,7 +137,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "1% chậm nhất",
+            "label": "p99 (1% chậm nhất)",
             "value": "350 ms"
           },
           {

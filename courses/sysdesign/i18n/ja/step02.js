@@ -50,7 +50,7 @@ Object.assign(FR_I18N.lessons, {
           "s2": "処理中12 · CPU 98%",
           "s3": "処理中4 · CPU 40%"
         },
-        "metrics": [ { "label": "最遅の1%", "value": "4 s" } ],
+        "metrics": [ { "label": "p99（最遅の1%）", "value": "4 s" } ],
         "flows": [ "レポート", "次の番", null, null ]
       },
       {
@@ -61,7 +61,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "ラウンドロビンは順番を数え、最小コネクションは処理中の仕事を数えます。",
         "subs": { "lb": "最小コネクション" },
-        "metrics": [ { "label": "最遅の1%", "value": "400 ms" } ],
+        "metrics": [ { "label": "p99（最遅の1%）", "value": "400 ms" } ],
         "flows": [ "次", "次", null ],
         "callout": "処理中: s1 3 · s2 12 · s3 4"
       },
@@ -78,7 +78,7 @@ Object.assign(FR_I18N.lessons, {
           "s3": "処理中4 · CPU 45%"
         },
         "metrics": [
-          { "label": "最遅の1%", "value": "350 ms" },
+          { "label": "p99（最遅の1%）", "value": "350 ms" },
           { "label": "負荷", "value": "均等" }
         ],
         "flows": [ "次", null, null ]

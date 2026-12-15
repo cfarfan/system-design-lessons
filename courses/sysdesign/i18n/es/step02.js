@@ -52,7 +52,7 @@ Object.assign(FR_I18N.lessons, {
           "s2": "12 abiertos · CPU 98%",
           "s3": "4 abiertos · CPU 40%"
         },
-        "metrics": [ { "label": "1% más lento", "value": "4 s" } ],
+        "metrics": [ { "label": "p99 (1% más lento)", "value": "4 s" } ],
         "flows": [ "reporte", "su turno", null, null ]
       },
       {
@@ -63,7 +63,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Round-robin cuenta turnos; least connections cuenta trabajo en curso.",
         "subs": { "lb": "least connections" },
-        "metrics": [ { "label": "1% más lento", "value": "400 ms" } ],
+        "metrics": [ { "label": "p99 (1% más lento)", "value": "400 ms" } ],
         "flows": [ "sig.", "sig.", null ],
         "callout": "abiertos: s1 3 · s2 12 · s3 4"
       },
@@ -80,7 +80,7 @@ Object.assign(FR_I18N.lessons, {
           "s3": "4 abiertos · CPU 45%"
         },
         "metrics": [
-          { "label": "1% más lento", "value": "350 ms" },
+          { "label": "p99 (1% más lento)", "value": "350 ms" },
           { "label": "Carga", "value": "pareja" }
         ],
         "flows": [ "sig.", null, null ]

@@ -64,7 +64,7 @@ window.LESSONS.push({
       ],
       subs: { s1: '3 open · CPU 35%', s2: '12 open · CPU 98%', s3: '4 open · CPU 40%' },
       states: { s2: 'bad' },
-      metrics: [{ label: 'Slowest 1%', value: '4 s', tone: 'bad' }],
+      metrics: [{ label: 'p99 (slowest 1%)', value: '4 s', tone: 'bad' }],
     },
     {
       title: 'Least connections: pick the least busy',
@@ -81,7 +81,7 @@ window.LESSONS.push({
       subs: { lb: 'least connections' },
       states: { s2: 'warn', s1: 'good', s3: 'good' },
       callout: { node: 'lb', text: 'open now: s1 3 · s2 12 · s3 4', below: true },
-      metrics: [{ label: 'Slowest 1%', value: '400 ms', tone: 'good' }],
+      metrics: [{ label: 'p99 (slowest 1%)', value: '400 ms', tone: 'good' }],
       takeaway: 'Round-robin counts turns; least connections counts work in progress.',
     },
     {
@@ -98,7 +98,7 @@ window.LESSONS.push({
       ],
       subs: { s1: '4 open · CPU 45%', s2: '3 open · CPU 40%', s3: '4 open · CPU 45%' },
       states: { s1: 'good', s2: 'good', s3: 'good' },
-      metrics: [{ label: 'Slowest 1%', value: '350 ms', tone: 'good' }, { label: 'Servers busy', value: 'even', tone: 'good' }],
+      metrics: [{ label: 'p99 (slowest 1%)', value: '350 ms', tone: 'good' }, { label: 'Servers busy', value: 'even', tone: 'good' }],
       takeaway: 'Pick the algorithm by how much request costs differ.',
     },
   ],

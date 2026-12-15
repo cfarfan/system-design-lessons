@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "Худший 1%",
+            "label": "p99 (Худший 1%)",
             "value": "4 с"
           }
         ],
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "Худший 1%",
+            "label": "p99 (Худший 1%)",
             "value": "400 мс"
           }
         ],
@@ -137,7 +137,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "Худший 1%",
+            "label": "p99 (Худший 1%)",
             "value": "350 мс"
           },
           {

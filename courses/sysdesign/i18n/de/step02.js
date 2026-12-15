@@ -50,7 +50,7 @@ Object.assign(FR_I18N.lessons, {
           "s2": "12 offen · CPU 98%",
           "s3": "4 offen · CPU 40%"
         },
-        "metrics": [ { "label": "Langsamste 1%", "value": "4 s" } ],
+        "metrics": [ { "label": "p99 (Langsamste 1%)", "value": "4 s" } ],
         "flows": [ "Report", "nächste Runde", null, null ]
       },
       {
@@ -61,7 +61,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Round-Robin zählt Runden; Least Connections zählt laufende Arbeit.",
         "subs": { "lb": "Least Connections" },
-        "metrics": [ { "label": "Langsamste 1%", "value": "400 ms" } ],
+        "metrics": [ { "label": "p99 (Langsamste 1%)", "value": "400 ms" } ],
         "flows": [ "nächster", "nächster", null ],
         "callout": "offen: s1 3 · s2 12 · s3 4"
       },
@@ -78,7 +78,7 @@ Object.assign(FR_I18N.lessons, {
           "s3": "4 offen · CPU 45%"
         },
         "metrics": [
-          { "label": "Langsamste 1%", "value": "350 ms" },
+          { "label": "p99 (Langsamste 1%)", "value": "350 ms" },
           { "label": "Auslastung", "value": "gleichmäßig" }
         ],
         "flows": [ "nächster", null, null ]

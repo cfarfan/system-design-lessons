@@ -50,7 +50,7 @@ Object.assign(FR_I18N.lessons, {
           "s2": "12 ανοιχτά · CPU 98%",
           "s3": "4 ανοιχτά · CPU 40%"
         },
-        "metrics": [ { "label": "Πιο αργό 1%", "value": "4 s" } ],
+        "metrics": [ { "label": "p99 (Πιο αργό 1%)", "value": "4 s" } ],
         "flows": [ "report", "σειρά του", null, null ]
       },
       {
@@ -61,7 +61,7 @@ Object.assign(FR_I18N.lessons, {
         ],
         "takeaway": "Το round-robin μετρά σειρές· το least connections μετρά τη δουλειά σε εξέλιξη.",
         "subs": { "lb": "least connections" },
-        "metrics": [ { "label": "Πιο αργό 1%", "value": "400 ms" } ],
+        "metrics": [ { "label": "p99 (Πιο αργό 1%)", "value": "400 ms" } ],
         "flows": [ "επόμενο", "επόμενο", null ],
         "callout": "ανοιχτά: s1 3 · s2 12 · s3 4"
       },
@@ -78,7 +78,7 @@ Object.assign(FR_I18N.lessons, {
           "s3": "4 ανοιχτά · CPU 45%"
         },
         "metrics": [
-          { "label": "Πιο αργό 1%", "value": "350 ms" },
+          { "label": "p99 (Πιο αργό 1%)", "value": "350 ms" },
           { "label": "Φόρτος servers", "value": "ίσος" }
         ],
         "flows": [ "επόμενο", null, null ]

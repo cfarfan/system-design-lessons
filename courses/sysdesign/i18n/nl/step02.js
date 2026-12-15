@@ -89,7 +89,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "Traagste 1%",
+            "label": "p99 (Traagste 1%)",
             "value": "4 s"
           }
         ],
@@ -112,7 +112,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "Traagste 1%",
+            "label": "p99 (Traagste 1%)",
             "value": "400 ms"
           }
         ],
@@ -137,7 +137,7 @@ Object.assign(FR_I18N.lessons, {
         },
         "metrics": [
           {
-            "label": "Traagste 1%",
+            "label": "p99 (Traagste 1%)",
             "value": "350 ms"
           },
           {
