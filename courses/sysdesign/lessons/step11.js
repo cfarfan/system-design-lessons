@@ -195,7 +195,7 @@ window.LESSONS.push({
     { id: 'sara', label: 'Sara', sub: '300 followers', kind: 'client', icon: 'mobile', x: 120, y: 100, w: 170 },
     { id: 'post', label: 'Post service', sub: 'saves the post row', kind: 'service', icon: 'edit', x: 420, y: 100, w: 200 },
     { id: 'blob', label: 'Object storage', sub: 'photo + CDN', kind: 'infra', icon: 'cloud', x: 765, y: 100, w: 220, appear: 1 },
-    { id: 'queue', label: 'Queue', sub: 'new-post events', kind: 'infra', icon: 'queue', x: 420, y: 275, w: 200, appear: 2 },
+    { id: 'queue', label: 'Queue', sub: 'new-post events', kind: 'data', icon: 'queue', x: 420, y: 275, w: 200, appear: 2 },
     { id: 'work', label: 'Fan-out workers', sub: 'look up followers', kind: 'service', icon: 'split', x: 765, y: 275, w: 220, appear: 3 },
     { id: 'cache', label: 'Feed cache', sub: 'post ids per user', kind: 'data', icon: 'list', x: 765, y: 450, w: 220, appear: 4 },
     { id: 'feed', label: 'Feed service', sub: 'reads, ranks', kind: 'service', icon: 'rank', x: 420, y: 450, w: 200, appear: 5 },

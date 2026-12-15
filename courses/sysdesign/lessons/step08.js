@@ -5,7 +5,7 @@ window.LESSONS.push({
   title: 'Leader election',
   summary: 'Three database nodes agree on one leader; when it crashes, a new one is elected in about 300 ms and the term goes from 4 to 5.',
   nodes: [
-    { id: 'cl', label: 'App servers', sub: 'send writes', kind: 'client', icon: 'laptop', x: 130, y: 100, w: 170 },
+    { id: 'cl', label: 'App servers', sub: 'send writes', kind: 'service', icon: 'server', x: 130, y: 100, w: 170 },
     { id: 'a', label: 'Node A', sub: 'LEADER · term 4', kind: 'data', icon: 'database', x: 480, y: 100, w: 190 },
     { id: 'b', label: 'Node B', sub: 'follower · term 4', kind: 'data', icon: 'database', x: 250, y: 410, w: 190 },
     { id: 'c', label: 'Node C', sub: 'follower · term 4', kind: 'data', icon: 'database', x: 760, y: 410, w: 190 },

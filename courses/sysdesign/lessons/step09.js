@@ -101,7 +101,7 @@ window.LESSONS.push({
     { id: 'svc', label: 'Order service', sub: 'checkout', kind: 'service', icon: 'cart', x: 120, y: 270, w: 170 },
     { id: 'orders', label: 'orders table', sub: '#1042 · $58', kind: 'data', icon: 'table', x: 400, y: 140, w: 180 },
     { id: 'outbox', label: 'outbox table', sub: 'events to send', kind: 'data', icon: 'inbox', x: 400, y: 410, w: 180, appear: 2 },
-    { id: 'broker', label: 'Message broker', sub: 'Kafka topic', kind: 'infra', icon: 'queue', x: 650, y: 270, w: 180 },
+    { id: 'broker', label: 'Message broker', sub: 'Kafka topic', kind: 'data', icon: 'queue', x: 650, y: 270, w: 180 },
     { id: 'relay', label: 'Relay', sub: 'polls every 1 s', kind: 'service', icon: 'route', x: 650, y: 440, w: 190, appear: 3 },
     { id: 'email', label: 'Email service', sub: 'sends receipts', kind: 'service', icon: 'mail', x: 850, y: 120, w: 170 },
   ],
