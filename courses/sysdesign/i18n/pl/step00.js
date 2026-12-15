@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Trzymaj pliki w object storage, nie w bazie danych",
           "Dodaj więcej serwerów aplikacji",
-          "Użyj szybszego języka programowania"
+          "Postaw cache przed bazą danych"
         ],
         "why": "Setki terabajtów dużych plików należą do taniego, skalowalnego object storage; baza trzyma tylko metadane."
       }

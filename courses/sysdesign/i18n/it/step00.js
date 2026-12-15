@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Salva i file in un object storage, non nel database",
           "Aggiungi più app server",
-          "Usa un linguaggio di programmazione più veloce"
+          "Metti una cache davanti al database"
         ],
         "why": "Centinaia di terabyte di file grandi vanno in un object storage economico e scalabile; il database tiene solo i metadati."
       }

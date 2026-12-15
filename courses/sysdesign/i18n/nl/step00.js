@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Bewaar de bestanden in object storage, niet in de database",
           "Voeg meer app servers toe",
-          "Gebruik een snellere programmeertaal"
+          "Zet een cache voor de database"
         ],
         "why": "Honderden terabytes aan grote bestanden horen in goedkope, schaalbare object storage; de database houdt alleen de metadata."
       }

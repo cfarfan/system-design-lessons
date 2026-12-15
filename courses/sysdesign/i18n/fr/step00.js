@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Stocker les fichiers dans un object storage, pas dans la base",
           "Ajouter des serveurs d'app",
-          "Utiliser un langage de programmation plus rapide"
+          "Mettre un cache devant la base de données"
         ],
         "why": "Des centaines de téraoctets de gros fichiers vont dans un object storage bon marché et scalable ; la base ne garde que les métadonnées."
       }

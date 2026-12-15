@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Guarde os arquivos em object storage, não no banco",
           "Adicione mais servidores de app",
-          "Use uma linguagem de programação mais rápida"
+          "Coloque um cache na frente do banco de dados"
         ],
         "why": "Centenas de terabytes de arquivos grandes vão para object storage barato e escalável; o banco guarda só os metadados."
       }

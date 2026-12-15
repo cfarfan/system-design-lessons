@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Dosyaları veritabanında değil, object storage'da tut",
           "Daha fazla uygulama sunucusu ekle",
-          "Daha hızlı bir programlama dili kullan"
+          "Veritabanının önüne bir cache koy"
         ],
         "why": "Yüzlerce terabaytlık büyük dosyalar ucuz, ölçeklenebilir object storage'a aittir; veritabanı yalnızca metadata'yı tutar."
       }

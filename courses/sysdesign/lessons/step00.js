@@ -226,7 +226,7 @@ window.LESSONS.push({
       options: [
         'Store the files in object storage, not in the database',
         'Add more app servers',
-        'Use a faster programming language',
+        'Put a cache in front of the database',
       ],
       answer: 0,
       why: 'Hundreds of terabytes of large files belong in cheap, scalable object storage; the database keeps only the metadata.',

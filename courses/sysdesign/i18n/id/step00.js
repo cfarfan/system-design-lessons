@@ -355,7 +355,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Simpan file di object storage, bukan di database",
           "Tambah lebih banyak app server",
-          "Pakai bahasa pemrograman yang lebih cepat"
+          "Pasang cache di depan database"
         ],
         "why": "Ratusan terabyte file besar tempatnya di object storage yang murah dan scalable; database hanya menyimpan metadata."
       }

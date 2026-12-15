@@ -196,7 +196,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Speichere die Dateien in Object Storage, nicht in der Datenbank",
           "Mehr App-Server hinzufügen",
-          "Eine schnellere Programmiersprache nutzen"
+          "Einen Cache vor die Datenbank setzen"
         ],
         "why": "Hunderte Terabytes großer Dateien gehören in günstigen, skalierbaren Object Storage; die Datenbank hält nur die Metadaten."
       }
