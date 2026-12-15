@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Caché y CDN",
       "phase": "Piezas base",
       "intro": [
-        "Leer de memoria es unas mil veces más rápido que leer de disco a través de la red. Una **cache** mantiene cerca los datos más usados para que la base de datos trabaje menos.",
+        "Leer de memoria es decenas de veces más rápido que una consulta a la base de datos a través de la red. Una **cache** mantiene cerca los datos más usados para que la base de datos trabaje menos.",
         "• Cache-aside: mira en la cache; si falla, lee la base de datos y llena la cache.",
         "• Toda copia en cache puede quedar vieja; los TTL y la invalidación deciden cuánto lo permites.",
         "• Una CDN es una cache de archivos, ubicada en ciudades cerca de tus usuarios."

@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Cache i CDN",
       "phase": "Klocki",
       "intro": [
-        "Odczyt z pamięci jest około tysiąc razy szybszy niż odczyt z dysku przez sieć. **Cache** trzyma gorące dane blisko, więc baza danych ma mniej pracy.",
+        "Odczyt z pamięci jest kilkadziesiąt razy szybszy niż zapytanie do bazy danych przez sieć. **Cache** trzyma gorące dane blisko, więc baza danych ma mniej pracy.",
         "• Cache-aside: sprawdź cache, przy missie czytaj z bazy i wypełnij cache.",
         "• Każda kopia w cache może się zestarzeć; TTL i unieważnianie decydują, na ile pozwalasz.",
         "• CDN to cache na pliki, ustawiony w miastach blisko twoich użytkowników."

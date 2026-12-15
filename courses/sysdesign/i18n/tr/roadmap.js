@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Caching ve CDN",
       "phase": "Yapı taşları",
       "intro": [
-        "Bellekten okumak, ağ üzerinden diskten okumaktan yaklaşık bin kat hızlıdır. Bir **cache** sık kullanılan veriyi yakında tutar, böylece veritabanı daha az iş yapar.",
+        "Bellekten okumak, ağ üzerinden bir veritabanı sorgusundan onlarca kat hızlıdır. Bir **cache** sık kullanılan veriyi yakında tutar, böylece veritabanı daha az iş yapar.",
         "• Cache-aside: önce cache'e bak, miss olursa veritabanından oku ve cache'i doldur.",
         "• Cache'teki her kopya bayatlayabilir; TTL ve invalidation ne kadar bayatlığa izin verdiğini belirler.",
         "• CDN, dosyalar için bir cache'tir; kullanıcılarına yakın şehirlere yerleştirilir."

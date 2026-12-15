@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Caching & CDN",
       "phase": "Bouwstenen",
       "intro": [
-        "Lezen uit geheugen is zo'n duizend keer sneller dan lezen van een schijf via het netwerk. Een **cache** houdt veelgebruikte data dichtbij, zodat de database minder werk heeft.",
+        "Lezen uit geheugen is tientallen keren sneller dan een databasequery via het netwerk. Een **cache** houdt veelgebruikte data dichtbij, zodat de database minder werk heeft.",
         "• Cache-aside: kijk in de cache; bij een miss lees je de database en vul je de cache.",
         "• Elke kopie in de cache kan verouderen; TTL's en invalidatie bepalen hoe oud je toestaat.",
         "• Een CDN is een cache voor bestanden, in steden dicht bij je gebruikers."

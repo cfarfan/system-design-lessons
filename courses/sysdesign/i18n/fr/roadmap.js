@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Cache et CDN",
       "phase": "Briques de base",
       "intro": [
-        "Lire en mémoire est environ mille fois plus rapide que lire un disque à travers le réseau. Un **cache** garde les données chaudes à portée de main pour soulager la base de données.",
+        "Lire en mémoire est des dizaines de fois plus rapide qu'une requête à la base de données à travers le réseau. Un **cache** garde les données chaudes à portée de main pour soulager la base de données.",
         "• Cache-aside : on regarde le cache ; en cas de miss, on lit la base et on remplit le cache.",
         "• Toute copie en cache peut devenir périmée ; les TTL et l'invalidation fixent le retard toléré.",
         "• Un CDN est un cache pour les fichiers, placé dans des villes proches de vos utilisateurs."

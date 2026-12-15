@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Caching e CDN",
       "phase": "Building block",
       "intro": [
-        "Leggere dalla memoria è circa mille volte più veloce che leggere da disco attraverso la rete. Una **cache** tiene vicini i dati caldi, così il database lavora meno.",
+        "Leggere dalla memoria è decine di volte più veloce di una query al database attraverso la rete. Una **cache** tiene vicini i dati caldi, così il database lavora meno.",
         "• Cache-aside: controlla la cache, se manca leggi dal database e riempi la cache.",
         "• Ogni copia in cache può diventare vecchia; TTL e invalidazione decidono quanto vecchia la accetti.",
         "• Una CDN è una cache per file, piazzata in città vicine ai tuoi utenti."

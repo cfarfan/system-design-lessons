@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Caching & CDN",
       "phase": "Bausteine",
       "intro": [
-        "Aus dem Speicher zu lesen ist etwa tausendmal schneller als von einer Platte über das Netzwerk. Ein **Cache** hält heiße Daten in der Nähe, damit die Datenbank weniger arbeitet.",
+        "Aus dem Speicher zu lesen ist zigmal schneller als eine Datenbankabfrage über das Netzwerk. Ein **Cache** hält heiße Daten in der Nähe, damit die Datenbank weniger arbeitet.",
         "• Cache-aside: Prüfe den Cache, lies bei einem Miss die Datenbank und fülle den Cache.",
         "• Jede gecachte Kopie kann veralten; TTLs und Invalidierung bestimmen, wie alt sie sein darf.",
         "• Ein CDN ist ein Cache für Dateien, verteilt auf Städte nahe deinen Nutzern."

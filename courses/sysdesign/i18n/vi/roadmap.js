@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Caching & CDN",
       "phase": "Khối cơ bản",
       "intro": [
-        "Đọc từ bộ nhớ nhanh hơn khoảng một nghìn lần so với đọc từ đĩa qua mạng. Một **cache** giữ dữ liệu nóng ở gần để database bớt việc.",
+        "Đọc từ bộ nhớ nhanh hơn hàng chục lần so với một truy vấn database qua mạng. Một **cache** giữ dữ liệu nóng ở gần để database bớt việc.",
         "• Cache-aside: xem cache trước, nếu miss thì đọc database rồi ghi vào cache.",
         "• Mọi bản sao trong cache đều có thể cũ đi; TTL và invalidation quyết định bạn chấp nhận cũ đến mức nào.",
         "• CDN là cache cho file, đặt ở các thành phố gần người dùng."

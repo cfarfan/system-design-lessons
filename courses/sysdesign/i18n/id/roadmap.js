@@ -15,7 +15,7 @@ Object.assign(FR_I18N.roadmap, {
       "title": "Caching & CDN",
       "phase": "Building block",
       "intro": [
-        "Membaca dari memori sekitar seribu kali lebih cepat daripada membaca dari disk lewat jaringan. **Cache** menyimpan data yang sering dipakai di dekatmu, jadi database bekerja lebih ringan.",
+        "Membaca dari memori puluhan kali lebih cepat daripada query database lewat jaringan. **Cache** menyimpan data yang sering dipakai di dekatmu, jadi database bekerja lebih ringan.",
         "• Cache-aside: cek cache; kalau miss, baca database lalu isi cache.",
         "• Setiap salinan di cache bisa basi; TTL dan invalidation menentukan seberapa basi yang kamu izinkan.",
         "• CDN adalah cache untuk file, ditempatkan di kota-kota dekat user-mu."

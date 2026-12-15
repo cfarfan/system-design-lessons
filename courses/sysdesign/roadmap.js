@@ -35,7 +35,7 @@ window.ROADMAP = {
    "title": "Caching & CDN",
    "phase": "Building blocks",
    "intro": [
-    "Reading from memory is about a thousand times faster than reading from disk across the network. A **cache** keeps hot data close so the database does less work.",
+    "Reading from memory is tens of times faster than a database query across the network. A **cache** keeps hot data close so the database does less work.",
     "• Cache-aside: check the cache, on a miss read the database and fill the cache.",
     "• Every cached copy can go stale; TTLs and invalidation decide how stale you allow.",
     "• A CDN is a cache for files, placed in cities near your users."
