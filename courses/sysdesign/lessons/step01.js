@@ -36,7 +36,7 @@ window.LESSONS.push({
         'The cache has never seen product 42, so the answer is a miss.',
       ],
       focus: ['app', 'cache', 'a-c', 'c-a'],
-      flows: [{ edge: 'a-c', label: 'p:42?' }, { edge: 'c-a', label: 'miss', tone: 'bad', delay: 0.8 }],
+      flows: [{ edge: 'a-c', label: 'p:42?' }, { edge: 'c-a', label: 'miss', tone: 'warn', delay: 0.8 }],
       callout: { node: 'cache', text: 'p:42 → (nothing)', below: true },
     },
     {

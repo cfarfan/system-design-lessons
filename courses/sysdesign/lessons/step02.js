@@ -329,7 +329,7 @@ window.LESSONS.push({
       focus: ['app', 'gw', 'a-g', 'g-p', 'pay'],
       flows: [
         { edge: 'a-g', label: 'call #101', tone: 'bad', count: 3 },
-        { edge: 'a-g', label: '429', reverse: true, tone: 'warn', delay: 1.8 },
+        { edge: 'a-g', label: '429', reverse: true, tone: 'bad', delay: 1.8 },
         { edge: 'g-p', label: 'call #7', tone: 'good', delay: 0.4 },
       ],
       states: { gw: 'good', pay: 'good' },
