@@ -132,3 +132,15 @@ FR_I18N.courseUi["vi"] = {   // Tiếng Việt
   "land.steps.lede": "Học theo thứ tự, hoặc nhảy tới khối bạn hay quên khi phỏng vấn. Mỗi bài học mất khoảng bốn phút.",
   "land.credit": "Chủ đề và danh sách đọc phỏng theo {roadmap} của DesignGurus.io (CC BY 4.0), đã sắp xếp lại và viết lại; không được DesignGurus.io xác nhận hay bảo trợ. Bài học và sơ đồ là nội dung gốc.",
 };
+
+FR_I18N.courseUi["uk"] = {   // Українська
+  "site.title": "{site} · System Design в анімованих уроках",
+  "brand.sub": "System design в анімаціях",
+  "roadmap.name": "Grokking System Design",
+  "land.kicker": "System design · {n} анімованих уроків",
+  "land.title": "Подивись, як іде запит, а потім спроєктуй сам",
+  "land.lede": "Будівельні блоки кожної співбесіди з system design, від кешів до консенсусу, а потім класичні дизайни, що їх поєднують. {steps} кроків, {n} діаграм, що рухаються, і коротка перевірка після кожного уроку.",
+  "land.steps.title": "{n} кроків: від одного сервера до Uber",
+  "land.steps.lede": "Іди по порядку або стрибни до блоку, який завжди забуваєш на співбесідах. Кожен урок триває близько чотирьох хвилин.",
+  "land.credit": "Теми і списки для читання адаптовано з {roadmap} від DesignGurus.io (CC BY 4.0), перегруповано і переписано; DesignGurus.io цей курс не схвалював і не підтримує. Уроки і діаграми оригінальні.",
+};
