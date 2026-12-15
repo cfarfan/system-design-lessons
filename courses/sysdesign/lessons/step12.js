@@ -217,7 +217,7 @@ window.LESSONS.push({
     { id: 'shop', label: 'Checkout', sub: 'order #5521 · $30', kind: 'client', icon: 'cart', x: 115, y: 270, w: 190 },
     { id: 'pay', label: 'Payment service', sub: 'owns payment state', kind: 'service', icon: 'card', x: 420, y: 270, w: 210 },
     { id: 'idem', label: 'Idempotency keys', sub: 'key → result', kind: 'data', icon: 'key', x: 420, y: 85, w: 210, appear: 1 },
-    { id: 'psp', label: 'Card provider', sub: 'PSP, e.g. Stripe', kind: 'external', icon: 'building', x: 780, y: 270, w: 200, appear: 2 },
+    { id: 'psp', label: 'Card provider', sub: 'PSP, e.g. Stripe', kind: 'external', icon: 'card', x: 780, y: 270, w: 200, appear: 2 },
     { id: 'ledger', label: 'Ledger', sub: 'append-only', kind: 'data', icon: 'book', x: 420, y: 460, w: 210, appear: 4 },
     { id: 'recon', label: 'Reconciliation', sub: 'nightly job', kind: 'service', icon: 'scale', x: 780, y: 460, w: 200, appear: 5 },
   ],
