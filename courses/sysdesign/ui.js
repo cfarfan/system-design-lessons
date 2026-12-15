@@ -72,3 +72,15 @@ FR_I18N.courseUi["it"] = {   // Italiano
   "land.steps.lede": "Segui l'ordine, o salta al blocco che dimentichi sempre ai colloqui. Ogni lezione dura circa quattro minuti.",
   "land.credit": "Argomenti e letture adattati da {roadmap} di DesignGurus.io (CC BY 4.0), riorganizzati e riscritti; non approvato da DesignGurus.io. Lezioni e diagrammi sono originali.",
 };
+
+FR_I18N.courseUi["nl"] = {   // Nederlands
+  "site.title": "{site} · System design in geanimeerde lessen",
+  "brand.sub": "System design, geanimeerd",
+  "roadmap.name": "Grokking System Design",
+  "land.kicker": "System design · {n} geanimeerde lessen",
+  "land.title": "Kijk hoe de request reist, en ontwerp het dan zelf",
+  "land.lede": "De bouwstenen van elk system design interview, van caches tot consensus, en dan de klassieke ontwerpen die ze combineren. {steps} stappen, {n} diagrammen die bewegen, en een korte check na elke les.",
+  "land.steps.title": "{n} stappen, van één server tot Uber",
+  "land.steps.lede": "Volg de volgorde, of spring naar de bouwsteen die je in interviews altijd vergeet. Elke les duurt ongeveer vier minuten.",
+  "land.credit": "Onderwerpen en leeslijsten overgenomen uit {roadmap} van DesignGurus.io (CC BY 4.0), opnieuw gegroepeerd en herschreven; niet goedgekeurd door DesignGurus.io. Lessen en diagrammen zijn origineel.",
+};
