@@ -6,7 +6,7 @@ Object.assign(FR_I18N.lessons, {
     "nodes": {
       "shop": { "label": "Πελάτης", "sub": "ανοίγει το προϊόν 42" },
       "app": { "label": "App server", "sub": "ο κώδικάς σου" },
-      "cache": { "label": "Cache", "sub": "στη μνήμη · άδειο", "tag": "redis" },
+      "cache": { "label": "Cache", "sub": "στη μνήμη · άδειο" },
       "db": { "label": "Βάση", "sub": "σε δίσκο · 40 ms" }
     },
     "edges": {
@@ -102,7 +102,7 @@ Object.assign(FR_I18N.lessons, {
       "admin": { "label": "Admin", "sub": "αλλάζει τιμές" },
       "shop": { "label": "Πελάτης", "sub": "βλέπει το προϊόν 42" },
       "app": { "label": "App server", "sub": "cache-aside" },
-      "cache": { "label": "Cache", "sub": "p:42 = $20 · TTL 60 s", "tag": "redis" },
+      "cache": { "label": "Cache", "sub": "p:42 = $20 · TTL 60 s" },
       "db": { "label": "Βάση", "sub": "p:42 = $20" }
     },
     "edges": {

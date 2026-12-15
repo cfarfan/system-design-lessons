@@ -14,8 +14,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "cache": {
         "label": "Cache",
-        "sub": "w pamięci · pusty",
-        "tag": "redis"
+        "sub": "w pamięci · pusty"
       },
       "db": {
         "label": "Baza danych",
@@ -180,8 +179,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "cache": {
         "label": "Cache",
-        "sub": "p:42 = 20 $ · TTL 60 s",
-        "tag": "redis"
+        "sub": "p:42 = 20 $ · TTL 60 s"
       },
       "db": {
         "label": "Baza danych",

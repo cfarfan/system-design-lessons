@@ -6,7 +6,7 @@ Object.assign(FR_I18N.lessons, {
     "nodes": {
       "shop": { "label": "Cliente", "sub": "abre el producto 42" },
       "app": { "label": "Servidor de app", "sub": "tu código" },
-      "cache": { "label": "Cache", "sub": "en memoria · vacía", "tag": "redis" },
+      "cache": { "label": "Cache", "sub": "en memoria · vacía" },
       "db": { "label": "Base de datos", "sub": "en disco · 40 ms" }
     },
     "edges": {
@@ -102,7 +102,7 @@ Object.assign(FR_I18N.lessons, {
       "admin": { "label": "Admin", "sub": "edita precios" },
       "shop": { "label": "Cliente", "sub": "ve el producto 42" },
       "app": { "label": "Servidor de app", "sub": "cache-aside" },
-      "cache": { "label": "Cache", "sub": "p:42 = $20 · TTL 60 s", "tag": "redis" },
+      "cache": { "label": "Cache", "sub": "p:42 = $20 · TTL 60 s" },
       "db": { "label": "Base de datos", "sub": "p:42 = $20" }
     },
     "edges": {

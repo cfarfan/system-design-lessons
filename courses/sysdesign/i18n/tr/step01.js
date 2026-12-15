@@ -14,8 +14,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "cache": {
         "label": "Cache",
-        "sub": "bellekte · boş",
-        "tag": "redis"
+        "sub": "bellekte · boş"
       },
       "db": {
         "label": "Veritabanı",
@@ -180,8 +179,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "cache": {
         "label": "Cache",
-        "sub": "p:42 = $20 · TTL 60 s",
-        "tag": "redis"
+        "sub": "p:42 = $20 · TTL 60 s"
       },
       "db": {
         "label": "Veritabanı",

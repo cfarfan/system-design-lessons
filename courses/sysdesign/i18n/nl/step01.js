@@ -14,8 +14,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "cache": {
         "label": "Cache",
-        "sub": "in geheugen · leeg",
-        "tag": "redis"
+        "sub": "in geheugen · leeg"
       },
       "db": {
         "label": "Database",
@@ -180,8 +179,7 @@ Object.assign(FR_I18N.lessons, {
       },
       "cache": {
         "label": "Cache",
-        "sub": "p:42 = $20 · TTL 60 s",
-        "tag": "redis"
+        "sub": "p:42 = $20 · TTL 60 s"
       },
       "db": {
         "label": "Database",

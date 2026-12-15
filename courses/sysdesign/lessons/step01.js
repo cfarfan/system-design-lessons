@@ -7,7 +7,7 @@ window.LESSONS.push({
   nodes: [
     { id: 'shop', label: 'Shopper', sub: 'opens product 42', kind: 'user', icon: 'cart', x: 100, y: 270, w: 150 },
     { id: 'app', label: 'App server', sub: 'your code', kind: 'service', icon: 'server', x: 390, y: 270, w: 160 },
-    { id: 'cache', label: 'Cache', sub: 'in memory · empty', kind: 'data', tag: 'redis', icon: 'zap', x: 770, y: 100, w: 180, appear: 1 },
+    { id: 'cache', label: 'Cache', sub: 'in memory · empty', kind: 'data', icon: 'zap', x: 770, y: 100, w: 180, appear: 1 },
     { id: 'db', label: 'Database', sub: 'on disk · 40 ms', kind: 'data', icon: 'database', x: 770, y: 440, w: 180 },
   ],
   edges: [
@@ -112,7 +112,7 @@ window.LESSONS.push({
     { id: 'admin', label: 'Shop admin', sub: 'edits prices', kind: 'user', icon: 'edit', x: 110, y: 110, w: 160 },
     { id: 'shop', label: 'Shopper', sub: 'views product 42', kind: 'user', icon: 'cart', x: 110, y: 430, w: 160 },
     { id: 'app', label: 'App server', sub: 'cache-aside', kind: 'service', icon: 'server', x: 410, y: 270, w: 160 },
-    { id: 'cache', label: 'Cache', sub: 'p:42 = $20 · TTL 60 s', kind: 'data', tag: 'redis', icon: 'zap', x: 790, y: 100, w: 230 },
+    { id: 'cache', label: 'Cache', sub: 'p:42 = $20 · TTL 60 s', kind: 'data', icon: 'zap', x: 790, y: 100, w: 230 },
     { id: 'db', label: 'Database', sub: 'p:42 = $20', kind: 'data', icon: 'database', x: 780, y: 440, w: 200 },
   ],
   edges: [

@@ -6,7 +6,7 @@ Object.assign(FR_I18N.lessons, {
     "nodes": {
       "shop": { "label": "買い物客", "sub": "商品42を開く" },
       "app": { "label": "アプリサーバー", "sub": "あなたのコード" },
-      "cache": { "label": "キャッシュ", "sub": "メモリ上 · 空", "tag": "redis" },
+      "cache": { "label": "キャッシュ", "sub": "メモリ上 · 空" },
       "db": { "label": "データベース", "sub": "ディスク · 40 ms" }
     },
     "edges": {
@@ -102,7 +102,7 @@ Object.assign(FR_I18N.lessons, {
       "admin": { "label": "ショップ管理者", "sub": "価格を編集" },
       "shop": { "label": "買い物客", "sub": "商品42を見る" },
       "app": { "label": "アプリサーバー", "sub": "cache-aside" },
-      "cache": { "label": "キャッシュ", "sub": "p:42 = $20 · TTL 60 s", "tag": "redis" },
+      "cache": { "label": "キャッシュ", "sub": "p:42 = $20 · TTL 60 s" },
       "db": { "label": "データベース", "sub": "p:42 = $20" }
     },
     "edges": {
