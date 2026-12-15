@@ -186,7 +186,7 @@ Object.assign(FR_I18N.lessons, {
     "summary": "Construire le fil de chaque abonné quand un post est écrit, ou quand le fil est lu ; une utilisatrice avec 200 abonnés et une star avec 30M demandent des réponses différentes.",
     "nodes": {
       "mia": {
-        "label": "Mia",
+        "label": "Sara",
         "sub": "200 abonnés"
       },
       "star": {
@@ -223,7 +223,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un fil doit s'ouvrir vite",
         "text": [
           "Leo suit 300 comptes. Quand il ouvre l'app, son fil doit apparaître en moins de 200 ms, posts les plus récents en premier.",
-          "Mia, l'une des personnes qu'il suit, vient de poster une photo. Chaque post est enregistré une seule fois dans la table posts."
+          "Sara, l'une des personnes qu'il suit, vient de poster une photo. Chaque post est enregistré une seule fois dans la table posts."
         ],
         "metrics": [
           {
@@ -243,11 +243,11 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out à l'écriture",
         "text": [
-          "Avec le <b>fan-out on write</b>, le service posts pousse tout de suite l'id du nouveau post dans la liste de fil de chacun des 200 abonnés de Mia.",
+          "Avec le <b>fan-out on write</b>, le service posts pousse tout de suite l'id du nouveau post dans la liste de fil de chacun des 200 abonnés de Sara.",
           "C'est du travail en plus à l'écriture, fait une fois, en arrière-plan."
         ],
         "subs": {
-          "feeds": "l'id de Mia dans 200 listes"
+          "feeds": "l'id de Sara dans 200 listes"
         },
         "metrics": [
           {

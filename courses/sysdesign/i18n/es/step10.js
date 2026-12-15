@@ -111,7 +111,7 @@ Object.assign(FR_I18N.lessons, {
     "title": "Fan-out al escribir vs al leer",
     "summary": "Arma el feed de cada seguidor cuando se escribe un post, o cuando se lee el feed; un usuario con 200 seguidores y una celebridad con 30M necesitan respuestas distintas.",
     "nodes": {
-      "mia": { "label": "Mia", "sub": "200 seguidores" },
+      "mia": { "label": "Sara", "sub": "200 seguidores" },
       "star": { "label": "Estrella pop", "sub": "30M seguidores" },
       "post": { "label": "Servicio de posts", "sub": "guarda y hace fan-out" },
       "feeds": { "label": "Cache de feeds", "sub": "una lista por usuario" },
@@ -131,7 +131,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un feed debe abrir rápido",
         "text": [
           "Leo sigue a 300 cuentas. Cuando abre la app, su feed debería aparecer en menos de 200 ms, con los posts más nuevos primero.",
-          "Mia, una de las personas que sigue, acaba de publicar una foto. Cada post se guarda una vez en la tabla de posts."
+          "Sara, una de las personas que sigue, acaba de publicar una foto. Cada post se guarda una vez en la tabla de posts."
         ],
         "metrics": [
           { "label": "Meta del feed", "value": "< 200 ms" },
@@ -142,10 +142,10 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out on write",
         "text": [
-          "Con <b>fan-out on write</b>, el servicio de posts empuja el id del post nuevo a la lista de feed de cada uno de los 200 seguidores de Mia, en ese momento.",
+          "Con <b>fan-out on write</b>, el servicio de posts empuja el id del post nuevo a la lista de feed de cada uno de los 200 seguidores de Sara, en ese momento.",
           "Es trabajo extra al escribir, hecho una vez, en segundo plano."
         ],
-        "subs": { "feeds": "id de Mia en 200 listas" },
+        "subs": { "feeds": "id de Sara en 200 listas" },
         "metrics": [ { "label": "Escrituras por post", "value": "200" } ],
         "flows": [ "foto", "id" ]
       },

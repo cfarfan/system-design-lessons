@@ -186,7 +186,7 @@ Object.assign(FR_I18N.lessons, {
     "summary": "Costruisci il feed di ogni follower quando un post viene scritto, o quando il feed viene letto; un utente con 200 follower e una celebrità con 30M richiedono risposte diverse.",
     "nodes": {
       "mia": {
-        "label": "Mia",
+        "label": "Sara",
         "sub": "200 follower"
       },
       "star": {
@@ -223,7 +223,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un feed deve aprirsi in fretta",
         "text": [
           "Leo segue 300 account. Quando apre l'app, il suo feed deve comparire in meno di 200 ms, con i post più recenti in cima.",
-          "Mia, una delle persone che segue, ha appena pubblicato una foto. Ogni post viene salvato una volta nella tabella dei post."
+          "Sara, una delle persone che segue, ha appena pubblicato una foto. Ogni post viene salvato una volta nella tabella dei post."
         ],
         "metrics": [
           {
@@ -243,11 +243,11 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out in scrittura",
         "text": [
-          "Con il <b>fan-out on write</b>, il servizio post spinge subito l'id del nuovo post nella lista del feed di ognuno dei 200 follower di Mia.",
+          "Con il <b>fan-out on write</b>, il servizio post spinge subito l'id del nuovo post nella lista del feed di ognuno dei 200 follower di Sara.",
           "È lavoro extra al momento della scrittura, fatto una volta, in background."
         ],
         "subs": {
-          "feeds": "id di Mia in 200 liste"
+          "feeds": "id di Sara in 200 liste"
         },
         "metrics": [
           {

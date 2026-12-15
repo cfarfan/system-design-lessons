@@ -93,7 +93,7 @@ window.LESSONS.push({
   title: 'Fan-out on write vs on read',
   summary: 'Build each follower\'s feed when a post is written, or when the feed is read; a user with 200 followers and a celebrity with 30M need different answers.',
   nodes: [
-    { id: 'mia', label: 'Mia', sub: '200 followers', kind: 'user', icon: 'user', x: 120, y: 140, w: 170 },
+    { id: 'mia', label: 'Sara', sub: '200 followers', kind: 'user', icon: 'user', x: 120, y: 140, w: 170 },
     { id: 'star', label: 'Pop star', sub: '30M followers', kind: 'user', icon: 'sparkles', x: 120, y: 410, w: 170, appear: 3 },
     { id: 'post', label: 'Post service', sub: 'saves, then fans out', kind: 'service', icon: 'server', x: 390, y: 270, w: 200 },
     { id: 'feeds', label: 'Feed cache', sub: 'one list per user', kind: 'data', icon: 'list', x: 625, y: 130, w: 220 },
@@ -111,17 +111,17 @@ window.LESSONS.push({
   steps: [
     {
       title: 'A feed must open fast',
-      text: ['Leo follows 300 accounts. When he opens the app, his feed should appear in under 200 ms, newest posts first.', 'Mia, one of the people he follows, just posted a photo. Every post is saved once in the posts table.'],
+      text: ['Leo follows 300 accounts. When he opens the app, his feed should appear in under 200 ms, newest posts first.', 'Sara, one of the people he follows, just posted a photo. Every post is saved once in the posts table.'],
       focus: ['mia', 'post', 'posts', 'm-p', 'p-d'],
       flows: [{ edge: 'm-p', label: 'photo' }, { edge: 'p-d', label: 'photo', delay: 0.9 }],
       metrics: [{ label: 'Feed target', value: '< 200 ms', tone: 'info' }, { label: 'Leo follows', value: '300' }],
     },
     {
       title: 'Fan-out on write',
-      text: ['With <b>fan-out on write</b>, the post service pushes the new post\'s id into the feed list of each of Mia\'s 200 followers, right away.', 'It is extra work at write time, done once, in the background.'],
+      text: ['With <b>fan-out on write</b>, the post service pushes the new post\'s id into the feed list of each of Sara\'s 200 followers, right away.', 'It is extra work at write time, done once, in the background.'],
       focus: ['mia', 'post', 'feeds', 'm-p', 'p-f'],
       flows: [{ edge: 'm-p', label: 'photo' }, { edge: 'p-f', label: 'id', count: 3, delay: 0.9 }],
-      subs: { feeds: 'Mia\'s id in 200 lists' },
+      subs: { feeds: 'Sara\'s id in 200 lists' },
       metrics: [{ label: 'Writes per post', value: '200', tone: 'good' }],
     },
     {

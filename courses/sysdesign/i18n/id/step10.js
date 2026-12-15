@@ -186,7 +186,7 @@ Object.assign(FR_I18N.lessons, {
     "summary": "Bangun feed setiap follower saat post ditulis, atau saat feed dibaca; user dengan 200 follower dan selebriti dengan 30M butuh jawaban berbeda.",
     "nodes": {
       "mia": {
-        "label": "Mia",
+        "label": "Sara",
         "sub": "200 follower"
       },
       "star": {
@@ -223,7 +223,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Feed harus terbuka cepat",
         "text": [
           "Leo mem-follow 300 akun. Saat ia membuka app, feed-nya harus muncul dalam kurang dari 200 ms, post terbaru di atas.",
-          "Mia, salah satu yang ia follow, baru saja memposting foto. Setiap post disimpan sekali di tabel posts."
+          "Sara, salah satu yang ia follow, baru saja memposting foto. Setiap post disimpan sekali di tabel posts."
         ],
         "metrics": [
           {
@@ -243,11 +243,11 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out on write",
         "text": [
-          "Dengan <b>fan-out on write</b>, service post mendorong id post baru ke list feed setiap 200 follower Mia, saat itu juga.",
+          "Dengan <b>fan-out on write</b>, service post mendorong id post baru ke list feed setiap 200 follower Sara, saat itu juga.",
           "Itu kerja ekstra saat write, dilakukan sekali, di latar belakang."
         ],
         "subs": {
-          "feeds": "id Mia di 200 list"
+          "feeds": "id Sara di 200 list"
         },
         "metrics": [
           {

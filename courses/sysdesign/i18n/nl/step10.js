@@ -186,7 +186,7 @@ Object.assign(FR_I18N.lessons, {
     "summary": "Bouw de feed van elke volger als een post geschreven wordt, of als de feed gelezen wordt; een gebruiker met 200 volgers en een celebrity met 30M vragen om verschillende antwoorden.",
     "nodes": {
       "mia": {
-        "label": "Mia",
+        "label": "Sara",
         "sub": "200 volgers"
       },
       "star": {
@@ -223,7 +223,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Een feed moet snel openen",
         "text": [
           "Leo volgt 300 accounts. Als hij de app opent, moet zijn feed in minder dan 200 ms verschijnen, nieuwste posts eerst.",
-          "Mia, een van de mensen die hij volgt, plaatste net een foto. Elke post wordt één keer opgeslagen in de tabel posts."
+          "Sara, een van de mensen die hij volgt, plaatste net een foto. Elke post wordt één keer opgeslagen in de tabel posts."
         ],
         "metrics": [
           {
@@ -243,11 +243,11 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out on write",
         "text": [
-          "Met <b>fan-out on write</b> zet de postservice de id van de nieuwe post meteen in de feedlijst van elk van Mia's 200 volgers.",
+          "Met <b>fan-out on write</b> zet de postservice de id van de nieuwe post meteen in de feedlijst van elk van Sara's 200 volgers.",
           "Het is extra werk bij het schrijven, één keer gedaan, op de achtergrond."
         ],
         "subs": {
-          "feeds": "id van Mia in 200 lijsten"
+          "feeds": "id van Sara in 200 lijsten"
         },
         "metrics": [
           {

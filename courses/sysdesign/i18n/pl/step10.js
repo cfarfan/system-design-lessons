@@ -186,7 +186,7 @@ Object.assign(FR_I18N.lessons, {
     "summary": "Buduj feed każdego obserwującego przy zapisie posta albo przy odczycie feedu; użytkowniczka z 200 obserwującymi i celebrytka z 30 mln potrzebują różnych odpowiedzi.",
     "nodes": {
       "mia": {
-        "label": "Mia",
+        "label": "Sara",
         "sub": "200 obserwujących"
       },
       "star": {
@@ -223,7 +223,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Feed musi otwierać się szybko",
         "text": [
           "Leo obserwuje 300 kont. Gdy otwiera aplikację, jego feed powinien pojawić się w mniej niż 200 ms, najnowsze posty na górze.",
-          "Mia, jedna z osób, które obserwuje, właśnie wrzuciła zdjęcie. Każdy post jest zapisywany raz w tabeli postów."
+          "Sara, jedna z osób, które obserwuje, właśnie wrzuciła zdjęcie. Każdy post jest zapisywany raz w tabeli postów."
         ],
         "metrics": [
           {
@@ -243,11 +243,11 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out on write",
         "text": [
-          "Przy <b>fan-out on write</b> usługa postów od razu wpycha id nowego posta do listy feedu każdego z 200 obserwujących Mii.",
+          "Przy <b>fan-out on write</b> usługa postów od razu wpycha id nowego posta do listy feedu każdego z 200 obserwujących Sary.",
           "To dodatkowa praca przy zapisie, wykonana raz, w tle."
         ],
         "subs": {
-          "feeds": "id Mii w 200 listach"
+          "feeds": "id Sary w 200 listach"
         },
         "metrics": [
           {

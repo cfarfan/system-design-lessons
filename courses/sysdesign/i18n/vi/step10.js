@@ -186,7 +186,7 @@ Object.assign(FR_I18N.lessons, {
     "summary": "Dựng feed cho mỗi follower khi bài được viết, hay khi feed được đọc; người có 200 follower và người nổi tiếng có 30M cần câu trả lời khác nhau.",
     "nodes": {
       "mia": {
-        "label": "Mia",
+        "label": "Sara",
         "sub": "200 follower"
       },
       "star": {
@@ -223,7 +223,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Feed phải mở nhanh",
         "text": [
           "Leo theo dõi 300 tài khoản. Khi mở app, feed của anh phải hiện trong dưới 200 ms, bài mới nhất lên đầu.",
-          "Mia, một người anh theo dõi, vừa đăng ảnh. Mỗi bài được lưu một lần trong bảng posts."
+          "Sara, một người anh theo dõi, vừa đăng ảnh. Mỗi bài được lưu một lần trong bảng posts."
         ],
         "metrics": [
           {
@@ -243,11 +243,11 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out on write",
         "text": [
-          "Với <b>fan-out on write</b>, post service đẩy id của bài mới vào danh sách feed của từng người trong 200 follower của Mia, ngay lập tức.",
+          "Với <b>fan-out on write</b>, post service đẩy id của bài mới vào danh sách feed của từng người trong 200 follower của Sara, ngay lập tức.",
           "Đó là thêm việc lúc ghi, làm một lần, ở nền."
         ],
         "subs": {
-          "feeds": "id của Mia trong 200 danh sách"
+          "feeds": "id của Sara trong 200 danh sách"
         },
         "metrics": [
           {

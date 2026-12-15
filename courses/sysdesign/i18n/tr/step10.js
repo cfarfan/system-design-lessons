@@ -186,7 +186,7 @@ Object.assign(FR_I18N.lessons, {
     "summary": "Her takipçinin feed'ini bir gönderi yazıldığında ya da feed okunduğunda oluştur; 200 takipçili bir kullanıcı ile 30M takipçili bir ünlü farklı cevaplar ister.",
     "nodes": {
       "mia": {
-        "label": "Mia",
+        "label": "Sara",
         "sub": "200 takipçi"
       },
       "star": {
@@ -223,7 +223,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bir feed hızlı açılmalı",
         "text": [
           "Leo 300 hesabı takip ediyor. Uygulamayı açtığında feed'i 200 ms'nin altında, en yeni gönderiler önce gelecek şekilde görünmeli.",
-          "Takip ettiği kişilerden Mia az önce bir fotoğraf paylaştı. Her gönderi posts tablosunda bir kez kaydedilir."
+          "Takip ettiği kişilerden Sara az önce bir fotoğraf paylaştı. Her gönderi posts tablosunda bir kez kaydedilir."
         ],
         "metrics": [
           {
@@ -243,11 +243,11 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Fan-out on write",
         "text": [
-          "<b>Fan-out on write</b> ile post servisi yeni gönderinin id'sini hemen Mia'nın 200 takipçisinin her birinin feed listesine iter.",
+          "<b>Fan-out on write</b> ile post servisi yeni gönderinin id'sini hemen Sara'nın 200 takipçisinin her birinin feed listesine iter.",
           "Bu, yazma anında bir kez, arka planda yapılan ek bir iştir."
         ],
         "subs": {
-          "feeds": "Mia'nın id'si 200 listede"
+          "feeds": "Sara'nın id'si 200 listede"
         },
         "metrics": [
           {
