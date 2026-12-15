@@ -58,7 +58,7 @@ Object.assign(FR_I18N.roadmap, {
         "Avec des copies sur de nombreuses machines, une lecture peut voir des données anciennes. Les **modèles de cohérence** disent ce qu'un lecteur a le droit de voir, et CAP dit ce que vous perdez quand le réseau se coupe.",
         "• Cohérence forte : chaque lecture voit la dernière écriture, au prix de la latence.",
         "• Cohérence à terme : les copies s'accordent bientôt, et les lectures sont rapides.",
-        "• Un bloom filter répond « sûrement pas ici » avec presque pas de mémoire."
+        "• Un Bloom filter répond « sûrement pas ici » avec presque pas de mémoire."
       ]
     },
     "step-6": {

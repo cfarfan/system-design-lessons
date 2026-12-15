@@ -3,7 +3,7 @@ window.LESSONS.push({
   id: 'range-vs-hash',
   step: 4,
   title: 'Range vs hash sharding',
-  summary: 'Splitting users by id range keeps neighbours together but sends every new signup to the last shard; hashing the id spreads them evenly.',
+  summary: 'Splitting users by id range keeps neighbors together but sends every new signup to the last shard; hashing the id spreads them evenly.',
   nodes: [
     { id: 'app', label: 'App', sub: '100M users', kind: 'app', icon: 'users', x: 110, y: 265, w: 160 },
     { id: 'router', label: 'Shard router', sub: 'split by id range', kind: 'service', icon: 'route', x: 400, y: 265, w: 190 },
@@ -37,7 +37,7 @@ window.LESSONS.push({
       metrics: [{ label: 'Users', value: '100M', tone: 'info' }, { label: 'Shards', value: '4', tone: 'info' }],
     },
     {
-      title: 'Range sharding: neighbours stay together',
+      title: 'Range sharding: neighbors stay together',
       text: [
         'The first idea: give each shard a slice of ids, 0–25M, 25M–50M and so on. That is <b>range sharding</b>.',
         'A query for "users 1,000 to 2,000" touches just one shard, which is great for scans and reports.',
@@ -97,7 +97,7 @@ window.LESSONS.push({
       ],
       states: { router: 'warn' },
       metrics: [{ label: 'Shards asked', value: '4', tone: 'warn' }],
-      takeaway: 'Range keeps neighbours together; hash keeps load even. You rarely get both.',
+      takeaway: 'Range keeps neighbors together; hash keeps load even. You rarely get both.',
     },
   ],
   quiz: [
@@ -116,7 +116,7 @@ window.LESSONS.push({
       q: 'You hash-shard orders by order_id. Which query becomes expensive?',
       options: ['Get order #8812', 'All orders with ids between 5,000 and 6,000', 'Insert a new order'],
       answer: 1,
-      why: 'Hashing scatters neighbouring ids across shards, so a range query must ask every shard and merge.',
+      why: 'Hashing scatters neighboring ids across shards, so a range query must ask every shard and merge.',
     },
   ],
   readMore: [
@@ -204,7 +204,7 @@ window.LESSONS.push({
       title: 'Add node E: only one arc changes hands',
       text: [
         'Node E lands between A and B. Keys on the arc from A to E now stop at E instead of walking on to B.',
-        'Every other key stays where it was. Only about 1/N of the keys move, all from a single <b>neighbour</b>.',
+        'Every other key stays where it was. Only about 1/N of the keys move, all from a single <b>neighbor</b>.',
       ],
       focus: ['A', 'E2', 'B', 'AE', 'EB'],
       flows: [

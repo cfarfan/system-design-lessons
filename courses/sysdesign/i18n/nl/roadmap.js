@@ -58,7 +58,7 @@ Object.assign(FR_I18N.roadmap, {
         "Met kopieën op veel machines kan een read oude data zien. **Consistentiemodellen** zeggen wat een lezer mag zien, en CAP zegt wat je verliest als het netwerk splitst.",
         "• Strong consistency: elke read ziet de laatste write, ten koste van latency.",
         "• Eventual consistency: kopieën worden het snel eens, en reads zijn snel.",
-        "• Een bloom filter antwoordt \"zeker niet hier\" met bijna geen geheugen."
+        "• Een Bloom filter antwoordt \"zeker niet hier\" met bijna geen geheugen."
       ]
     },
     "step-6": {

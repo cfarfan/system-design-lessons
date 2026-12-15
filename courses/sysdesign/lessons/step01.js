@@ -290,7 +290,7 @@ window.LESSONS.push({
       title: 'Put a server near the user',
       text: [
         'A CDN (content delivery network) runs servers in hundreds of cities. The one closest to the shopper is the <b>edge server</b>.',
-        'The shopper\'s requests now go to Lima, a few kilometres away, instead of Virginia.',
+        'The shopper\'s requests now go to Lima, a few kilometers away, instead of Virginia.',
       ],
       focus: ['user', 'edge', 'u-e', 'lima'],
       flows: [{ edge: 'u-e', label: 'GET' }],

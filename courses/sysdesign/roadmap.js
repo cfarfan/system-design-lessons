@@ -123,7 +123,7 @@ window.ROADMAP = {
    "phase": "Data at scale",
    "intro": [
     "When the data no longer fits on one machine, you split it: each **shard** holds part of the keys. The hard part is choosing how to split.",
-    "• Range sharding keeps neighbours together but can create hot spots.",
+    "• Range sharding keeps neighbors together but can create hot spots.",
     "• Hash sharding spreads keys evenly; consistent hashing keeps most keys in place when you add a node.",
     "• One famous key (a celebrity, a flash sale) can still overload one shard."
    ],
@@ -149,7 +149,7 @@ window.ROADMAP = {
     "With copies on many machines, a read can see old data. **Consistency models** say what a reader is allowed to see, and CAP says what you lose when the network splits.",
     "• Strong consistency: every read sees the latest write, at the cost of latency.",
     "• Eventual consistency: copies agree soon, and reads are fast.",
-    "• A bloom filter answers \"definitely not here\" with almost no memory."
+    "• A Bloom filter answers \"definitely not here\" with almost no memory."
    ],
    "links": [
     {

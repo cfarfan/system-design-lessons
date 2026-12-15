@@ -356,7 +356,7 @@ window.LESSONS.push({
     },
     {
       title: 'Rebuild in batches, swap atomically',
-      text: ['Every hour a <b>batch job</b> aggregates the logs, rebuilds the trie with fresh top-5 lists, and the servers swap to the new copy in one step.', 'Updating counts live on every search would turn a read-only structure into a write hotspot.'],
+      text: ['Every hour a <b>batch job</b> aggregates the logs, rebuilds the trie with fresh top-5 lists, and the servers swap to the new copy in one step.', 'Updating counts live on every search would turn a read-only structure into a write hot spot.'],
       focus: ['logs', 'build', 'c1', 'c2', 'c3', 'l-b', 'b-t', 'trie'],
       flows: [{ edge: 'l-b', label: 'counts' }, { edge: 'b-t', label: 'trie v2', tone: 'good', delay: 1 }],
       states: { build: 'pulse' },

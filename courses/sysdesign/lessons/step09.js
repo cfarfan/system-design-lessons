@@ -245,7 +245,7 @@ window.LESSONS.push({
       flows: [{ edge: 'o-h', label: 'cancel', tone: 'warn' }, { edge: 'o-f', label: 'cancel', tone: 'warn', delay: 1 }],
       labels: { 'o-h': 'cancel', 'o-f': 'cancel' },
       states: { hotel: 'warn', flight: 'warn' },
-      subs: { hotel: 'cancelled · refunded', flight: 'cancelled · refunded' },
+      subs: { hotel: 'canceled · refunded', flight: 'canceled · refunded' },
       metrics: [{ label: 'Committed', value: '$0', tone: 'good' }],
       takeaway: 'A saga does not roll back; it compensates.',
     },

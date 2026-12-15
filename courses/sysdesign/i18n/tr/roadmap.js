@@ -58,7 +58,7 @@ Object.assign(FR_I18N.roadmap, {
         "Kopyalar birçok makinedeyken bir okuma eski veriyi görebilir. **Consistency modelleri** bir okuyucunun neyi görmesine izin verildiğini söyler; CAP ise ağ bölündüğünde neyi kaybettiğini.",
         "• Strong consistency: her okuma son yazmayı görür, bedeli latency'dir.",
         "• Eventual consistency: kopyalar kısa sürede uzlaşır ve okumalar hızlıdır.",
-        "• Bir bloom filter, neredeyse hiç bellek harcamadan \"kesinlikle burada değil\" der."
+        "• Bir Bloom filter, neredeyse hiç bellek harcamadan \"kesinlikle burada değil\" der."
       ]
     },
     "step-6": {

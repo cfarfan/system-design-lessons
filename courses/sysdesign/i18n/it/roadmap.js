@@ -58,7 +58,7 @@ Object.assign(FR_I18N.roadmap, {
         "Con copie su tante macchine, una lettura può vedere dati vecchi. I **modelli di consistenza** dicono cosa può vedere chi legge, e CAP dice cosa perdi quando la rete si spezza.",
         "• Consistenza forte: ogni lettura vede l'ultima scrittura, al prezzo della latenza.",
         "• Consistenza eventuale: le copie si allineano presto, e le letture sono veloci.",
-        "• Un bloom filter risponde \"di sicuro non c'è\" con pochissima memoria."
+        "• Un Bloom filter risponde \"di sicuro non c'è\" con pochissima memoria."
       ]
     },
     "step-6": {
