@@ -414,7 +414,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Round trip",
-            "value": "180 ms"
+            "value": "120 ms"
           },
           {
             "label": "Foto's / pagina",
@@ -454,7 +454,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Eerste request",
-            "value": "~195 ms"
+            "value": "~135 ms"
           }
         ],
         "flows": [
@@ -468,7 +468,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Elke latere request blijft lokaal",
         "text": [
           "De volgende keer heeft de edge de foto al en antwoordt meteen: een <b>edge hit</b>.",
-          "15 ms in plaats van 180 ms. Voor een pagina met 30 foto's is dat het verschil tussen direct en traag."
+          "15 ms in plaats van 120 ms. Voor een pagina met 30 foto's is dat het verschil tussen direct en traag."
         ],
         "takeaway": "Afstand is latency: serveer bestanden vanuit de stad waar de gebruiker is.",
         "metrics": [
@@ -478,7 +478,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Origin",
-            "value": "180 ms"
+            "value": "120 ms"
           }
         ],
         "flows": [

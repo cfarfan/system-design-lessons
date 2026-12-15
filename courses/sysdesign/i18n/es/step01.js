@@ -238,7 +238,7 @@ Object.assign(FR_I18N.lessons, {
           "Un cliente en Lima carga una página con 30 fotos. Cada request viaja unos 6,000 km de ida y vuelta."
         ],
         "metrics": [
-          { "label": "Ida y vuelta", "value": "180 ms" },
+          { "label": "Ida y vuelta", "value": "120 ms" },
           { "label": "Fotos / página", "value": "30" }
         ],
         "flows": [ "GET", "foto" ]
@@ -259,19 +259,19 @@ Object.assign(FR_I18N.lessons, {
           "Este primer cliente igual espera el viaje largo."
         ],
         "subs": { "edge": "photo.jpg en cache" },
-        "metrics": [ { "label": "Primer request", "value": "~195 ms" } ],
+        "metrics": [ { "label": "Primer request", "value": "~135 ms" } ],
         "flows": [ "GET", "miss", "foto", "foto" ]
       },
       {
         "title": "Los requests siguientes se quedan cerca",
         "text": [
           "La próxima vez, el edge ya tiene la foto y responde al instante: un <b>edge hit</b>.",
-          "15 ms en vez de 180 ms. En una página con 30 fotos, es la diferencia entre instantáneo y lento."
+          "15 ms en vez de 120 ms. En una página con 30 fotos, es la diferencia entre instantáneo y lento."
         ],
         "takeaway": "Distancia es latencia: sirve los archivos desde la ciudad del usuario.",
         "metrics": [
           { "label": "Edge hit", "value": "15 ms" },
-          { "label": "Origen", "value": "180 ms" }
+          { "label": "Origen", "value": "120 ms" }
         ],
         "flows": [ "GET", "foto" ]
       },

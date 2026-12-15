@@ -414,7 +414,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Ida e volta",
-            "value": "180 ms"
+            "value": "120 ms"
           },
           {
             "label": "Fotos / página",
@@ -454,7 +454,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "1ª requisição",
-            "value": "~195 ms"
+            "value": "~135 ms"
           }
         ],
         "flows": [
@@ -468,7 +468,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Toda requisição seguinte fica local",
         "text": [
           "Da próxima vez, o edge já tem a foto e responde na hora: um <b>edge hit</b>.",
-          "15 ms em vez de 180 ms. Numa página com 30 fotos, é a diferença entre instantâneo e arrastado."
+          "15 ms em vez de 120 ms. Numa página com 30 fotos, é a diferença entre instantâneo e arrastado."
         ],
         "takeaway": "Distância é latência: sirva arquivos da cidade onde o usuário está.",
         "metrics": [
@@ -478,7 +478,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Origem",
-            "value": "180 ms"
+            "value": "120 ms"
           }
         ],
         "flows": [

@@ -414,7 +414,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Khứ hồi",
-            "value": "180 ms"
+            "value": "120 ms"
           },
           {
             "label": "Ảnh / trang",
@@ -454,7 +454,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Request đầu",
-            "value": "~195 ms"
+            "value": "~135 ms"
           }
         ],
         "flows": [
@@ -468,7 +468,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Mọi request sau ở lại địa phương",
         "text": [
           "Lần sau, edge đã có ảnh và trả lời ngay: một <b>edge hit</b>.",
-          "15 ms thay vì 180 ms. Với trang có 30 ảnh, đó là khác biệt giữa tức thì và ì ạch."
+          "15 ms thay vì 120 ms. Với trang có 30 ảnh, đó là khác biệt giữa tức thì và ì ạch."
         ],
         "takeaway": "Khoảng cách là latency: phục vụ file từ thành phố người dùng đang ở.",
         "metrics": [
@@ -478,7 +478,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Origin",
-            "value": "180 ms"
+            "value": "120 ms"
           }
         ],
         "flows": [

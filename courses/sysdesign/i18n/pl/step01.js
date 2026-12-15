@@ -414,7 +414,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Round trip",
-            "value": "180 ms"
+            "value": "120 ms"
           },
           {
             "label": "Zdjęcia / strona",
@@ -454,7 +454,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Pierwsze żądanie",
-            "value": "~195 ms"
+            "value": "~135 ms"
           }
         ],
         "flows": [
@@ -468,7 +468,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Każde kolejne żądanie zostaje lokalnie",
         "text": [
           "Następnym razem edge już ma zdjęcie i odpowiada od razu: <b>edge hit</b>.",
-          "15 ms zamiast 180 ms. Dla strony z 30 zdjęciami to różnica między natychmiast a ślamazarnie."
+          "15 ms zamiast 120 ms. Dla strony z 30 zdjęciami to różnica między natychmiast a ślamazarnie."
         ],
         "takeaway": "Odległość to latencja: serwuj pliki z miasta, w którym jest użytkownik.",
         "metrics": [
@@ -478,7 +478,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Origin",
-            "value": "180 ms"
+            "value": "120 ms"
           }
         ],
         "flows": [

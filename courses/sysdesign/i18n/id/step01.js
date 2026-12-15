@@ -414,7 +414,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Round trip",
-            "value": "180 ms"
+            "value": "120 ms"
           },
           {
             "label": "Foto / halaman",
@@ -454,7 +454,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Request pertama",
-            "value": "~195 ms"
+            "value": "~135 ms"
           }
         ],
         "flows": [
@@ -468,7 +468,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Request berikutnya tetap lokal",
         "text": [
           "Lain kali, edge sudah punya fotonya dan langsung menjawab: <b>edge hit</b>.",
-          "15 ms, bukan 180 ms. Untuk halaman dengan 30 foto, itulah beda antara instan dan lamban."
+          "15 ms, bukan 120 ms. Untuk halaman dengan 30 foto, itulah beda antara instan dan lamban."
         ],
         "takeaway": "Jarak adalah latency: layani file dari kota tempat user berada.",
         "metrics": [
@@ -478,7 +478,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Origin",
-            "value": "180 ms"
+            "value": "120 ms"
           }
         ],
         "flows": [

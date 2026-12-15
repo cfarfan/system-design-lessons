@@ -238,7 +238,7 @@ Object.assign(FR_I18N.lessons, {
           "Eine Kundin in Lima lädt eine Seite mit 30 Fotos. Jeder Request reist etwa 6.000 km hin und zurück."
         ],
         "metrics": [
-          { "label": "Round Trip", "value": "180 ms" },
+          { "label": "Round Trip", "value": "120 ms" },
           { "label": "Fotos / Seite", "value": "30" }
         ],
         "flows": [ "GET", "Foto" ]
@@ -259,19 +259,19 @@ Object.assign(FR_I18N.lessons, {
           "Diese erste Kundin wartet noch die lange Reise ab."
         ],
         "subs": { "edge": "photo.jpg gecacht" },
-        "metrics": [ { "label": "Erster Request", "value": "~195 ms" } ],
+        "metrics": [ { "label": "Erster Request", "value": "~135 ms" } ],
         "flows": [ "GET", "Miss", "Foto", "Foto" ]
       },
       {
         "title": "Jeder spätere Request bleibt lokal",
         "text": [
           "Beim nächsten Mal hat der Edge das Foto schon und antwortet sofort: ein <b>Edge Hit</b>.",
-          "15 ms statt 180 ms. Bei einer Seite mit 30 Fotos ist das der Unterschied zwischen sofort und zäh."
+          "15 ms statt 120 ms. Bei einer Seite mit 30 Fotos ist das der Unterschied zwischen sofort und zäh."
         ],
         "takeaway": "Entfernung ist Latenz: Liefere Dateien aus der Stadt, in der der Nutzer ist.",
         "metrics": [
           { "label": "Edge Hit", "value": "15 ms" },
-          { "label": "Origin", "value": "180 ms" }
+          { "label": "Origin", "value": "120 ms" }
         ],
         "flows": [ "GET", "Foto" ]
       },

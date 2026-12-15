@@ -284,7 +284,7 @@ window.LESSONS.push({
       ],
       focus: ['user', 'origin', 'u-o'],
       flows: [{ edge: 'u-o', label: 'GET' }, { edge: 'u-o', label: 'photo', reverse: true, tone: 'warn', delay: 1.2 }],
-      metrics: [{ label: 'Round trip', value: '180 ms', tone: 'bad' }, { label: 'Photos / page', value: '30', tone: 'info' }],
+      metrics: [{ label: 'Round trip', value: '120 ms', tone: 'bad' }, { label: 'Photos / page', value: '30', tone: 'info' }],
     },
     {
       title: 'Put a server near the user',
@@ -310,18 +310,18 @@ window.LESSONS.push({
         { edge: 'u-e', label: 'photo', reverse: true, tone: 'good', delay: 2.6 },
       ],
       subs: { edge: 'photo.jpg cached' },
-      metrics: [{ label: 'First request', value: '~195 ms', tone: 'warn' }],
+      metrics: [{ label: 'First request', value: '~135 ms', tone: 'warn' }],
     },
     {
       title: 'Every later request stays local',
       text: [
         'The next time, the edge already has the photo and answers right away: an <b>edge hit</b>.',
-        '15 ms instead of 180 ms. For a page with 30 photos, that is the difference between instant and sluggish.',
+        '15 ms instead of 120 ms. For a page with 30 photos, that is the difference between instant and sluggish.',
       ],
       focus: ['user', 'edge', 'u-e'],
       flows: [{ edge: 'u-e', label: 'GET' }, { edge: 'u-e', label: 'photo', reverse: true, tone: 'good', delay: 0.8 }],
       states: { edge: 'good' },
-      metrics: [{ label: 'Edge hit', value: '15 ms', tone: 'good' }, { label: 'Origin', value: '180 ms', tone: 'bad' }],
+      metrics: [{ label: 'Edge hit', value: '15 ms', tone: 'good' }, { label: 'Origin', value: '120 ms', tone: 'bad' }],
       takeaway: 'Distance is latency: serve files from the city the user is in.',
     },
     {

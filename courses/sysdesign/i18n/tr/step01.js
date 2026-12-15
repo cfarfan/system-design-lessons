@@ -414,7 +414,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Gidiş-dönüş",
-            "value": "180 ms"
+            "value": "120 ms"
           },
           {
             "label": "Fotoğraf / sayfa",
@@ -454,7 +454,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "İlk istek",
-            "value": "~195 ms"
+            "value": "~135 ms"
           }
         ],
         "flows": [
@@ -468,7 +468,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Sonraki her istek yerelde kalır",
         "text": [
           "Bir dahaki sefere edge'de fotoğraf zaten vardır ve hemen cevap verir: bir <b>edge hit</b>.",
-          "180 ms yerine 15 ms. 30 fotoğraflı bir sayfa için bu, anında açılmakla ağır aksak açılmak arasındaki farktır."
+          "120 ms yerine 15 ms. 30 fotoğraflı bir sayfa için bu, anında açılmakla ağır aksak açılmak arasındaki farktır."
         ],
         "takeaway": "Mesafe latency demektir: dosyaları kullanıcının bulunduğu şehirden sun.",
         "metrics": [
@@ -478,7 +478,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Origin",
-            "value": "180 ms"
+            "value": "120 ms"
           }
         ],
         "flows": [
