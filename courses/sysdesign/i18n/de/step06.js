@@ -70,7 +70,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Nach Mitternacht sinkt der Traffic auf 200 Bestellungen/s. Die Worker laufen weiter mit 1.000/s, also schrumpft der Rückstau um 800 pro Sekunde und ist in etwa 25 Minuten weg. Jede Bestellung blieb erhalten; manche Bestätigungsmails kamen nur später."
         ],
-        "takeaway": "Eine Queue macht aus einer Spitze eine Verzögerung statt Fehlern. Dimensioniere Worker für den Schnitt, nicht die Spitze.",
+        "takeaway": "Eine Queue macht aus einer Spitze eine Verzögerung statt Fehlern. Fängt die Queue die Spitze ab, dimensioniere Worker für den Schnitt.",
         "subs": { "q": "wieder leer" },
         "metrics": [
           { "label": "Rückstau", "value": "0" },

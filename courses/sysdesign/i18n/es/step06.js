@@ -70,7 +70,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Pasada la medianoche, el tráfico baja a 200 pedidos/s. Los workers siguen a 1,000/s, así que el backlog baja 800 por segundo y desaparece en unos 25 minutos. Se conservó cada pedido; solo algunos emails de confirmación llegaron más tarde."
         ],
-        "takeaway": "Una cola convierte un pico en demora en vez de errores. Dimensiona los workers para el promedio, no para el pico.",
+        "takeaway": "Una cola convierte un pico en demora en vez de errores. Con la cola absorbiendo el pico, dimensiona los workers para el promedio.",
         "subs": { "q": "vacía otra vez" },
         "metrics": [
           { "label": "Backlog", "value": "0" },

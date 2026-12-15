@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Po północy ruch spada do 200 zamówień/s. Workery dalej idą 1000/s, więc backlog maleje o 800 na sekundę i znika w około 25 minut. Każde zamówienie zostało zachowane; tylko część maili z potwierdzeniem przyszła później."
         ],
-        "takeaway": "Kolejka zamienia skok w opóźnienie zamiast w błędy. Wymiaruj workery na średnią, nie na szczyt.",
+        "takeaway": "Kolejka zamienia skok w opóźnienie zamiast w błędy. Gdy kolejka przejmuje szczyt, wymiaruj workery na średnią.",
         "subs": {
           "q": "znowu pusta"
         },

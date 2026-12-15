@@ -60,7 +60,7 @@ window.LESSONS.push({
       states: { q: 'good', wk: 'good' },
       subs: { q: 'empty again' },
       metrics: [{ label: 'Backlog', value: '0', tone: 'good' }, { label: 'Drained in', value: '~25 min', tone: 'info' }, { label: 'Orders lost', value: '0', tone: 'good' }],
-      takeaway: 'A queue turns a spike into a delay instead of errors. Size workers for the average, not the peak.',
+      takeaway: 'A queue turns a spike into a delay instead of errors. With the queue absorbing the peak, size workers for the average.',
     },
   ],
   quiz: [

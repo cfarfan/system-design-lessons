@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Na middernacht daalt het verkeer naar 200 orders/s. Workers gaan door op 1.000/s, dus de backlog krimpt met 800 per seconde en is na zo'n 25 minuten weg. Elke order is bewaard; sommige bevestigingsmails kwamen alleen later."
         ],
-        "takeaway": "Een queue maakt van een piek vertraging in plaats van fouten. Dimensioneer workers op het gemiddelde, niet op de piek.",
+        "takeaway": "Een queue maakt van een piek vertraging in plaats van fouten. Vangt de queue de piek op, dimensioneer workers dan op het gemiddelde.",
         "subs": {
           "q": "weer leeg"
         },

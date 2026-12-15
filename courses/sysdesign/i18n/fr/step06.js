@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Après minuit, le trafic tombe à 200 commandes/s. Les workers continuent à 1 000/s : le backlog baisse de 800 par seconde et disparaît en environ 25 minutes. Chaque commande a été gardée ; certains e-mails de confirmation sont juste arrivés plus tard."
         ],
-        "takeaway": "Une file transforme un pic en délai plutôt qu'en erreurs. Dimensionnez les workers pour la moyenne, pas pour le pic.",
+        "takeaway": "Une file transforme un pic en délai plutôt qu'en erreurs. Quand la file absorbe le pic, dimensionnez les workers pour la moyenne.",
         "subs": {
           "q": "de nouveau vide"
         },

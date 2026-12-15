@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Sau nửa đêm traffic giảm còn 200 đơn/s. Worker vẫn chạy 1,000/s, nên backlog giảm 800 mỗi giây và hết sau khoảng 25 phút. Mọi đơn đều được giữ; chỉ vài email xác nhận tới muộn hơn."
         ],
-        "takeaway": "Queue biến đợt tăng thành độ trễ thay vì lỗi. Tính worker theo mức trung bình, không theo đỉnh.",
+        "takeaway": "Queue biến đợt tăng thành độ trễ thay vì lỗi. Khi queue đã hấp thụ đỉnh, hãy tính worker theo mức trung bình.",
         "subs": {
           "q": "trống trở lại"
         },

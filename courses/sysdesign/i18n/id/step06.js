@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Lewat tengah malam traffic turun ke 200 order/s. Worker tetap jalan di 1,000/s, jadi backlog menyusut 800 per detik dan habis dalam sekitar 25 menit. Setiap order tersimpan; hanya beberapa email konfirmasi yang datang belakangan."
         ],
-        "takeaway": "Queue mengubah lonjakan jadi penundaan, bukan error. Ukur worker untuk rata-rata, bukan puncak.",
+        "takeaway": "Queue mengubah lonjakan jadi penundaan, bukan error. Saat queue menyerap puncak, ukur worker untuk rata-rata.",
         "subs": {
           "q": "kosong lagi"
         },

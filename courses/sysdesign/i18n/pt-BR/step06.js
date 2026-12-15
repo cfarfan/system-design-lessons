@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Depois da meia-noite o tráfego cai para 200 pedidos/s. Os workers seguem a 1.000/s, então o backlog encolhe 800 por segundo e some em uns 25 minutos. Todo pedido foi mantido; alguns emails de confirmação só chegaram mais tarde."
         ],
-        "takeaway": "Uma fila transforma um pico em atraso em vez de erros. Dimensione os workers para a média, não para o pico.",
+        "takeaway": "Uma fila transforma um pico em atraso em vez de erros. Com a fila absorvendo o pico, dimensione os workers para a média.",
         "subs": {
           "q": "vazia de novo"
         },

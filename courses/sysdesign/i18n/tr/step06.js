@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Gece yarısından sonra trafik saniyede 200 siparişe düşer. Worker'lar 1,000/s ile devam eder, bu yüzden backlog saniyede 800 küçülür ve yaklaşık 25 dakikada biter. Her sipariş korundu; sadece bazı onay e-postaları daha geç geldi."
         ],
-        "takeaway": "Bir queue ani yükü hatalar yerine gecikmeye çevirir. Worker'ları tepeye değil ortalamaya göre boyutlandır.",
+        "takeaway": "Bir queue ani yükü hatalar yerine gecikmeye çevirir. Tepeyi queue karşılıyorsa worker'ları ortalamaya göre boyutlandır.",
         "subs": {
           "q": "yine boş"
         },

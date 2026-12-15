@@ -128,7 +128,7 @@ Object.assign(FR_I18N.lessons, {
         "text": [
           "Dopo mezzanotte il traffico scende a 200 ordini/s. I worker continuano a 1,000/s, quindi il backlog cala di 800 al secondo e sparisce in circa 25 minuti. Ogni ordine è stato tenuto; alcune email di conferma sono solo arrivate più tardi."
         ],
-        "takeaway": "Una coda trasforma un picco in un ritardo invece che in errori. Dimensiona i worker per la media, non per il picco.",
+        "takeaway": "Una coda trasforma un picco in un ritardo invece che in errori. Se la coda assorbe il picco, dimensiona i worker per la media.",
         "subs": {
           "q": "di nuovo vuota"
         },
