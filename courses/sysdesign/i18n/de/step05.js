@@ -113,7 +113,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Starke vs. Eventual Consistency",
-    "summary": "Ein Kommentar, drei Kopien auf drei Kontinenten: auf alle warten (120 ms) oder sofort antworten (8 ms) und sie aufholen lassen.",
+    "summary": "Ein Kommentar, drei Kopien auf drei Kontinenten: auf alle warten (200 ms) oder sofort antworten (8 ms) und sie aufholen lassen.",
     "nodes": {
       "you": { "label": "Du", "sub": "postest Kommentar" },
       "pri": { "label": "Primary", "sub": "Virginia" },
@@ -142,11 +142,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Stark: auf jede Kopie warten",
         "text": [
           "Bei <b>starker Konsistenz</b> schickt die Primary den Kommentar an beide Replicas und wartet, bis jede bestätigt. Erst dann bestätigt sie dir.",
-          "Zweimal über Ozeane ist langsam: Dein Tippen braucht 120 ms bis zur Antwort."
+          "Zweimal über Ozeane ist langsam: Dein Tippen braucht 200 ms bis zur Antwort."
         ],
         "takeaway": "Stark: Ack erst, wenn jede Kopie den Write hat.",
         "subs": { "fra": "hat den Kommentar", "tok": "hat den Kommentar" },
-        "metrics": [ { "label": "Ack-Zeit", "value": "120 ms" } ],
+        "metrics": [ { "label": "Ack-Zeit", "value": "200 ms" } ],
         "flows": [ "Kopie", "Kopie", "ok", null, "gespeichert" ]
       },
       {
@@ -155,7 +155,7 @@ Object.assign(FR_I18N.lessons, {
           "Deine Freundin in Tokio öffnet den Post sofort. Tokio hat den Kommentar schon, weil der Ack darauf gewartet hat. Jeder Leser, überall, sieht den neuesten Write."
         ],
         "metrics": [
-          { "label": "Ack-Zeit", "value": "120 ms" },
+          { "label": "Ack-Zeit", "value": "200 ms" },
           { "label": "Veraltete Reads", "value": "0" }
         ],
         "flows": [ "Read", "Kommentar" ]

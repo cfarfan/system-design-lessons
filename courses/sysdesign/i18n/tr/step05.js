@@ -180,7 +180,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Strong ve eventual consistency",
-    "summary": "Bir yorum, üç kıtada üç kopya: hepsini bekle (120 ms) ya da hemen cevap ver (8 ms) ve onların yetişmesine izin ver.",
+    "summary": "Bir yorum, üç kıtada üç kopya: hepsini bekle (200 ms) ya da hemen cevap ver (8 ms) ve onların yetişmesine izin ver.",
     "nodes": {
       "you": {
         "label": "Sen",
@@ -231,7 +231,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Strong: her kopyayı bekle",
         "text": [
           "<b>Strong consistency</b> ile primary yorumu iki replica'ya da gönderir ve her biri onaylayana kadar bekler. Ancak ondan sonra sana ack verir.",
-          "Okyanusları iki kez geçmek yavaştır: dokunuşunun dönmesi 120 ms sürer."
+          "Okyanusları iki kez geçmek yavaştır: dokunuşunun dönmesi 200 ms sürer."
         ],
         "takeaway": "Strong: yazma her kopyada olduktan sonra ack ver.",
         "subs": {
@@ -241,7 +241,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Ack süresi",
-            "value": "120 ms"
+            "value": "200 ms"
           }
         ],
         "flows": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Ack süresi",
-            "value": "120 ms"
+            "value": "200 ms"
           },
           {
             "label": "Bayat okuma",

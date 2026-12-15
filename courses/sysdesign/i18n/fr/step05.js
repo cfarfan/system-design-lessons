@@ -180,7 +180,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Cohérence forte ou à terme",
-    "summary": "Un commentaire, trois copies sur trois continents : attendre toutes les copies (120 ms) ou répondre tout de suite (8 ms) et les laisser rattraper.",
+    "summary": "Un commentaire, trois copies sur trois continents : attendre toutes les copies (200 ms) ou répondre tout de suite (8 ms) et les laisser rattraper.",
     "nodes": {
       "you": {
         "label": "Vous",
@@ -231,7 +231,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Forte : attendre chaque copie",
         "text": [
           "Avec la <b>cohérence forte</b>, la primaire envoie le commentaire aux deux réplicas et attend que chacun confirme. Seulement alors elle vous répond.",
-          "Traverser deux fois les océans, c'est lent : votre tap met 120 ms à revenir."
+          "Traverser deux fois les océans, c'est lent : votre tap met 200 ms à revenir."
         ],
         "takeaway": "Forte : ack seulement quand chaque copie a l'écriture.",
         "subs": {
@@ -241,7 +241,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Temps d'ack",
-            "value": "120 ms"
+            "value": "200 ms"
           }
         ],
         "flows": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Temps d'ack",
-            "value": "120 ms"
+            "value": "200 ms"
           },
           {
             "label": "Lectures périmées",

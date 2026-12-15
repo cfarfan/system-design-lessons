@@ -180,7 +180,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Spójność silna vs ostateczna",
-    "summary": "Jeden komentarz, trzy kopie na trzech kontynentach: czekaj na wszystkie (120 ms) albo odpowiedz od razu (8 ms) i pozwól im nadrobić.",
+    "summary": "Jeden komentarz, trzy kopie na trzech kontynentach: czekaj na wszystkie (200 ms) albo odpowiedz od razu (8 ms) i pozwól im nadrobić.",
     "nodes": {
       "you": {
         "label": "Ty",
@@ -231,7 +231,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Silna: czekaj na każdą kopię",
         "text": [
           "Przy <b>silnej spójności</b> primary wysyła komentarz do obu replik i czeka, aż każda potwierdzi. Dopiero wtedy daje ci acka.",
-          "Dwa razy przez ocean to wolno: twoje kliknięcie wraca po 120 ms."
+          "Dwa razy przez ocean to wolno: twoje kliknięcie wraca po 200 ms."
         ],
         "takeaway": "Silna: ack dopiero, gdy każda kopia ma zapis.",
         "subs": {
@@ -241,7 +241,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Czas acka",
-            "value": "120 ms"
+            "value": "200 ms"
           }
         ],
         "flows": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Czas acka",
-            "value": "120 ms"
+            "value": "200 ms"
           },
           {
             "label": "Stare odczyty",

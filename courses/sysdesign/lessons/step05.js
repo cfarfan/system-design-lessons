@@ -97,7 +97,7 @@ window.LESSONS.push({
   id: 'strong-vs-eventual',
   step: 5,
   title: 'Strong vs eventual consistency',
-  summary: 'One comment, three copies on three continents: wait for all of them (120 ms) or answer at once (8 ms) and let them catch up.',
+  summary: 'One comment, three copies on three continents: wait for all of them (200 ms) or answer at once (8 ms) and let them catch up.',
   nodes: [
     { id: 'you', label: 'You', sub: 'post a comment', kind: 'user', icon: 'mobile', x: 95, y: 270, w: 150 },
     { id: 'pri', label: 'Primary', sub: 'Virginia', kind: 'data', icon: 'database', x: 395, y: 270, w: 180 },
@@ -122,7 +122,7 @@ window.LESSONS.push({
     },
     {
       title: 'Strong: wait for every copy',
-      text: ['With <b>strong consistency</b>, the primary sends the comment to both replicas and waits until each one confirms. Only then does it ack you.', 'Crossing oceans twice is slow: your tap takes 120 ms to come back.'],
+      text: ['With <b>strong consistency</b>, the primary sends the comment to both replicas and waits until each one confirms. Only then does it ack you.', 'Crossing oceans twice is slow: your tap takes 200 ms to come back.'],
       focus: ['pri', 'fra', 'tok', 'you', 'r1', 'r2', 'ack'],
       flows: [
         { edge: 'r1', label: 'copy' }, { edge: 'r2', label: 'copy', delay: 0 },
@@ -130,7 +130,7 @@ window.LESSONS.push({
         { edge: 'ack', label: 'saved', tone: 'warn', delay: 2.4 },
       ],
       subs: { fra: 'has the comment', tok: 'has the comment' },
-      metrics: [{ label: 'Ack time', value: '120 ms', tone: 'warn' }],
+      metrics: [{ label: 'Ack time', value: '200 ms', tone: 'warn' }],
       takeaway: 'Strong: ack only after every copy has the write.',
     },
     {
@@ -139,7 +139,7 @@ window.LESSONS.push({
       focus: ['friend', 'tok', 'rd'],
       flows: [{ edge: 'rd', label: 'read' }, { edge: 'rd', label: 'comment', tone: 'good', reverse: true, delay: 1.0 }],
       states: { friend: 'good' },
-      metrics: [{ label: 'Ack time', value: '120 ms', tone: 'warn' }, { label: 'Stale reads', value: '0', tone: 'good' }],
+      metrics: [{ label: 'Ack time', value: '200 ms', tone: 'warn' }, { label: 'Stale reads', value: '0', tone: 'good' }],
     },
     {
       title: 'Eventual: ack now, copy later',

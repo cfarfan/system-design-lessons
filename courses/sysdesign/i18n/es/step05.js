@@ -116,7 +116,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Consistencia fuerte vs eventual",
-    "summary": "Un comentario, tres copias en tres continentes: espera a todas (120 ms) o responde al instante (8 ms) y deja que se pongan al día.",
+    "summary": "Un comentario, tres copias en tres continentes: espera a todas (200 ms) o responde al instante (8 ms) y deja que se pongan al día.",
     "nodes": {
       "you": { "label": "Tú", "sub": "publicas un comentario" },
       "pri": { "label": "Primaria", "sub": "Virginia" },
@@ -145,11 +145,11 @@ Object.assign(FR_I18N.lessons, {
         "title": "Fuerte: espera a cada copia",
         "text": [
           "Con <b>consistencia fuerte</b>, la primaria envía el comentario a ambas réplicas y espera a que cada una confirme. Solo entonces te da el ack.",
-          "Cruzar océanos dos veces es lento: tu toque tarda 120 ms en volver."
+          "Cruzar océanos dos veces es lento: tu toque tarda 200 ms en volver."
         ],
         "takeaway": "Fuerte: ack solo cuando cada copia tiene la escritura.",
         "subs": { "fra": "tiene el comentario", "tok": "tiene el comentario" },
-        "metrics": [ { "label": "Tiempo de ack", "value": "120 ms" } ],
+        "metrics": [ { "label": "Tiempo de ack", "value": "200 ms" } ],
         "flows": [ "copia", "copia", "ok", null, "guardado" ]
       },
       {
@@ -158,7 +158,7 @@ Object.assign(FR_I18N.lessons, {
           "Tu amigo en Tokio abre el post de inmediato. Tokio ya tiene el comentario, porque el ack lo esperó. Cada lector, en cualquier lugar, ve la última escritura."
         ],
         "metrics": [
-          { "label": "Tiempo de ack", "value": "120 ms" },
+          { "label": "Tiempo de ack", "value": "200 ms" },
           { "label": "Lecturas viejas", "value": "0" }
         ],
         "flows": [ "lee", "comentario" ]

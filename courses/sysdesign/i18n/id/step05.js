@@ -180,7 +180,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Konsistensi strong vs eventual",
-    "summary": "Satu komentar, tiga salinan di tiga benua: tunggu semuanya (120 ms) atau jawab langsung (8 ms) dan biarkan mereka menyusul.",
+    "summary": "Satu komentar, tiga salinan di tiga benua: tunggu semuanya (200 ms) atau jawab langsung (8 ms) dan biarkan mereka menyusul.",
     "nodes": {
       "you": {
         "label": "Kamu",
@@ -231,7 +231,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Strong: tunggu setiap salinan",
         "text": [
           "Dengan <b>strong consistency</b>, primary mengirim komentar ke kedua replika dan menunggu sampai masing-masing mengonfirmasi. Baru setelah itu ia memberi ack padamu.",
-          "Menyeberangi samudra dua kali itu lambat: tap-mu butuh 120 ms untuk kembali."
+          "Menyeberangi samudra dua kali itu lambat: tap-mu butuh 200 ms untuk kembali."
         ],
         "takeaway": "Strong: ack hanya setelah setiap salinan punya write-nya.",
         "subs": {
@@ -241,7 +241,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Waktu ack",
-            "value": "120 ms"
+            "value": "200 ms"
           }
         ],
         "flows": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Waktu ack",
-            "value": "120 ms"
+            "value": "200 ms"
           },
           {
             "label": "Read basi",

@@ -180,7 +180,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Consistência forte vs eventual",
-    "summary": "Um comentário, três cópias em três continentes: espere todas (120 ms) ou responda na hora (8 ms) e deixe elas alcançarem.",
+    "summary": "Um comentário, três cópias em três continentes: espere todas (200 ms) ou responda na hora (8 ms) e deixe elas alcançarem.",
     "nodes": {
       "you": {
         "label": "Você",
@@ -231,7 +231,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Forte: espere cada cópia",
         "text": [
           "Com <b>consistência forte</b>, o primário manda o comentário às duas réplicas e espera cada uma confirmar. Só então te dá o ack.",
-          "Cruzar oceanos duas vezes é lento: seu toque leva 120 ms para voltar."
+          "Cruzar oceanos duas vezes é lento: seu toque leva 200 ms para voltar."
         ],
         "takeaway": "Forte: ack só depois que toda cópia tem a escrita.",
         "subs": {
@@ -241,7 +241,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Tempo do ack",
-            "value": "120 ms"
+            "value": "200 ms"
           }
         ],
         "flows": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Tempo do ack",
-            "value": "120 ms"
+            "value": "200 ms"
           },
           {
             "label": "Leituras velhas",

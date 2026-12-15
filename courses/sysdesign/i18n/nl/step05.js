@@ -180,7 +180,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Strong of eventual consistency?",
-    "summary": "Eén reactie, drie kopieën op drie continenten: wacht op allemaal (120 ms) of antwoord meteen (8 ms) en laat ze bijlopen.",
+    "summary": "Eén reactie, drie kopieën op drie continenten: wacht op allemaal (200 ms) of antwoord meteen (8 ms) en laat ze bijlopen.",
     "nodes": {
       "you": {
         "label": "Jij",
@@ -231,7 +231,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Strong: wacht op elke kopie",
         "text": [
           "Met <b>strong consistency</b> stuurt de primary de reactie naar beide replica's en wacht tot elk bevestigt. Pas dan krijg jij een ack.",
-          "Twee keer oceanen oversteken is traag: je tik duurt 120 ms."
+          "Twee keer oceanen oversteken is traag: je tik duurt 200 ms."
         ],
         "takeaway": "Strong: ack pas als elke kopie de write heeft.",
         "subs": {
@@ -241,7 +241,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Ack-tijd",
-            "value": "120 ms"
+            "value": "200 ms"
           }
         ],
         "flows": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Ack-tijd",
-            "value": "120 ms"
+            "value": "200 ms"
           },
           {
             "label": "Verouderde reads",

@@ -180,7 +180,7 @@ Object.assign(FR_I18N.lessons, {
   },
   "strong-vs-eventual": {
     "title": "Strong hay eventual consistency",
-    "summary": "Một bình luận, ba bản sao trên ba châu lục: chờ tất cả (120 ms) hoặc trả lời ngay (8 ms) rồi để chúng theo kịp sau.",
+    "summary": "Một bình luận, ba bản sao trên ba châu lục: chờ tất cả (200 ms) hoặc trả lời ngay (8 ms) rồi để chúng theo kịp sau.",
     "nodes": {
       "you": {
         "label": "Bạn",
@@ -231,7 +231,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Strong: chờ mọi bản sao",
         "text": [
           "Với <b>strong consistency</b>, primary gửi bình luận tới cả hai replica và chờ tới khi mỗi cái xác nhận. Chỉ khi đó nó mới ack bạn.",
-          "Băng qua đại dương hai lần thì chậm: cú chạm của bạn mất 120 ms mới có phản hồi."
+          "Băng qua đại dương hai lần thì chậm: cú chạm của bạn mất 200 ms mới có phản hồi."
         ],
         "takeaway": "Strong: chỉ ack sau khi mọi bản sao đã có lần ghi.",
         "subs": {
@@ -241,7 +241,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Thời gian ack",
-            "value": "120 ms"
+            "value": "200 ms"
           }
         ],
         "flows": [
@@ -260,7 +260,7 @@ Object.assign(FR_I18N.lessons, {
         "metrics": [
           {
             "label": "Thời gian ack",
-            "value": "120 ms"
+            "value": "200 ms"
           },
           {
             "label": "Đọc dữ liệu cũ",
