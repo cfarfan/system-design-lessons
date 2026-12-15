@@ -14,20 +14,22 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #151514; --panel: #1e1e1c; --panel-2: #262624; --ink: #ecebe6; --ink-2: #b2afa6; --ink-3: #7c7970;
-  --line: #34332f; --accent: #e07a5f; --accent-soft: #3d2620; --good: #5fbf94; --good-soft: #1d3329;
-  --bad: #e36b62; --bad-soft: #3b1f1d; --info: #7ea7e0; --info-soft: #1e2b3d; --warn: #e0a84e; --warn-soft: #3a2e1a;
+  --bg: #050505; --panel: #111111; --panel-2: #1a1a1a; --ink: #ededed; --ink-2: #b3b3b3; --ink-3: #7f7f7f;
+  --line: #2a2a2a; --accent: #e07a5f; --accent-soft: #2a1914; --good: #5fbf94; --good-soft: #14251d;
+  --bad: #e36b62; --bad-soft: #2b1615; --info: #7ea7e0; --info-soft: #1a212a; --warn: #e0a84e; --warn-soft: #2a2111;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25);
-  --wire: #d8d3c7; --cast: rgb(0 0 0 / .55); --sheen: #ffffff40; --floor-a: #1d2020; --floor-b: #171919;
+  --wire: #d6d6d6; --cast: rgb(0 0 0 / .6); --sheen: #ffffff40; --floor-a: #141414; --floor-b: #0b0b0b;
+  --grid: rgb(255 255 255 / .06);
   color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {   /* no theme chosen: follow the system */
-    --bg: #151514; --panel: #1e1e1c; --panel-2: #262624; --ink: #ecebe6; --ink-2: #b2afa6; --ink-3: #7c7970;
-    --line: #34332f; --accent: #e07a5f; --accent-soft: #3d2620; --good: #5fbf94; --good-soft: #1d3329;
-    --bad: #e36b62; --bad-soft: #3b1f1d; --info: #7ea7e0; --info-soft: #1e2b3d; --warn: #e0a84e; --warn-soft: #3a2e1a;
+    --bg: #050505; --panel: #111111; --panel-2: #1a1a1a; --ink: #ededed; --ink-2: #b3b3b3; --ink-3: #7f7f7f;
+    --line: #2a2a2a; --accent: #e07a5f; --accent-soft: #2a1914; --good: #5fbf94; --good-soft: #14251d;
+    --bad: #e36b62; --bad-soft: #2b1615; --info: #7ea7e0; --info-soft: #1a212a; --warn: #e0a84e; --warn-soft: #2a2111;
     --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 4px 16px rgb(0 0 0 / .25);
-    --wire: #d8d3c7; --cast: rgb(0 0 0 / .55); --sheen: #ffffff40; --floor-a: #1d2020; --floor-b: #171919;
+    --wire: #d6d6d6; --cast: rgb(0 0 0 / .6); --sheen: #ffffff40; --floor-a: #141414; --floor-b: #0b0b0b;
+    --grid: rgb(255 255 255 / .06);
     color-scheme: dark;
   }
 }
