@@ -577,7 +577,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "À l'échelle réelle",
         "text": [
-          "Pour 1 milliard de noms, environ 9,6 milliards de bits (~1,2 Go de RAM) et 7 hashes donnent un taux de faux positifs de 1%. Ainsi, 99 noms libres sur 100 sont répondus depuis la mémoire, et la base ne voit que les cas « peut-être »."
+          "Pour 1 milliard de noms, environ 9,6 milliards de bits (~1,2 Go de RAM) et 7 hashes donnent un <b>taux de faux positifs</b> de 1%. Ainsi, 99 noms libres sur 100 sont répondus depuis la mémoire, et la base ne voit que les cas « peut-être »."
         ],
         "takeaway": "Bloom filter : le « non » est certain, le « oui » est un peut-être à vérifier.",
         "subs": {

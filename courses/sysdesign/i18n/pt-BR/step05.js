@@ -577,7 +577,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Em escala real",
         "text": [
-          "Para 1 bilhão de nomes, cerca de 9,6 bilhões de bits (~1,2 GB de RAM) e 7 hashes dão 1% de falsos positivos. Então 99 de cada 100 nomes livres são respondidos da memória, e o banco só vê os casos \"talvez\"."
+          "Para 1 bilhão de nomes, cerca de 9,6 bilhões de bits (~1,2 GB de RAM) e 7 hashes dão uma <b>taxa de falsos positivos</b> de 1%. Então 99 de cada 100 nomes livres são respondidos da memória, e o banco só vê os casos \"talvez\"."
         ],
         "takeaway": "Bloom filter: \"não\" é certeza, \"sim\" é um talvez que vale checar.",
         "subs": {

@@ -577,7 +577,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ở quy mô thật",
         "text": [
-          "Với 1 tỉ tên, khoảng 9.6 tỉ bit (~1.2 GB RAM) và 7 hàm hash cho tỉ lệ false positive 1%. Vậy 99 trên 100 tên trống được trả lời từ bộ nhớ, và database chỉ thấy các trường hợp \"có thể\"."
+          "Với 1 tỉ tên, khoảng 9.6 tỉ bit (~1.2 GB RAM) và 7 hàm hash cho <b>tỉ lệ false positive</b> 1%. Vậy 99 trên 100 tên trống được trả lời từ bộ nhớ, và database chỉ thấy các trường hợp \"có thể\"."
         ],
         "takeaway": "Bloom filter: \"không\" là chắc chắn, \"có\" là có thể, đáng kiểm tra.",
         "subs": {

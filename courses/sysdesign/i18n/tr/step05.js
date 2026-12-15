@@ -577,7 +577,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gerçek ölçekte",
         "text": [
-          "1 milyar ad için yaklaşık 9.6 milyar bit (~1.2 GB RAM) ve 7 hash, %1 false positive oranı verir. Böylece her 100 boş addan 99'u bellekten cevaplanır ve veritabanı yalnızca \"belki\" durumlarını görür."
+          "1 milyar ad için yaklaşık 9.6 milyar bit (~1.2 GB RAM) ve 7 hash, %1 <b>false positive oranı</b> verir. Böylece her 100 boş addan 99'u bellekten cevaplanır ve veritabanı yalnızca \"belki\" durumlarını görür."
         ],
         "takeaway": "Bloom filter: \"hayır\" kesindir, \"evet\" kontrol etmeye değer bir belki'dir.",
         "subs": {

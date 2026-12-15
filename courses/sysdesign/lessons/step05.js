@@ -286,7 +286,7 @@ window.LESSONS.push({
     },
     {
       title: 'At real scale',
-      text: ['For 1 billion names, about 9.6 billion bits (~1.2 GB of RAM) and 7 hashes give a 1% false-positive rate. So 99 of every 100 free names are answered from memory, and the database only sees the "maybe" cases.'],
+      text: ['For 1 billion names, about 9.6 billion bits (~1.2 GB of RAM) and 7 hashes give a 1% <b>false-positive rate</b>. So 99 of every 100 free names are answered from memory, and the database only sees the "maybe" cases.'],
       focus: ['user', 'bf', 'db', 'u-bf', 'bf-db', 'rule'],
       flows: [{ edge: 'u-bf', label: 'name' }, { edge: 'bf-db', label: '1%', tone: 'warn', delay: 0.9 }],
       subs: { bf: '1B names · 7 hashes' },

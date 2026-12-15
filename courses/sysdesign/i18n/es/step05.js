@@ -323,7 +323,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "A escala real",
         "text": [
-          "Para 1,000 millones de nombres, unos 9,600 millones de bits (~1.2 GB de RAM) y 7 hashes dan una tasa de falsos positivos de 1%. Así, 99 de cada 100 nombres libres se responden desde memoria, y la base de datos solo ve los casos \"quizá\"."
+          "Para 1,000 millones de nombres, unos 9,600 millones de bits (~1.2 GB de RAM) y 7 hashes dan una <b>tasa de falsos positivos</b> de 1%. Así, 99 de cada 100 nombres libres se responden desde memoria, y la base de datos solo ve los casos \"quizá\"."
         ],
         "takeaway": "Bloom filter: el \"no\" es seguro, el \"sí\" es un quizá que vale la pena revisar.",
         "subs": { "bf": "1B nombres · 7 hashes" },

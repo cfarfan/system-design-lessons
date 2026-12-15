@@ -532,7 +532,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Op echte schaal",
         "text": [
-          "Voor 1 miljard namen geven zo'n 9,6 miljard bits (~1,2 GB RAM) en 7 hashes een false-positive rate van 1%. Dus 99 van elke 100 vrije namen worden uit het geheugen beantwoord, en de database ziet alleen de \"misschien\"-gevallen."
+          "Voor 1 miljard namen geven zo'n 9,6 miljard bits (~1,2 GB RAM) en 7 hashes een <b>false-positive rate</b> van 1%. Dus 99 van elke 100 vrije namen worden uit het geheugen beantwoord, en de database ziet alleen de \"misschien\"-gevallen."
         ],
         "takeaway": "Bloom filter: \"nee\" is zeker, \"ja\" is een misschien dat je checkt.",
         "subs": {

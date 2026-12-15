@@ -577,7 +577,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "W prawdziwej skali",
         "text": [
-          "Dla miliarda nazw około 9,6 miliarda bitów (~1,2 GB RAM) i 7 hashy daje 1% false positives. Więc 99 na 100 wolnych nazw dostaje odpowiedź z pamięci, a baza widzi tylko przypadki „może”."
+          "Dla miliarda nazw około 9,6 miliarda bitów (~1,2 GB RAM) i 7 hashy daje <b>współczynnik false positives</b> równy 1%. Więc 99 na 100 wolnych nazw dostaje odpowiedź z pamięci, a baza widzi tylko przypadki „może”."
         ],
         "takeaway": "Bloom filter: „nie” jest pewne, „tak” to „może”, które warto sprawdzić.",
         "subs": {

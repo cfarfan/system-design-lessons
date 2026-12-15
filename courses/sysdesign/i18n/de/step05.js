@@ -318,7 +318,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Im echten Maßstab",
         "text": [
-          "Für 1 Milliarde Namen ergeben etwa 9,6 Milliarden Bits (~1,2 GB RAM) und 7 Hashes eine False-Positive-Rate von 1%. So werden 99 von 100 freien Namen aus dem Speicher beantwortet, und die Datenbank sieht nur die „vielleicht“-Fälle."
+          "Für 1 Milliarde Namen ergeben etwa 9,6 Milliarden Bits (~1,2 GB RAM) und 7 Hashes eine <b>False-Positive-Rate</b> von 1%. So werden 99 von 100 freien Namen aus dem Speicher beantwortet, und die Datenbank sieht nur die „vielleicht“-Fälle."
         ],
         "takeaway": "Bloom-Filter: „Nein“ ist sicher, „Ja“ ist ein Vielleicht, das sich zu prüfen lohnt.",
         "subs": { "bf": "1 Mrd. Namen · 7 Hashes" },

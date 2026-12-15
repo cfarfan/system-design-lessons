@@ -577,7 +577,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Su scala reale",
         "text": [
-          "Per 1 miliardo di nomi, circa 9.6 miliardi di bit (~1.2 GB di RAM) e 7 hash danno un tasso di falsi positivi dell'1%. Quindi 99 nomi liberi su 100 ricevono risposta dalla memoria, e il database vede solo i casi \"forse\"."
+          "Per 1 miliardo di nomi, circa 9.6 miliardi di bit (~1.2 GB di RAM) e 7 hash danno un <b>tasso di falsi positivi</b> dell'1%. Quindi 99 nomi liberi su 100 ricevono risposta dalla memoria, e il database vede solo i casi \"forse\"."
         ],
         "takeaway": "Bloom filter: il \"no\" è certo, il \"sì\" è un forse da verificare.",
         "subs": {

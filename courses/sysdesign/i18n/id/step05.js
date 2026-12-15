@@ -577,7 +577,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Di skala nyata",
         "text": [
-          "Untuk 1 miliar nama, sekitar 9.6 miliar bit (~1.2 GB RAM) dan 7 hash memberi false-positive rate 1%. Jadi 99 dari setiap 100 nama kosong dijawab dari memori, dan database hanya melihat kasus \"mungkin\"."
+          "Untuk 1 miliar nama, sekitar 9.6 miliar bit (~1.2 GB RAM) dan 7 hash memberi <b>false-positive rate</b> 1%. Jadi 99 dari setiap 100 nama kosong dijawab dari memori, dan database hanya melihat kasus \"mungkin\"."
         ],
         "takeaway": "Bloom filter: \"tidak\" itu pasti, \"ya\" adalah mungkin yang layak dicek.",
         "subs": {
