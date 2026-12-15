@@ -108,3 +108,15 @@ FR_I18N.courseUi["id"] = {   // Bahasa Indonesia
   "land.steps.lede": "Ikuti berurutan, atau lompat ke block yang selalu kamu lupakan saat wawancara. Setiap pelajaran butuh sekitar empat menit.",
   "land.credit": "Topik dan daftar bacaan diadaptasi dari {roadmap} oleh DesignGurus.io (CC BY 4.0), dikelompokkan ulang dan ditulis ulang; tidak didukung (endorsed) oleh DesignGurus.io. Pelajaran dan diagram adalah karya orisinal.",
 };
+
+FR_I18N.courseUi["tr"] = {   // Türkçe
+  "site.title": "{site} · Animasyonlu Derslerle System Design",
+  "brand.sub": "System design, animasyonlu",
+  "roadmap.name": "Grokking System Design",
+  "land.kicker": "System design · {n} animasyonlu ders",
+  "land.title": "İsteğin yolculuğunu izle, sonra kendin tasarla",
+  "land.lede": "Her system design mülakatının yapı taşları, cache'ten consensus'a, ardından onları birleştiren klasik tasarımlar. {steps} adım, hareket eden {n} diyagram ve her dersten sonra kısa bir kontrol.",
+  "land.steps.title": "Tek sunucudan Uber'e {n} adım",
+  "land.steps.lede": "Sırayla git ya da mülakatlarda hep unuttuğun bloğa atla. Her ders yaklaşık dört dakika sürer.",
+  "land.credit": "Konular ve okuma listeleri, DesignGurus.io'nun {roadmap} kaynağından (CC BY 4.0) uyarlanmış, yeniden gruplanmış ve yeniden yazılmıştır; DesignGurus.io tarafından onaylanmamıştır. Dersler ve diyagramlar özgündür.",
+};
