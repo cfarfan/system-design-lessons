@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Une écriture, trois copies",
         "text": [
-          "Vous postez un commentaire depuis votre téléphone. L'écriture va à la base <b>primaire</b> en Virginie, qui garde des réplicas à Francfort et à Tokyo pour que les lecteurs là-bas aient des réponses rapides.",
+          "Vous postez un commentaire depuis votre téléphone. L'écriture va à la base <b>primaire</b> en Virginie (le leader de l'étape 3), qui garde des réplicas (ses followers) à Francfort et à Tokyo pour que les lecteurs là-bas aient des réponses rapides.",
           "Quand la primaire doit-elle vous dire « enregistré » ?"
         ],
         "metrics": [

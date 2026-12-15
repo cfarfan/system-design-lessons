@@ -132,7 +132,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ein Write, drei Kopien",
         "text": [
-          "Du postest einen Kommentar vom Handy. Der Write geht an die <b>Primary</b>-Datenbank in Virginia, die Replicas in Frankfurt und Tokio hält, damit Leser dort schnelle Antworten bekommen.",
+          "Du postest einen Kommentar vom Handy. Der Write geht an die <b>Primary</b>-Datenbank in Virginia (der Leader aus Schritt 3), die Replicas (ihre Follower) in Frankfurt und Tokio hält, damit Leser dort schnelle Antworten bekommen.",
           "Wann sollte die Primary dir „gespeichert“ melden?"
         ],
         "metrics": [ { "label": "Kopien", "value": "3" } ],

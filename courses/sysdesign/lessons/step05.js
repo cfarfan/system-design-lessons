@@ -115,7 +115,7 @@ window.LESSONS.push({
   steps: [
     {
       title: 'One write, three copies',
-      text: ['You post a comment from your phone. The write goes to the <b>primary</b> database in Virginia, which keeps replicas in Frankfurt and Tokyo so readers there get fast answers.', 'When should the primary tell you "saved"?'],
+      text: ['You post a comment from your phone. The write goes to the <b>primary</b> database in Virginia (the leader from step 3), which keeps replicas (its followers) in Frankfurt and Tokyo so readers there get fast answers.', 'When should the primary tell you "saved"?'],
       focus: ['you', 'pri', 'w'],
       flows: [{ edge: 'w', label: 'comment' }],
       metrics: [{ label: 'Copies', value: '3' }],

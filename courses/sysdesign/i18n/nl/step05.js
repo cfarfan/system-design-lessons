@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Eén write, drie kopieën",
         "text": [
-          "Je plaatst een reactie vanaf je telefoon. De write gaat naar de <b>primary</b> database in Virginia, die replica's in Frankfurt en Tokio houdt zodat lezers daar snelle antwoorden krijgen.",
+          "Je plaatst een reactie vanaf je telefoon. De write gaat naar de <b>primary</b> database in Virginia (de leader uit stap 3), die replica's (zijn followers) in Frankfurt en Tokio houdt zodat lezers daar snelle antwoorden krijgen.",
           "Wanneer moet de primary je \"opgeslagen\" zeggen?"
         ],
         "metrics": [

@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Jeden zapis, trzy kopie",
         "text": [
-          "Dodajesz komentarz z telefonu. Zapis idzie do bazy <b>primary</b> w Wirginii, która trzyma repliki we Frankfurcie i Tokio, żeby tamtejsi czytelnicy dostawali szybkie odpowiedzi.",
+          "Dodajesz komentarz z telefonu. Zapis idzie do bazy <b>primary</b> w Wirginii (to leader z kroku 3), która trzyma repliki (swoje followery) we Frankfurcie i Tokio, żeby tamtejsi czytelnicy dostawali szybkie odpowiedzi.",
           "Kiedy primary powinien powiedzieć ci „zapisane”?"
         ],
         "metrics": [

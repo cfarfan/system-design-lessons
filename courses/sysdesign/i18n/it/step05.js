@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Una scrittura, tre copie",
         "text": [
-          "Pubblichi un commento dal telefono. La scrittura va al database <b>primario</b> in Virginia, che tiene repliche a Francoforte e Tokyo così i lettori lì ricevono risposte veloci.",
+          "Pubblichi un commento dal telefono. La scrittura va al database <b>primario</b> in Virginia (il leader del passo 3), che tiene repliche (i suoi follower) a Francoforte e Tokyo così i lettori lì ricevono risposte veloci.",
           "Quando dovrebbe dirti \"salvato\" il primario?"
         ],
         "metrics": [

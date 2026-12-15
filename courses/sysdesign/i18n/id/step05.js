@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Satu write, tiga salinan",
         "text": [
-          "Kamu memposting komentar dari ponselmu. Write pergi ke database <b>primary</b> di Virginia, yang menyimpan replika di Frankfurt dan Tokyo agar pembaca di sana mendapat jawaban cepat.",
+          "Kamu memposting komentar dari ponselmu. Write pergi ke database <b>primary</b> di Virginia (leader dari langkah 3), yang menyimpan replika (follower-nya) di Frankfurt dan Tokyo agar pembaca di sana mendapat jawaban cepat.",
           "Kapan primary sebaiknya bilang \"tersimpan\"?"
         ],
         "metrics": [

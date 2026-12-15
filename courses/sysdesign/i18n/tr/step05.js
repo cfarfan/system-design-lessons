@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bir yazma, üç kopya",
         "text": [
-          "Telefonundan bir yorum yazıyorsun. Yazma, Virginia'daki <b>primary</b> veritabanına gider; o da oradaki okuyucular hızlı cevap alsın diye Frankfurt ve Tokyo'da replica'lar tutar.",
+          "Telefonundan bir yorum yazıyorsun. Yazma, Virginia'daki <b>primary</b> veritabanına (3. adımdaki leader) gider; o da oradaki okuyucular hızlı cevap alsın diye Frankfurt ve Tokyo'da replica'lar (follower'ları) tutar.",
           "Primary sana ne zaman \"kaydedildi\" demeli?"
         ],
         "metrics": [

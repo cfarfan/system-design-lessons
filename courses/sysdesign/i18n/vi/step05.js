@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Một lần ghi, ba bản sao",
         "text": [
-          "Bạn đăng bình luận từ điện thoại. Lần ghi tới database <b>primary</b> ở Virginia, nơi giữ replica ở Frankfurt và Tokyo để người đọc ở đó nhận câu trả lời nhanh.",
+          "Bạn đăng bình luận từ điện thoại. Lần ghi tới database <b>primary</b> ở Virginia (chính là leader ở bước 3), nơi giữ replica (các follower của nó) ở Frankfurt và Tokyo để người đọc ở đó nhận câu trả lời nhanh.",
           "Khi nào primary nên báo bạn \"đã lưu\"?"
         ],
         "metrics": [

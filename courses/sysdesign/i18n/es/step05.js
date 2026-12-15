@@ -135,7 +135,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Una escritura, tres copias",
         "text": [
-          "Publicas un comentario desde tu celular. La escritura va a la base de datos <b>primaria</b> en Virginia, que mantiene réplicas en Frankfurt y Tokio para que los lectores de allá tengan respuestas rápidas.",
+          "Publicas un comentario desde tu celular. La escritura va a la base de datos <b>primaria</b> en Virginia (el leader del paso 3), que mantiene réplicas (sus followers) en Frankfurt y Tokio para que los lectores de allá tengan respuestas rápidas.",
           "¿Cuándo debería la primaria decirte \"guardado\"?"
         ],
         "metrics": [ { "label": "Copias", "value": "3" } ],

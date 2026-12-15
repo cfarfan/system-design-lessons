@@ -214,7 +214,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Uma escrita, três cópias",
         "text": [
-          "Você posta um comentário do celular. A escrita vai para o banco <b>primário</b> na Virgínia, que mantém réplicas em Frankfurt e Tóquio para os leitores de lá terem respostas rápidas.",
+          "Você posta um comentário do celular. A escrita vai para o banco <b>primário</b> na Virgínia (o leader do passo 3), que mantém réplicas (seus followers) em Frankfurt e Tóquio para os leitores de lá terem respostas rápidas.",
           "Quando o primário deve te dizer \"salvo\"?"
         ],
         "metrics": [
