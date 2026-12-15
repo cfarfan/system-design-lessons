@@ -207,7 +207,7 @@ window.LESSONS.push({
   steps: [
     {
       title: 'One trip, three databases',
-      text: ['A traveler books a $1,240 trip: flight, hotel and rental car. Each is a separate service with its own database.', 'No single transaction can cover all three, and holding locks across them while waiting on each other would be slow and fragile.'],
+      text: ['A traveler books a $1,240 trip: flight, hotel and rental car. Each is a separate service with its own database.', 'A <b>distributed transaction</b> across all three would hold locks in each while they wait on one another: slow and fragile.'],
       states: { orch: 'pulse' },
       metrics: [{ label: 'Trip', value: '$1,240', tone: 'info' }, { label: 'Services', value: '3' }],
     },
@@ -221,7 +221,7 @@ window.LESSONS.push({
     },
     {
       title: 'Step 2: book the hotel',
-      text: ['Next, the hotel service books two nights and commits too.', 'Two of three steps are done, and both are already written to their databases. There is nothing left to "roll back" in the usual sense.'],
+      text: ['Next, the hotel service books two nights in its own <b>local transaction</b> and commits too.', 'Two of three steps are done, and both are already written to their databases. There is nothing left to "roll back" in the usual sense.'],
       focus: ['orch', 'hotel', 'o-h'],
       flows: [{ edge: 'o-h', label: 'book' }, { edge: 'o-h', label: 'OK', tone: 'good', reverse: true, delay: 1 }],
       states: { flight: 'good', hotel: 'good' },
@@ -230,7 +230,7 @@ window.LESSONS.push({
     },
     {
       title: 'Step 3 fails: no cars left',
-      text: ['The car service answers: sold out. The trip cannot happen, yet the traveler already holds a flight and a hotel they will not use.'],
+      text: ['The car service answers: sold out. The trip cannot happen, yet the traveler already holds a flight and a hotel they will not use. That is a <b>partial failure</b>.'],
       focus: ['orch', 'car', 'o-c'],
       flows: [{ edge: 'o-c', label: 'book' }, { edge: 'o-c', label: 'sold out', tone: 'bad', reverse: true, delay: 1 }],
       states: { car: 'bad', flight: 'good', hotel: 'good' },

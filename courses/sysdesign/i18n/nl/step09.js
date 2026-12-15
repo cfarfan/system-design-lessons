@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Eén reis, drie databases",
         "text": [
           "Een reiziger boekt een reis van $1.240: vlucht, hotel en huurauto. Elk is een aparte service met een eigen database.",
-          "Geen enkele transactie kan ze alle drie dekken, en locks over alle drie vasthouden terwijl ze op elkaar wachten zou traag en fragiel zijn."
+          "Een <b>gedistribueerde transactie</b> over alle drie zou in elk locks vasthouden terwijl ze op elkaar wachten: traag en fragiel."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Stap 2: boek het hotel",
         "text": [
-          "Daarna boekt de hotelservice twee nachten en commit ook.",
+          "Daarna boekt de hotelservice twee nachten in zijn eigen <b>lokale transactie</b> en commit ook.",
           "Twee van de drie stappen zijn klaar, en beide staan al in hun database. Er is niets meer om in de gewone zin terug te draaien."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Stap 3 mislukt: geen auto's meer",
         "text": [
-          "De autoservice antwoordt: uitverkocht. De reis kan niet doorgaan, maar de reiziger heeft al een vlucht en een hotel die hij niet gaat gebruiken."
+          "De autoservice antwoordt: uitverkocht. De reis kan niet doorgaan, maar de reiziger heeft al een vlucht en een hotel die hij niet gaat gebruiken. Dat is een <b>gedeeltelijke fout</b>."
         ],
         "subs": {
           "car": "0 auto's op 3 mei"

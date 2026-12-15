@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un viaggio, tre database",
         "text": [
           "Un viaggiatore prenota un viaggio da $1,240: volo, hotel e auto a noleggio. Ognuno è un servizio separato con il suo database.",
-          "Nessuna singola transazione può coprirli tutti e tre, e tenere lock su tutti mentre si aspettano a vicenda sarebbe lento e fragile."
+          "Una <b>transazione distribuita</b> su tutti e tre terrebbe lock in ognuno mentre si aspettano a vicenda: lento e fragile."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Passo 2: prenota l'hotel",
         "text": [
-          "Poi il servizio hotel prenota due notti e fa commit anche lui.",
+          "Poi il servizio hotel prenota due notti nella sua <b>transazione locale</b> e fa commit anche lui.",
           "Due passi su tre sono fatti, ed entrambi sono già scritti nei loro database. Non resta niente da \"rollbackare\" nel senso solito."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Il passo 3 fallisce: niente auto",
         "text": [
-          "Il servizio auto risponde: esaurito. Il viaggio non può avvenire, eppure il viaggiatore ha già un volo e un hotel che non userà."
+          "Il servizio auto risponde: esaurito. Il viaggio non può avvenire, eppure il viaggiatore ha già un volo e un hotel che non userà. È un <b>fallimento parziale</b>."
         ],
         "subs": {
           "car": "0 auto il 3 maggio"

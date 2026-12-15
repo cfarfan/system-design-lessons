@@ -233,7 +233,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Eine Reise, drei Datenbanken",
         "text": [
           "Ein Reisender bucht eine Reise für 1.240 $: Flug, Hotel und Mietwagen. Jedes ist ein eigener Service mit eigener Datenbank.",
-          "Keine einzelne Transaktion kann alle drei abdecken, und Locks über alle hinweg zu halten, während sie aufeinander warten, wäre langsam und fragil."
+          "Eine <b>verteilte Transaktion</b> über alle drei würde in jedem Locks halten, während sie aufeinander warten: langsam und fragil."
         ],
         "metrics": [
           { "label": "Reise", "value": "1.240 $" },
@@ -252,7 +252,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Schritt 2: das Hotel buchen",
         "text": [
-          "Als Nächstes bucht der Hotel-Service zwei Nächte und committet ebenfalls.",
+          "Als Nächstes bucht der Hotel-Service zwei Nächte in seiner eigenen <b>lokalen Transaktion</b> und committet ebenfalls.",
           "Zwei von drei Schritten sind erledigt, und beide stehen schon in ihren Datenbanken. Es bleibt nichts, was man im üblichen Sinn „zurückrollen“ könnte."
         ],
         "subs": { "hotel": "2 Nächte · 380 $" },
@@ -262,7 +262,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Schritt 3 scheitert: keine Autos mehr",
         "text": [
-          "Der Mietwagen-Service antwortet: ausgebucht. Die Reise kann nicht stattfinden, doch der Reisende hält schon einen Flug und ein Hotel, die er nicht nutzen wird."
+          "Der Mietwagen-Service antwortet: ausgebucht. Die Reise kann nicht stattfinden, doch der Reisende hält schon einen Flug und ein Hotel, die er nicht nutzen wird. Das ist ein <b>Teilausfall</b>."
         ],
         "subs": { "car": "0 Autos am 3. Mai" },
         "metrics": [ { "label": "Committed", "value": "1.000 $" } ],

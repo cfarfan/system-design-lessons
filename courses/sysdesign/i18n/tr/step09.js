@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Bir seyahat, üç veritabanı",
         "text": [
           "Bir yolcu $1,240'lık bir seyahat ayırır: uçuş, otel ve kiralık araç. Her biri kendi veritabanı olan ayrı bir servis.",
-          "Hiçbir tek transaction üçünü birden kapsayamaz ve birbirlerini beklerken hepsinde lock tutmak yavaş ve kırılgan olur."
+          "Üçünü birden kapsayan bir <b>dağıtık transaction</b>, birbirlerini beklerken her birinde lock tutar: yavaş ve kırılgan."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Adım 2: oteli ayır",
         "text": [
-          "Sonra otel servisi iki gece ayırır ve o da commit eder.",
+          "Sonra otel servisi kendi <b>yerel transaction</b>'ında iki gece ayırır ve o da commit eder.",
           "Üç adımdan ikisi tamam ve ikisi de zaten kendi veritabanlarına yazıldı. Alışıldık anlamda \"rollback\" edilecek bir şey kalmadı."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Adım 3 başarısız: araç kalmadı",
         "text": [
-          "Araç servisi cevap verir: tükendi. Seyahat gerçekleşemez, ama yolcu kullanmayacağı bir uçuşu ve oteli zaten tutuyor."
+          "Araç servisi cevap verir: tükendi. Seyahat gerçekleşemez, ama yolcu kullanmayacağı bir uçuşu ve oteli zaten tutuyor. Buna <b>kısmi hata</b> denir."
         ],
         "subs": {
           "car": "3 Mayıs'ta 0 araç"

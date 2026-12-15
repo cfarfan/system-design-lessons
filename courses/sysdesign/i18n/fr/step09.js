@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un voyage, trois bases",
         "text": [
           "Un voyageur réserve un voyage à 1 240 $ : vol, hôtel et voiture de location. Chacun est un service séparé avec sa propre base.",
-          "Aucune transaction unique ne peut couvrir les trois, et garder des verrous sur les trois en attendant les uns les autres serait lent et fragile."
+          "Une <b>transaction distribuée</b> sur les trois garderait des verrous dans chacun pendant qu'ils s'attendent les uns les autres : lent et fragile."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Étape 2 : réserver l'hôtel",
         "text": [
-          "Ensuite, le service hôtels réserve deux nuits et valide aussi.",
+          "Ensuite, le service hôtels réserve deux nuits dans sa propre <b>transaction locale</b> et valide aussi.",
           "Deux étapes sur trois sont faites, et les deux sont déjà écrites dans leurs bases. Il n'y a plus rien à « rollback » au sens habituel."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "L'étape 3 échoue : plus de voitures",
         "text": [
-          "Le service voitures répond : complet. Le voyage ne peut pas avoir lieu, et pourtant le voyageur détient déjà un vol et un hôtel qu'il n'utilisera pas."
+          "Le service voitures répond : complet. Le voyage ne peut pas avoir lieu, et pourtant le voyageur détient déjà un vol et un hôtel qu'il n'utilisera pas. C'est un <b>échec partiel</b>."
         ],
         "subs": {
           "car": "0 voiture le 3 mai"

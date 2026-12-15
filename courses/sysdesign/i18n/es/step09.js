@@ -235,7 +235,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Un viaje, tres bases de datos",
         "text": [
           "Un viajero reserva un viaje de $1,240: vuelo, hotel y auto de alquiler. Cada uno es un servicio separado con su propia base de datos.",
-          "Ninguna transacción única puede cubrir las tres, y mantener locks en todas mientras se esperan entre sí sería lento y frágil."
+          "Una <b>transacción distribuida</b> sobre las tres mantendría locks en cada una mientras se esperan entre sí: lento y frágil."
         ],
         "metrics": [
           { "label": "Viaje", "value": "$1,240" },
@@ -254,7 +254,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Paso 2: reserva el hotel",
         "text": [
-          "Luego, el servicio de hoteles reserva dos noches y también confirma.",
+          "Luego, el servicio de hoteles reserva dos noches en su propia <b>transacción local</b> y también confirma.",
           "Dos de tres pasos están hechos, y ambos ya están escritos en sus bases de datos. No queda nada que \"hacer rollback\" en el sentido habitual."
         ],
         "subs": { "hotel": "2 noches · $380" },
@@ -264,7 +264,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "El paso 3 falla: no quedan autos",
         "text": [
-          "El servicio de autos responde: agotado. El viaje no puede hacerse, pero el viajero ya tiene un vuelo y un hotel que no usará."
+          "El servicio de autos responde: agotado. El viaje no puede hacerse, pero el viajero ya tiene un vuelo y un hotel que no usará. Eso es un <b>fallo parcial</b>."
         ],
         "subs": { "car": "0 autos el 3 de mayo" },
         "metrics": [ { "label": "Confirmado", "value": "$1,000" } ],

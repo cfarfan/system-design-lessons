@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Satu trip, tiga database",
         "text": [
           "Seorang pelancong memesan trip $1,240: pesawat, hotel, dan mobil sewaan. Masing-masing service terpisah dengan database-nya sendiri.",
-          "Tak ada satu transaksi yang bisa mencakup ketiganya, dan memegang lock di ketiganya sambil saling menunggu akan lambat dan rapuh."
+          "Sebuah <b>transaksi terdistribusi</b> atas ketiganya akan memegang lock di masing-masing sambil saling menunggu: lambat dan rapuh."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Langkah 2: pesan hotel",
         "text": [
-          "Berikutnya, service hotel memesan dua malam dan juga commit.",
+          "Berikutnya, service hotel memesan dua malam dalam <b>transaksi lokal</b>-nya sendiri dan juga commit.",
           "Dua dari tiga langkah selesai, dan keduanya sudah tertulis di database masing-masing. Tak ada lagi yang bisa di-\"rollback\" dalam arti biasa."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Langkah 3 gagal: mobil habis",
         "text": [
-          "Service mobil menjawab: habis. Trip-nya tak bisa terjadi, padahal pelancong itu sudah memegang pesawat dan hotel yang tak akan ia pakai."
+          "Service mobil menjawab: habis. Trip-nya tak bisa terjadi, padahal pelancong itu sudah memegang pesawat dan hotel yang tak akan ia pakai. Itulah <b>kegagalan parsial</b>."
         ],
         "subs": {
           "car": "0 mobil pada 3 Mei"

@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Uma viagem, três bancos",
         "text": [
           "Um viajante reserva uma viagem de $1.240: voo, hotel e carro alugado. Cada um é um serviço separado com o próprio banco.",
-          "Nenhuma transação única cobre os três, e segurar locks em todos enquanto esperam uns pelos outros seria lento e frágil."
+          "Uma <b>transação distribuída</b> sobre os três seguraria locks em cada um enquanto esperam uns pelos outros: lento e frágil."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Passo 2: reserve o hotel",
         "text": [
-          "Depois, o serviço de hotel reserva duas noites e também faz commit.",
+          "Depois, o serviço de hotel reserva duas noites na sua própria <b>transação local</b> e também faz commit.",
           "Dois de três passos estão feitos, e os dois já estão gravados nos seus bancos. Não sobra nada para \"dar rollback\" no sentido usual."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O passo 3 falha: acabaram os carros",
         "text": [
-          "O serviço de carros responde: esgotado. A viagem não pode acontecer, mas o viajante já tem um voo e um hotel que não vai usar."
+          "O serviço de carros responde: esgotado. A viagem não pode acontecer, mas o viajante já tem um voo e um hotel que não vai usar. Isso é uma <b>falha parcial</b>."
         ],
         "subs": {
           "car": "0 carros em 3 de maio"

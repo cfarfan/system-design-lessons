@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Jedna podróż, trzy bazy",
         "text": [
           "Podróżny rezerwuje wycieczkę za 1240 $: lot, hotel i wynajem auta. Każde to osobna usługa z własną bazą.",
-          "Żadna pojedyncza transakcja nie obejmie wszystkich trzech, a trzymanie locków na wszystkich, gdy czekają na siebie nawzajem, byłoby wolne i kruche."
+          "<b>Transakcja rozproszona</b> na wszystkie trzy trzymałaby locki w każdej, gdy czekają na siebie nawzajem: wolno i krucho."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Krok 2: zarezerwuj hotel",
         "text": [
-          "Dalej usługa hoteli rezerwuje dwie noce i też zatwierdza.",
+          "Dalej usługa hoteli rezerwuje dwie noce we własnej <b>transakcji lokalnej</b> i też zatwierdza.",
           "Dwa z trzech kroków są gotowe i oba są już zapisane w swoich bazach. Nie ma już czego „wycofać” w zwykłym sensie."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Krok 3 zawodzi: brak aut",
         "text": [
-          "Usługa aut odpowiada: wyprzedane. Podróż nie dojdzie do skutku, a podróżny już ma lot i hotel, z których nie skorzysta."
+          "Usługa aut odpowiada: wyprzedane. Podróż nie dojdzie do skutku, a podróżny już ma lot i hotel, z których nie skorzysta. To <b>częściowa awaria</b>."
         ],
         "subs": {
           "car": "0 aut na 3 maja"

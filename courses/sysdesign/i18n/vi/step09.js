@@ -382,7 +382,7 @@ Object.assign(FR_I18N.lessons, {
         "title": "Một chuyến đi, ba database",
         "text": [
           "Một du khách đặt chuyến đi $1,240: vé máy bay, khách sạn và xe thuê. Mỗi thứ là một service riêng với database riêng.",
-          "Không transaction đơn lẻ nào bao được cả ba, và giữ lock trên cả ba trong lúc chờ nhau thì chậm và mong manh."
+          "Một <b>distributed transaction</b> trên cả ba sẽ giữ lock ở từng nơi trong lúc chúng chờ nhau: chậm và mong manh."
         ],
         "metrics": [
           {
@@ -412,7 +412,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bước 2: đặt khách sạn",
         "text": [
-          "Tiếp theo, hotel service đặt hai đêm và cũng commit.",
+          "Tiếp theo, hotel service đặt hai đêm trong <b>local transaction</b> của riêng nó và cũng commit.",
           "Hai trên ba bước đã xong, và cả hai đã được ghi vào database của chúng. Không còn gì để \"rollback\" theo nghĩa thông thường."
         ],
         "subs": {
@@ -432,7 +432,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Bước 3 thất bại: hết xe",
         "text": [
-          "Car service trả lời: hết xe. Chuyến đi không thể diễn ra, vậy mà du khách đã giữ một vé máy bay và một khách sạn họ sẽ không dùng."
+          "Car service trả lời: hết xe. Chuyến đi không thể diễn ra, vậy mà du khách đã giữ một vé máy bay và một khách sạn họ sẽ không dùng. Đó là <b>lỗi một phần</b>."
         ],
         "subs": {
           "car": "0 xe ngày 3/5"
