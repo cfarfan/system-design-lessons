@@ -127,7 +127,7 @@ window.LESSONS.push({
   steps: [
     {
       title: '1M people, one button, 50k seats',
-      text: ['A stadium tour goes on sale at 10:00. One million fans press "Buy" in the same minute for 50,000 seats.', 'Sent straight to the booking service, that is a <b>thundering herd</b>: 500k requests a second, timeouts, and angry fans retrying.'],
+      text: ['A stadium tour goes on sale at 10:00. One million fans press "Buy" within the same two seconds for 50,000 seats.', 'Sent straight to the booking service, that is a <b>thundering herd</b>: 500k requests a second, timeouts, and angry fans retrying.'],
       focus: ['fans', 'api', 'f-a'],
       flows: [{ edge: 'f-a', label: 'buy', tone: 'bad', count: 5 }],
       states: { api: 'bad' },

@@ -240,7 +240,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1M mensen, één knop, 50k stoelen",
         "text": [
-          "Een stadiontour gaat om 10:00 in de verkoop. Een miljoen fans drukken in dezelfde minuut op \"Kopen\" voor 50.000 stoelen.",
+          "Een stadiontour gaat om 10:00 in de verkoop. Een miljoen fans drukken binnen dezelfde twee seconden op \"Kopen\" voor 50.000 stoelen.",
           "Rechtstreeks naar de boekingsservice is dat een <b>thundering herd</b>: 500k requests per seconde, timeouts, en boze fans die het opnieuw proberen."
         ],
         "metrics": [

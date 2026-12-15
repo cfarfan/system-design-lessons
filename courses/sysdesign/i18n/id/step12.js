@@ -240,7 +240,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1M orang, satu tombol, 50k kursi",
         "text": [
-          "Tur stadion mulai dijual pukul 10:00. Satu juta fans menekan \"Beli\" di menit yang sama untuk 50,000 kursi.",
+          "Tur stadion mulai dijual pukul 10:00. Satu juta fans menekan \"Beli\" dalam dua detik yang sama untuk 50,000 kursi.",
           "Dikirim langsung ke service booking, itulah <b>thundering herd</b>: 500k request per detik, timeout, dan fans marah yang terus retry."
         ],
         "metrics": [

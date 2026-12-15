@@ -240,7 +240,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1M persone, un pulsante, 50k posti",
         "text": [
-          "Alle 10:00 aprono le vendite di un tour negli stadi. Un milione di fan preme \"Compra\" nello stesso minuto per 50,000 posti.",
+          "Alle 10:00 aprono le vendite di un tour negli stadi. Un milione di fan preme \"Compra\" negli stessi due secondi per 50,000 posti.",
           "Mandato dritto al servizio prenotazioni, è un <b>thundering herd</b>: 500k richieste al secondo, timeout, e fan arrabbiati che riprovano."
         ],
         "metrics": [

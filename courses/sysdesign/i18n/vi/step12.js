@@ -240,7 +240,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1M người, một nút, 50k ghế",
         "text": [
-          "Một tour diễn sân vận động mở bán lúc 10:00. Một triệu fan bấm \"Mua\" trong cùng một phút cho 50,000 ghế.",
+          "Một tour diễn sân vận động mở bán lúc 10:00. Một triệu fan bấm \"Mua\" trong cùng hai giây cho 50,000 ghế.",
           "Gửi thẳng tới booking service, đó là một <b>thundering herd</b>: 500k request mỗi giây, timeout, và fan tức giận bấm lại."
         ],
         "metrics": [

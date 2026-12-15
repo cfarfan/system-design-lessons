@@ -240,7 +240,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1M kişi, bir buton, 50k koltuk",
         "text": [
-          "Bir stadyum turnesinin biletleri 10:00'da satışa çıkıyor. Bir milyon hayran aynı dakikada 50,000 koltuk için \"Satın al\"a basıyor.",
+          "Bir stadyum turnesinin biletleri 10:00'da satışa çıkıyor. Bir milyon hayran aynı iki saniye içinde 50,000 koltuk için \"Satın al\"a basıyor.",
           "Doğrudan rezervasyon servisine gönderilirse bu bir <b>thundering herd</b>'dür: saniyede 500k istek, timeout'lar ve retry yapan öfkeli hayranlar."
         ],
         "metrics": [

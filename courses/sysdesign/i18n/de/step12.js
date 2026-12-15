@@ -144,7 +144,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1 Mio. Menschen, ein Button, 50k Plätze",
         "text": [
-          "Eine Stadiontour geht um 10:00 in den Verkauf. Eine Million Fans drücken in derselben Minute auf „Kaufen“, für 50.000 Plätze.",
+          "Eine Stadiontour geht um 10:00 in den Verkauf. Eine Million Fans drücken innerhalb derselben zwei Sekunden auf „Kaufen“, für 50.000 Plätze.",
           "Direkt an den Buchungs-Service geschickt, ist das eine <b>Thundering Herd</b>: 500k Requests pro Sekunde, Timeouts und wütende Fans, die es erneut versuchen."
         ],
         "metrics": [

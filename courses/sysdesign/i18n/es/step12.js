@@ -146,7 +146,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1M de personas, un botón, 50k asientos",
         "text": [
-          "Una gira de estadios sale a la venta a las 10:00. Un millón de fans tocan \"Comprar\" en el mismo minuto por 50,000 asientos.",
+          "Una gira de estadios sale a la venta a las 10:00. Un millón de fans tocan \"Comprar\" en los mismos dos segundos por 50,000 asientos.",
           "Enviado directo al servicio de reservas, eso es una <b>thundering herd</b>: 500k requests por segundo, timeouts y fans enojados reintentando."
         ],
         "metrics": [

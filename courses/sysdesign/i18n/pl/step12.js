@@ -240,7 +240,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1 mln osób, jeden przycisk, 50 tys. miejsc",
         "text": [
-          "Trasa stadionowa wchodzi do sprzedaży o 10:00. Milion fanów klika „Kup” w tej samej minucie, a miejsc jest 50 000.",
+          "Trasa stadionowa wchodzi do sprzedaży o 10:00. Milion fanów klika „Kup” w ciągu tych samych dwóch sekund, a miejsc jest 50 000.",
           "Wysłane prosto do usługi rezerwacji to <b>thundering herd</b>: 500k żądań na sekundę, timeouty i wściekli fani, którzy ponawiają."
         ],
         "metrics": [

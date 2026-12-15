@@ -240,7 +240,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "1M de personnes, un bouton, 50k places",
         "text": [
-          "Une tournée des stades est mise en vente à 10:00. Un million de fans appuient sur « Acheter » dans la même minute pour 50 000 places.",
+          "Une tournée des stades est mise en vente à 10:00. Un million de fans appuient sur « Acheter » dans les mêmes deux secondes pour 50 000 places.",
           "Envoyé directement au service de réservation, c'est un <b>thundering herd</b> : 500k requêtes par seconde, des timeouts, et des fans furieux qui réessaient."
         ],
         "metrics": [
