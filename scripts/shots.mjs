@@ -21,7 +21,7 @@ const base = `file://${ROOT}/index.html${course ? `?course=${course}` : ''}`;
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const profile = mkdtempSync(join(tmpdir(), 'shots-'));
-const bin = ['/usr/bin/chromium', '/usr/bin/google-chrome-stable', '/usr/bin/google-chrome'].find(existsSync);
+const bin = ['/usr/bin/google-chrome-stable', '/usr/bin/google-chrome', '/opt/google/chrome/chrome', '/usr/bin/chromium'].find(existsSync);   // Chrome first; Chromium as a fallback
 const chrome = spawn(bin, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-first-run', '--no-default-browser-check',
   '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1440,1000', 'about:blank'], { stdio: 'ignore', detached: true });   // own process group: killed as a whole
 let done = false;
