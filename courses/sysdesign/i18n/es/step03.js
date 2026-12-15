@@ -188,7 +188,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "El leader no puede responder lecturas",
           "Así los followers no sumarían capacidad de lectura y el leader se saturaría",
-          "Las lecturas del leader siempre están viejas"
+          "Las lecturas en el leader verían escrituras sin confirmar"
         ],
         "why": "Los followers existen para compartir la carga de lectura; manda al leader solo las lecturas que deben ser frescas."
       }

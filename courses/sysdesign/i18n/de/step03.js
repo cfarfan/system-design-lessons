@@ -191,7 +191,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Der Leader kann keine Reads beantworten",
           "Dann brächten die Follower keine Lesekapazität und der Leader wäre überlastet",
-          "Reads vom Leader sind immer veraltet"
+          "Reads vom Leader würden nicht committete Writes sehen"
         ],
         "why": "Follower existieren, um die Leselast zu teilen; route nur die Reads an den Leader, die frisch sein müssen."
       }

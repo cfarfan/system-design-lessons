@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Leader tidak bisa menjawab read",
           "Follower jadi tak menambah kapasitas read dan leader akan kewalahan",
-          "Read dari leader selalu basi"
+          "Read dari leader akan melihat write yang belum di-commit"
         ],
         "why": "Follower ada untuk berbagi beban read; rutekan ke leader hanya read yang harus segar."
       }

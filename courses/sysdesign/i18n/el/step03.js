@@ -191,7 +191,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Ο leader δεν μπορεί να απαντά σε reads",
           "Τότε οι followers δεν θα πρόσθεταν χωρητικότητα και ο leader θα υπερφορτωνόταν",
-          "Τα reads από τον leader είναι πάντα stale"
+          "Τα reads από τον leader θα έβλεπαν writes που δεν έχουν γίνει commit"
         ],
         "why": "Οι followers υπάρχουν για να μοιράζονται το φορτίο των reads· στείλε στον leader μόνο τα reads που πρέπει να είναι φρέσκα."
       }

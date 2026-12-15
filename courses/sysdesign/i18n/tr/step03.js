@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Leader okumalara cevap veremez",
           "O zaman follower'lar okuma kapasitesi eklemez ve leader aşırı yüklenir",
-          "Leader okumaları her zaman bayattır"
+          "Leader'dan okumalar commit edilmemiş yazmaları görürdü"
         ],
         "why": "Follower'lar okuma yükünü paylaşmak için vardır; yalnızca taze olması gereken okumaları leader'a yönlendir."
       }

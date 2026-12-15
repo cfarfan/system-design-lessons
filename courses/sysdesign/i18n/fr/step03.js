@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Le leader ne peut pas répondre aux lectures",
           "Les followers n'ajouteraient alors aucune capacité de lecture et le leader serait surchargé",
-          "Les lectures sur le leader sont toujours périmées"
+          "Les lectures sur le leader verraient des écritures non validées"
         ],
         "why": "Les followers existent pour partager la charge de lecture ; n'envoyez au leader que les lectures qui doivent être fraîches."
       }

@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Leader không trả lời được lần đọc",
           "Khi đó follower không thêm khả năng đọc nào và leader sẽ quá tải",
-          "Đọc từ leader luôn bị cũ"
+          "Đọc từ leader sẽ thấy cả các lần ghi chưa commit"
         ],
         "why": "Follower tồn tại để chia tải đọc; chỉ định tuyến tới leader những lần đọc buộc phải mới."
       }

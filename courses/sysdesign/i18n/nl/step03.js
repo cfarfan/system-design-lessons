@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "De leader kan geen reads beantwoorden",
           "Dan voegen followers geen leescapaciteit toe en raakt de leader overbelast",
-          "Reads van de leader zijn altijd verouderd"
+          "Reads van de leader zouden niet-gecommitte writes zien"
         ],
         "why": "Followers bestaan om de leesload te delen; stuur alleen de reads die vers moeten zijn naar de leader."
       }

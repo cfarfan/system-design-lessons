@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Leader nie umie odpowiadać na odczyty",
           "Wtedy followery nie dodałyby pojemności odczytu, a leader byłby przeciążony",
-          "Odczyty z leadera są zawsze nieaktualne"
+          "Odczyty z leadera widziałyby niezatwierdzone zapisy"
         ],
         "why": "Followery istnieją po to, by dzielić obciążenie odczytów; do leadera kieruj tylko odczyty, które muszą być świeże."
       }

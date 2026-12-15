@@ -217,7 +217,7 @@ window.LESSONS.push({
       options: [
         'The leader cannot answer reads',
         'Then followers would add no read capacity and the leader would be overloaded',
-        'Leader reads are always stale',
+        'Reads on the leader would see uncommitted writes',
       ],
       answer: 1,
       why: 'Followers exist to share the read load; route only the reads that must be fresh to the leader.',

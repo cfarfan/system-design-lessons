@@ -314,7 +314,7 @@ Object.assign(FR_I18N.lessons, {
         "options": [
           "Il leader non può rispondere alle letture",
           "I follower non aggiungerebbero capacità di lettura e il leader sarebbe sovraccarico",
-          "Le letture dal leader sono sempre vecchie"
+          "Le letture dal leader vedrebbero scritture non ancora confermate"
         ],
         "why": "I follower esistono per condividere il carico di lettura; manda al leader solo le letture che devono essere fresche."
       }
