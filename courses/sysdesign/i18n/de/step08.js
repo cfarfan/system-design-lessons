@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Der alte Leader kommt zurück",
         "text": [
-          "A startet neu und glaubt noch, er führe Term 4. Seine erste Nachricht von B trägt Term 5. Ein höherer <b>Term</b> gewinnt immer, also tritt A zurück und wird Follower. Kein Split Brain."
+          "A startet neu und glaubt noch, er führe Term 4. Seine erste Nachricht von B trägt Term 5. Ein höherer <b>Term</b> gewinnt immer, also tritt A zurück und wird Follower. Kein <b>Split Brain</b> (zwei Knoten, die beide als Leader auftreten und Writes annehmen)."
         ],
         "takeaway": "Terms lassen einen veralteten Leader merken, dass er veraltet ist.",
         "subs": { "a": "Follower · Term 5" },

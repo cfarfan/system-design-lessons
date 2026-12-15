@@ -143,7 +143,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Stary leader wraca",
         "text": [
-          "A się restartuje, wciąż wierząc, że prowadzi term 4. Pierwsza wiadomość od B niesie term 5. Wyższy <b>term</b> zawsze wygrywa, więc A ustępuje i zostaje followerem. Żadnego split brain."
+          "A się restartuje, wciąż wierząc, że prowadzi term 4. Pierwsza wiadomość od B niesie term 5. Wyższy <b>term</b> zawsze wygrywa, więc A ustępuje i zostaje followerem. Żadnego <b>split brain</b> (dwóch węzłów naraz działających jako leader i przyjmujących zapisy)."
         ],
         "takeaway": "Termy pozwalają nieaktualnemu leaderowi dowiedzieć się, że jest nieaktualny.",
         "subs": {

@@ -143,7 +143,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O leader antigo volta",
         "text": [
-          "A reinicia, ainda achando que lidera o term 4. A primeira mensagem de B traz o term 5. Um <b>term</b> maior sempre vence, então A deixa o cargo e vira follower. Nada de split brain."
+          "A reinicia, ainda achando que lidera o term 4. A primeira mensagem de B traz o term 5. Um <b>term</b> maior sempre vence, então A deixa o cargo e vira follower. Nada de <b>split brain</b> (dois nós agindo ao mesmo tempo como leader e aceitando escritas)."
         ],
         "takeaway": "Os terms deixam um leader desatualizado descobrir que está desatualizado.",
         "subs": {

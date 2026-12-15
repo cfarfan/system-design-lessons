@@ -81,7 +81,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "El viejo leader vuelve",
         "text": [
-          "A reinicia, todavía creyendo que lidera el term 4. Su primer mensaje de B trae el term 5. Un <b>term</b> más alto siempre gana, así que A se retira y pasa a follower. Sin split brain."
+          "A reinicia, todavía creyendo que lidera el term 4. Su primer mensaje de B trae el term 5. Un <b>term</b> más alto siempre gana, así que A se retira y pasa a follower. Sin <b>split brain</b> (dos nodos actuando a la vez como leader y aceptando escrituras)."
         ],
         "takeaway": "Los terms le permiten a un leader viejo enterarse de que está viejo.",
         "subs": { "a": "follower · term 5" },

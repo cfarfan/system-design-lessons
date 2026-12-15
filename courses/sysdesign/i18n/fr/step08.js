@@ -143,7 +143,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "L'ancien leader revient",
         "text": [
-          "A redémarre, croyant toujours diriger le term 4. Son premier message de B porte le term 5. Un <b>term</b> plus élevé gagne toujours : A se retire et devient follower. Pas de split brain."
+          "A redémarre, croyant toujours diriger le term 4. Son premier message de B porte le term 5. Un <b>term</b> plus élevé gagne toujours : A se retire et devient follower. Pas de <b>split brain</b> (deux nœuds qui se prennent tous deux pour le leader et acceptent des écritures)."
         ],
         "takeaway": "Les terms permettent à un leader dépassé de s'en rendre compte.",
         "subs": {

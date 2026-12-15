@@ -143,7 +143,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Eski leader geri döner",
         "text": [
-          "A yeniden başlar ve hâlâ term 4'ü yönettiğine inanır. B'den gelen ilk mesajı term 5 taşır. Daha yüksek bir <b>term</b> her zaman kazanır, bu yüzden A geri çekilir ve follower olur. Split brain yok."
+          "A yeniden başlar ve hâlâ term 4'ü yönettiğine inanır. B'den gelen ilk mesajı term 5 taşır. Daha yüksek bir <b>term</b> her zaman kazanır, bu yüzden A geri çekilir ve follower olur. <b>Split brain</b> (iki node'un aynı anda leader gibi davranıp yazma kabul etmesi) yok."
         ],
         "takeaway": "Term'ler eskimiş bir leader'ın eskidiğini öğrenmesini sağlar.",
         "subs": {

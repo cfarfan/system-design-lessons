@@ -66,7 +66,7 @@ window.LESSONS.push({
     },
     {
       title: 'The old leader comes back',
-      text: ['A reboots, still believing it leads term 4. Its first message from B carries term 5. A higher <b>term</b> always wins, so A steps down and becomes a follower. No split brain.'],
+      text: ['A reboots, still believing it leads term 4. Its first message from B carries term 5. A higher <b>term</b> always wins, so A steps down and becomes a follower. No <b>split brain</b> (two nodes both acting as leader and accepting writes).'],
       focus: ['a', 'b', 'b-a'],
       flows: [{ edge: 'b-a', label: 'term 5', tone: 'good' }],
       states: { a: 'warn', b: 'good' },

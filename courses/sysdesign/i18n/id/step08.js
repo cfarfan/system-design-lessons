@@ -143,7 +143,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Leader lama kembali",
         "text": [
-          "A reboot, masih yakin ia memimpin term 4. Pesan pertama dari B membawa term 5. <b>Term</b> yang lebih tinggi selalu menang, jadi A mundur dan menjadi follower. Tak ada split brain."
+          "A reboot, masih yakin ia memimpin term 4. Pesan pertama dari B membawa term 5. <b>Term</b> yang lebih tinggi selalu menang, jadi A mundur dan menjadi follower. Tak ada <b>split brain</b> (dua node sama-sama bertindak sebagai leader dan menerima write)."
         ],
         "takeaway": "Term membuat leader basi sadar bahwa ia sudah basi.",
         "subs": {

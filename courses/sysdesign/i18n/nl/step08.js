@@ -143,7 +143,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "De oude leader komt terug",
         "text": [
-          "A start opnieuw op en denkt nog dat hij term 4 leidt. Zijn eerste bericht van B draagt term 5. Een hogere <b>term</b> wint altijd, dus A treedt terug en wordt follower. Geen split brain."
+          "A start opnieuw op en denkt nog dat hij term 4 leidt. Zijn eerste bericht van B draagt term 5. Een hogere <b>term</b> wint altijd, dus A treedt terug en wordt follower. Geen <b>split brain</b> (twee nodes die allebei als leader optreden en writes accepteren)."
         ],
         "takeaway": "Dankzij terms ontdekt een verouderde leader dat hij verouderd is.",
         "subs": {

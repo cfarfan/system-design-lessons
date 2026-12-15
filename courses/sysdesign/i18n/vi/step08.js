@@ -143,7 +143,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Leader cũ quay lại",
         "text": [
-          "A khởi động lại, vẫn tin mình lãnh đạo term 4. Tin nhắn đầu tiên nó nhận từ B mang term 5. <b>Term</b> cao hơn luôn thắng, nên A rút lui và thành follower. Không có split brain."
+          "A khởi động lại, vẫn tin mình lãnh đạo term 4. Tin nhắn đầu tiên nó nhận từ B mang term 5. <b>Term</b> cao hơn luôn thắng, nên A rút lui và thành follower. Không có <b>split brain</b> (hai node cùng làm leader và cùng nhận ghi)."
         ],
         "takeaway": "Term giúp một leader lỗi thời tự biết mình đã lỗi thời.",
         "subs": {
