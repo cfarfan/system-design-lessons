@@ -48,3 +48,15 @@ FR_I18N.courseUi["de"] = {   // Deutsch
   "land.steps.lede": "Geh der Reihe nach vor oder spring zu dem Baustein, den du in Interviews immer vergisst. Jede Lektion dauert etwa vier Minuten.",
   "land.credit": "Themen und Leselisten übernommen aus {roadmap} von DesignGurus.io (CC BY 4.0), neu gruppiert und umgeschrieben; nicht von DesignGurus.io unterstützt oder empfohlen. Lektionen und Diagramme sind eigene Werke.",
 };
+
+FR_I18N.courseUi["fr"] = {   // Français
+  "site.title": "{site} · Le system design en leçons animées",
+  "brand.sub": "Le system design, animé",
+  "roadmap.name": "Grokking System Design",
+  "land.kicker": "System design · {n} leçons animées",
+  "land.title": "Suivez la requête, puis concevez vous-même",
+  "land.lede": "Les briques de base de tout entretien de system design, du cache au consensus, puis les designs classiques qui les combinent. {steps} étapes, {n} schémas qui bougent, et un petit quiz après chaque leçon.",
+  "land.steps.title": "{n} étapes, d'un seul serveur jusqu'à Uber",
+  "land.steps.lede": "Suivez l'ordre, ou sautez directement à la brique que vous oubliez toujours en entretien. Chaque leçon prend environ quatre minutes.",
+  "land.credit": "Sujets et listes de lecture adaptés de {roadmap} par DesignGurus.io (CC BY 4.0), regroupés et réécrits ; non approuvé par DesignGurus.io. Les leçons et les schémas sont originaux.",
+};
