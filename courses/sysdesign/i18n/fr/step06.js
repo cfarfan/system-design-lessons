@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Les producteurs vont plus vite que les consommateurs",
         "text": [
-          "Chaque nuit, des boutiques partenaires envoient leurs catalogues : 3 000 articles par seconde. Les workers qui redimensionnent les photos et indexent les articles en gèrent 1 000/s.",
+          "Chaque nuit, des boutiques partenaires (les <b>producteurs</b>) envoient leurs catalogues : 3 000 articles par seconde. Les workers qui redimensionnent les photos et indexent les articles (les <b>consommateurs</b>) en gèrent 1 000/s.",
           "La file absorbe la différence, 2 000 articles de plus chaque seconde, et elle ne cesse de grossir."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Donner une limite à la file",
         "text": [
-          "Plafonnez la file à 100 000 articles, environ 200 Mo. C'est 100 secondes de travail pour les workers : assez pour lisser une rafale, assez petit pour ne jamais menacer la mémoire."
+          "Faites-en une <b>file bornée</b> : au plus 100 000 articles, environ 200 Mo. C'est 100 secondes de travail pour les workers : assez pour lisser une rafale, assez petit pour ne jamais menacer la mémoire."
         ],
         "subs": {
           "q": "max 100 000 articles"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Les producteurs ralentissent, rien ne casse",
         "text": [
-          "Les importeurs attendent 5 secondes et réessaient : leur débit réel tombe à ce que les workers peuvent prendre. L'envoi se termine plus tard, mais chaque article arrive et le broker reste en bonne santé."
+          "Les importeurs font un <b>backoff</b> : ils attendent 5 secondes et réessaient : leur débit réel tombe à ce que les workers peuvent prendre. L'envoi se termine plus tard, mais chaque article arrive et le broker reste en bonne santé."
         ],
         "takeaway": "La backpressure renvoie l'attente vers qui peut se la permettre : l'expéditeur.",
         "subs": {

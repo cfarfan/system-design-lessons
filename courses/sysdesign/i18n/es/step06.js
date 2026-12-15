@@ -122,7 +122,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Los productores le ganan a los consumidores",
         "text": [
-          "Cada noche, las tiendas asociadas suben sus catálogos: 3,000 ítems por segundo. Los workers que redimensionan fotos e indexan ítems procesan 1,000/s.",
+          "Cada noche, las tiendas asociadas (los <b>productores</b>) suben sus catálogos: 3,000 ítems por segundo. Los workers que redimensionan fotos e indexan ítems (los <b>consumidores</b>) procesan 1,000/s.",
           "La cola absorbe la diferencia, 2,000 ítems más por segundo, y no para de crecer."
         ],
         "subs": { "q": "2M en espera · crece" },
@@ -150,7 +150,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Ponle un límite a la cola",
         "text": [
-          "Limita la cola a 100,000 ítems, unos 200 MB. Son 100 segundos de trabajo para los workers: suficiente para suavizar una ráfaga, poco como para amenazar la memoria."
+          "Haz que sea una <b>cola acotada</b>: como máximo 100,000 ítems, unos 200 MB. Son 100 segundos de trabajo para los workers: suficiente para suavizar una ráfaga, poco como para amenazar la memoria."
         ],
         "subs": { "q": "máx. 100,000 ítems" },
         "metrics": [
@@ -174,7 +174,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Los productores frenan, nada se rompe",
         "text": [
-          "Los importadores esperan 5 segundos y reintentan, así su ritmo real baja a lo que pueden tomar los workers. La subida termina más tarde, pero llega cada ítem y el broker sigue sano."
+          "Los importadores aplican <b>backoff</b>: esperan 5 segundos y reintentan, así su ritmo real baja a lo que pueden tomar los workers. La subida termina más tarde, pero llega cada ítem y el broker sigue sano."
         ],
         "takeaway": "El backpressure devuelve la espera a quien puede permitírsela: el que envía.",
         "subs": { "imp": "frenados a 1,000/s", "q": "estable" },

@@ -102,7 +102,7 @@ window.LESSONS.push({
   steps: [
     {
       title: 'Producers outrun consumers',
-      text: ['Every night, partner shops upload their catalogs: 3,000 items per second. The workers that resize photos and index items manage 1,000/s.', 'The queue absorbs the difference, 2,000 more items every second, and it keeps growing.'],
+      text: ['Every night, partner shops (the <b>producers</b>) upload their catalogs: 3,000 items per second. The workers that resize photos and index items (the <b>consumers</b>) manage 1,000/s.', 'The queue absorbs the difference, 2,000 more items every second, and it keeps growing.'],
       focus: ['imp', 'api', 'q', 'wk', 'i-a', 'a-q', 'q-w'],
       flows: [{ edge: 'i-a', label: '3,000/s', tone: 'warn', count: 3 }, { edge: 'a-q', tone: 'warn', count: 3, delay: 0.5 }, { edge: 'q-w', label: '1,000/s', tone: 'good', duration: 2.0, delay: 1.0 }],
       states: { q: 'warn' },
@@ -121,7 +121,7 @@ window.LESSONS.push({
     },
     {
       title: 'Give the queue a limit',
-      text: ['Cap the queue at 100,000 items, about 200 MB. That is 100 seconds of work for the workers: enough to smooth a burst, small enough to never threaten memory.'],
+      text: ['Make it a <b>bounded queue</b>: at most 100,000 items, about 200 MB. That is 100 seconds of work for the workers: enough to smooth a burst, small enough to never threaten memory.'],
       focus: ['q', 'lim'],
       states: { q: 'good' },
       subs: { q: 'max 100,000 items' },
@@ -139,7 +139,7 @@ window.LESSONS.push({
     },
     {
       title: 'Producers slow down, nothing breaks',
-      text: ['The importers wait 5 seconds and retry, so their real rate drops to what the workers can take. The upload finishes later, but every item arrives and the broker stays healthy.'],
+      text: ['The importers <b>back off</b>: they wait 5 seconds and retry, so their real rate drops to what the workers can take. The upload finishes later, but every item arrives and the broker stays healthy.'],
       focus: ['imp', 'api', 'q', 'wk', 'i-a', 'a-q', 'q-w'],
       flows: [{ edge: 'i-a', label: '1,000/s', tone: 'good' }, { edge: 'a-q', tone: 'good', delay: 0.5 }, { edge: 'q-w', label: '1,000/s', tone: 'good', delay: 1.0, duration: 2.0 }],
       states: { imp: 'good', api: 'good', q: 'good', wk: 'good' },

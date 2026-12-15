@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer lebih cepat dari consumer",
         "text": [
-          "Setiap malam, toko mitra mengupload katalog mereka: 3,000 item per detik. Worker yang me-resize foto dan mengindeks item sanggup 1,000/s.",
+          "Setiap malam, toko mitra (para <b>producer</b>) mengupload katalog mereka: 3,000 item per detik. Worker yang me-resize foto dan mengindeks item (para <b>consumer</b>) sanggup 1,000/s.",
           "Queue menyerap selisihnya, 2,000 item tambahan setiap detik, dan terus membesar."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Beri queue sebuah batas",
         "text": [
-          "Batasi queue di 100,000 item, sekitar 200 MB. Itu 100 detik kerja untuk worker: cukup untuk meredam lonjakan, cukup kecil untuk tak pernah mengancam memori."
+          "Jadikan <b>bounded queue</b>: paling banyak 100,000 item, sekitar 200 MB. Itu 100 detik kerja untuk worker: cukup untuk meredam lonjakan, cukup kecil untuk tak pernah mengancam memori."
         ],
         "subs": {
           "q": "maks 100,000 item"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer melambat, tak ada yang rusak",
         "text": [
-          "Importer menunggu 5 detik lalu retry, jadi laju sebenarnya turun ke kemampuan worker. Upload selesai lebih lambat, tapi setiap item sampai dan broker tetap sehat."
+          "Importer melakukan <b>back off</b>: menunggu 5 detik lalu retry, jadi laju sebenarnya turun ke kemampuan worker. Upload selesai lebih lambat, tapi setiap item sampai dan broker tetap sehat."
         ],
         "takeaway": "Backpressure memindahkan penantian ke pihak yang sanggup menanggungnya: pengirim.",
         "subs": {

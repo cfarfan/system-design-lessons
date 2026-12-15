@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer'lar consumer'ları geçer",
         "text": [
-          "Her gece partner mağazalar kataloglarını yükler: saniyede 3,000 öğe. Fotoğrafları yeniden boyutlandıran ve öğeleri index'leyen worker'lar saniyede 1,000'e yetişir.",
+          "Her gece partner mağazalar (<b>producer</b>'lar) kataloglarını yükler: saniyede 3,000 öğe. Fotoğrafları yeniden boyutlandıran ve öğeleri index'leyen worker'lar (<b>consumer</b>'lar) saniyede 1,000'e yetişir.",
           "Kuyruk farkı emer, her saniye 2,000 öğe daha, ve büyümeye devam eder."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kuyruğa bir limit ver",
         "text": [
-          "Kuyruğu yaklaşık 200 MB olan 100,000 öğeyle sınırla. Bu, worker'lar için 100 saniyelik iştir: ani bir artışı yumuşatmaya yetecek kadar büyük, belleği asla tehdit etmeyecek kadar küçük."
+          "Onu bir <b>sınırlı kuyruk</b> yap: en fazla 100,000 öğe, yaklaşık 200 MB. Bu, worker'lar için 100 saniyelik iştir: ani bir artışı yumuşatmaya yetecek kadar büyük, belleği asla tehdit etmeyecek kadar küçük."
         ],
         "subs": {
           "q": "en fazla 100,000 öğe"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer'lar yavaşlar, hiçbir şey bozulmaz",
         "text": [
-          "Aktarıcılar 5 saniye bekler ve tekrar dener, böylece gerçek hızları worker'ların alabileceği seviyeye düşer. Yükleme daha geç biter, ama her öğe ulaşır ve broker sağlıklı kalır."
+          "Aktarıcılar <b>geri çekilir</b>: 5 saniye bekleyip tekrar dener, böylece gerçek hızları worker'ların alabileceği seviyeye düşer. Yükleme daha geç biter, ama her öğe ulaşır ve broker sağlıklı kalır."
         ],
         "takeaway": "Backpressure beklemeyi, buna gücü yetene geri taşır: gönderene.",
         "subs": {

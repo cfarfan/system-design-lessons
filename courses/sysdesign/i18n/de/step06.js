@@ -122,7 +122,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer überholen Consumer",
         "text": [
-          "Jede Nacht laden Partnershops ihre Kataloge hoch: 3.000 Artikel pro Sekunde. Die Worker, die Fotos skalieren und Artikel indizieren, schaffen 1.000/s.",
+          "Jede Nacht laden Partnershops (die <b>Producer</b>) ihre Kataloge hoch: 3.000 Artikel pro Sekunde. Die Worker, die Fotos skalieren und Artikel indizieren (die <b>Consumer</b>), schaffen 1.000/s.",
           "Die Queue fängt die Differenz ab, jede Sekunde 2.000 Artikel mehr, und sie wächst weiter."
         ],
         "subs": { "q": "2 Mio. warten · wächst" },
@@ -150,7 +150,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Gib der Queue ein Limit",
         "text": [
-          "Begrenze die Queue auf 100.000 Artikel, etwa 200 MB. Das sind 100 Sekunden Arbeit für die Worker: genug, um eine Spitze zu glätten, klein genug, um nie den Speicher zu gefährden."
+          "Mach daraus eine <b>Bounded Queue</b>: höchstens 100.000 Artikel, etwa 200 MB. Das sind 100 Sekunden Arbeit für die Worker: genug, um eine Spitze zu glätten, klein genug, um nie den Speicher zu gefährden."
         ],
         "subs": { "q": "max. 100.000 Artikel" },
         "metrics": [
@@ -174,7 +174,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer bremsen, nichts bricht",
         "text": [
-          "Die Importer warten 5 Sekunden und versuchen es erneut, also sinkt ihre echte Rate auf das, was die Worker schaffen. Der Upload endet später, aber jeder Artikel kommt an, und der Broker bleibt gesund."
+          "Die Importer machen <b>Backoff</b>: Sie warten 5 Sekunden und versuchen es erneut, also sinkt ihre echte Rate auf das, was die Worker schaffen. Der Upload endet später, aber jeder Artikel kommt an, und der Broker bleibt gesund."
         ],
         "takeaway": "Backpressure schiebt das Warten zurück zu dem, der es sich leisten kann: dem Sender.",
         "subs": { "imp": "gebremst auf 1.000/s", "q": "stabil" },

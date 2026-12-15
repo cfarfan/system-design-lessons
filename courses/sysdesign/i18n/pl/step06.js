@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producenci wyprzedzają konsumentów",
         "text": [
-          "Co noc sklepy partnerskie wgrywają swoje katalogi: 3000 pozycji na sekundę. Workery, które skalują zdjęcia i indeksują pozycje, dają radę 1000/s.",
+          "Co noc sklepy partnerskie (<b>producenci</b>) wgrywają swoje katalogi: 3000 pozycji na sekundę. Workery, które skalują zdjęcia i indeksują pozycje (<b>konsumenci</b>), dają radę 1000/s.",
           "Kolejka wchłania różnicę, 2000 pozycji więcej co sekundę, i dalej rośnie."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Daj kolejce limit",
         "text": [
-          "Ogranicz kolejkę do 100 000 pozycji, około 200 MB. To 100 sekund pracy dla workerów: dość, by wygładzić skok, i na tyle mało, by nigdy nie zagrozić pamięci."
+          "Zrób z niej <b>kolejkę ograniczoną</b>: najwyżej 100 000 pozycji, około 200 MB. To 100 sekund pracy dla workerów: dość, by wygładzić skok, i na tyle mało, by nigdy nie zagrozić pamięci."
         ],
         "subs": {
           "q": "max 100 000 pozycji"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producenci zwalniają, nic się nie psuje",
         "text": [
-          "Importery czekają 5 sekund i ponawiają, więc ich realne tempo spada do tego, co workery przyjmą. Upload kończy się później, ale każda pozycja dociera, a broker zostaje zdrowy."
+          "Importery robią <b>back-off</b>: czekają 5 sekund i ponawiają, więc ich realne tempo spada do tego, co workery przyjmą. Upload kończy się później, ale każda pozycja dociera, a broker zostaje zdrowy."
         ],
         "takeaway": "Backpressure przenosi czekanie na tego, kto może sobie na nie pozwolić: nadawcę.",
         "subs": {

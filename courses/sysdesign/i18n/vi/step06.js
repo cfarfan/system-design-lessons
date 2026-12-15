@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer chạy nhanh hơn consumer",
         "text": [
-          "Mỗi đêm, các shop đối tác upload catalog: 3,000 mục mỗi giây. Worker resize ảnh và index các mục chỉ làm được 1,000/s.",
+          "Mỗi đêm, các shop đối tác (<b>producer</b>) upload catalog: 3,000 mục mỗi giây. Worker resize ảnh và index các mục (<b>consumer</b>) chỉ làm được 1,000/s.",
           "Queue hấp thụ phần chênh lệch, thêm 2,000 mục mỗi giây, và cứ thế phình ra."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Cho queue một giới hạn",
         "text": [
-          "Giới hạn queue ở 100,000 mục, khoảng 200 MB. Đó là 100 giây việc cho worker: đủ để làm mượt một đợt bùng, đủ nhỏ để không bao giờ đe dọa bộ nhớ."
+          "Biến nó thành <b>bounded queue</b>: tối đa 100,000 mục, khoảng 200 MB. Đó là 100 giây việc cho worker: đủ để làm mượt một đợt bùng, đủ nhỏ để không bao giờ đe dọa bộ nhớ."
         ],
         "subs": {
           "q": "tối đa 100,000 mục"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producer chậm lại, không gì hỏng",
         "text": [
-          "Bộ import chờ 5 giây rồi thử lại, nên tốc độ thực của chúng giảm xuống mức worker theo kịp. Upload xong muộn hơn, nhưng mọi mục đều tới và broker vẫn khỏe."
+          "Bộ import <b>back off</b>: chờ 5 giây rồi thử lại, nên tốc độ thực của chúng giảm xuống mức worker theo kịp. Upload xong muộn hơn, nhưng mọi mục đều tới và broker vẫn khỏe."
         ],
         "takeaway": "Backpressure đẩy việc chờ về phía bên chịu được: người gửi.",
         "subs": {

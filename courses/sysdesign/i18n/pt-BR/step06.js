@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producers mais rápidos que consumers",
         "text": [
-          "Toda noite, lojas parceiras sobem seus catálogos: 3.000 itens por segundo. Os workers que redimensionam fotos e indexam itens dão conta de 1.000/s.",
+          "Toda noite, lojas parceiras (os <b>producers</b>) sobem seus catálogos: 3.000 itens por segundo. Os workers que redimensionam fotos e indexam itens (os <b>consumers</b>) dão conta de 1.000/s.",
           "A fila absorve a diferença, 2.000 itens a mais por segundo, e não para de crescer."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dê um limite à fila",
         "text": [
-          "Limite a fila a 100.000 itens, cerca de 200 MB. São 100 segundos de trabalho para os workers: o bastante para suavizar uma rajada, pequeno o bastante para nunca ameaçar a memória."
+          "Faça dela uma <b>fila limitada</b>: no máximo 100.000 itens, cerca de 200 MB. São 100 segundos de trabalho para os workers: o bastante para suavizar uma rajada, pequeno o bastante para nunca ameaçar a memória."
         ],
         "subs": {
           "q": "máx. 100.000 itens"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Os producers desaceleram, nada quebra",
         "text": [
-          "Os importadores esperam 5 segundos e tentam de novo, então a taxa real cai para o que os workers aguentam. O upload termina mais tarde, mas todo item chega e o broker fica saudável."
+          "Os importadores fazem <b>back off</b>: esperam 5 segundos e tentam de novo, então a taxa real cai para o que os workers aguentam. O upload termina mais tarde, mas todo item chega e o broker fica saudável."
         ],
         "takeaway": "Backpressure devolve a espera a quem pode pagar por ela: quem envia.",
         "subs": {

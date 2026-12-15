@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producers zijn sneller dan consumers",
         "text": [
-          "Elke nacht uploaden partnerwinkels hun catalogus: 3.000 items per seconde. De workers die foto's verkleinen en items indexeren halen 1.000/s.",
+          "Elke nacht uploaden partnerwinkels (de <b>producers</b>) hun catalogus: 3.000 items per seconde. De workers die foto's verkleinen en items indexeren (de <b>consumers</b>) halen 1.000/s.",
           "De queue vangt het verschil op, elke seconde 2.000 items meer, en blijft groeien."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Geef de queue een limiet",
         "text": [
-          "Begrens de queue op 100.000 items, zo'n 200 MB. Dat is 100 seconden werk voor de workers: genoeg om een piek glad te strijken, klein genoeg om het geheugen nooit te bedreigen."
+          "Maak er een <b>begrensde queue</b> van: hooguit 100.000 items, zo'n 200 MB. Dat is 100 seconden werk voor de workers: genoeg om een piek glad te strijken, klein genoeg om het geheugen nooit te bedreigen."
         ],
         "subs": {
           "q": "max 100.000 items"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Producers remmen af, niets breekt",
         "text": [
-          "De importers wachten 5 seconden en proberen opnieuw, dus hun echte tempo daalt naar wat de workers aankunnen. De upload is later klaar, maar elk item komt aan en de broker blijft gezond."
+          "De importers doen een <b>back-off</b>: ze wachten 5 seconden en proberen opnieuw, dus hun echte tempo daalt naar wat de workers aankunnen. De upload is later klaar, maar elk item komt aan en de broker blijft gezond."
         ],
         "takeaway": "Backpressure legt het wachten terug bij wie het zich kan veroorloven: de afzender.",
         "subs": {

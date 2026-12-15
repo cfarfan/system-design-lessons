@@ -210,7 +210,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "I producer superano i consumer",
         "text": [
-          "Ogni notte, i negozi partner caricano i loro cataloghi: 3,000 articoli al secondo. I worker che ridimensionano le foto e indicizzano gli articoli ne gestiscono 1,000/s.",
+          "Ogni notte, i negozi partner (i <b>producer</b>) caricano i loro cataloghi: 3,000 articoli al secondo. I worker che ridimensionano le foto e indicizzano gli articoli (i <b>consumer</b>) ne gestiscono 1,000/s.",
           "La coda assorbe la differenza, 2,000 articoli in più ogni secondo, e continua a crescere."
         ],
         "subs": {
@@ -263,7 +263,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Dai un limite alla coda",
         "text": [
-          "Limita la coda a 100,000 articoli, circa 200 MB. Sono 100 secondi di lavoro per i worker: abbastanza per attenuare un picco, abbastanza pochi da non minacciare mai la memoria."
+          "Rendila una <b>coda limitata</b>: al massimo 100,000 articoli, circa 200 MB. Sono 100 secondi di lavoro per i worker: abbastanza per attenuare un picco, abbastanza pochi da non minacciare mai la memoria."
         ],
         "subs": {
           "q": "max 100,000 articoli"
@@ -306,7 +306,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "I producer rallentano, niente si rompe",
         "text": [
-          "Gli importer aspettano 5 secondi e riprovano, quindi la loro velocità reale scende a quella che i worker reggono. Il caricamento finisce più tardi, ma ogni articolo arriva e il broker resta sano."
+          "Gli importer fanno <b>back off</b>: aspettano 5 secondi e riprovano, quindi la loro velocità reale scende a quella che i worker reggono. Il caricamento finisce più tardi, ma ogni articolo arriva e il broker resta sano."
         ],
         "takeaway": "La backpressure sposta l'attesa su chi se la può permettere: chi manda.",
         "subs": {
