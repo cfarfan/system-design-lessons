@@ -149,7 +149,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Veri türüne göre seç",
         "text": [
-          "CAP, tüm şirket için tek bir şalter değildir. Asla yanlış olmaması gereken bir bakiye tutarlılığı seçer; kısa süre yanlış olabilen bir sayaç erişilebilirliği seçer.",
+          "<b>CAP</b> (tutarlılık, erişilebilirlik, bölünme toleransı), tüm şirket için tek bir şalter değildir. Asla yanlış olmaması gereken bir bakiye tutarlılığı seçer; kısa süre yanlış olabilen bir sayaç erişilebilirliği seçer.",
           "Sor: bir bölünme sırasında hangisi daha çok acıtır, bir hata mı yoksa yanlış bir sayı mı?"
         ],
         "takeaway": "Bir partition sırasında ya tutarlılığı ya da erişilebilirliği korursun, ikisini birden değil."

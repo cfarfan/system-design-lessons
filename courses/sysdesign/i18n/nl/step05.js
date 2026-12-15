@@ -149,7 +149,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Kies per soort data",
         "text": [
-          "CAP is niet één schakelaar voor het hele bedrijf. Een saldo dat nooit fout mag zijn kiest consistentie; een teller die even mag afwijken kiest beschikbaarheid.",
+          "<b>CAP</b> (consistentie, beschikbaarheid, partitietolerantie) is niet één schakelaar voor het hele bedrijf. Een saldo dat nooit fout mag zijn kiest consistentie; een teller die even mag afwijken kiest beschikbaarheid.",
           "Vraag: wat doet meer pijn tijdens een split, een fout of een verkeerd getal?"
         ],
         "takeaway": "Tijdens een partitie houd je consistentie of beschikbaarheid, niet allebei."

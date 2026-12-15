@@ -149,7 +149,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Pilih per jenis data",
         "text": [
-          "CAP bukan satu saklar untuk seluruh perusahaan. Saldo yang tak boleh salah memilih konsistensi; counter yang boleh meleset sebentar memilih availability.",
+          "<b>CAP</b> (consistency, availability, partition tolerance) bukan satu saklar untuk seluruh perusahaan. Saldo yang tak boleh salah memilih konsistensi; counter yang boleh meleset sebentar memilih availability.",
           "Tanyakan: mana yang lebih menyakitkan saat terbelah, error atau angka yang salah?"
         ],
         "takeaway": "Saat partition, kamu menjaga konsistensi atau availability, bukan keduanya."

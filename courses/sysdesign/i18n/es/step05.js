@@ -85,7 +85,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Elige por tipo de dato",
         "text": [
-          "CAP no es un único interruptor para toda la empresa. Un saldo que nunca puede estar mal elige consistencia; un contador que puede desviarse un rato elige disponibilidad.",
+          "<b>CAP</b> (consistencia, disponibilidad, tolerancia a particiones) no es un único interruptor para toda la empresa. Un saldo que nunca puede estar mal elige consistencia; un contador que puede desviarse un rato elige disponibilidad.",
           "Pregúntate: durante una partición, ¿qué duele más, un error o un número equivocado?"
         ],
         "takeaway": "Durante una partición conservas consistencia o disponibilidad, no ambas."

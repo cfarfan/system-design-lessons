@@ -149,7 +149,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Wybieraj wg rodzaju danych",
         "text": [
-          "CAP to nie jeden przełącznik dla całej firmy. Saldo, które nigdy nie może być złe, wybiera spójność; licznik, który może chwilę się mylić, wybiera dostępność.",
+          "<b>CAP</b> (spójność, dostępność, odporność na partycje) to nie jeden przełącznik dla całej firmy. Saldo, które nigdy nie może być złe, wybiera spójność; licznik, który może chwilę się mylić, wybiera dostępność.",
           "Zapytaj: co boli bardziej podczas podziału, błąd czy zła liczba?"
         ],
         "takeaway": "Podczas partycji zachowujesz spójność albo dostępność, nie obie."

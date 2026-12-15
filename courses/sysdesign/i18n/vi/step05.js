@@ -149,7 +149,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Chọn theo loại dữ liệu",
         "text": [
-          "CAP không phải một công tắc cho cả công ty. Số dư không bao giờ được sai thì chọn consistency; bộ đếm có thể lệch chốc lát thì chọn availability.",
+          "<b>CAP</b> (consistency, availability, partition tolerance) không phải một công tắc cho cả công ty. Số dư không bao giờ được sai thì chọn consistency; bộ đếm có thể lệch chốc lát thì chọn availability.",
           "Hãy hỏi: khi bị chia cắt, cái nào đau hơn, một lỗi hay một con số sai?"
         ],
         "takeaway": "Khi có partition, bạn giữ được consistency hoặc availability, không phải cả hai."

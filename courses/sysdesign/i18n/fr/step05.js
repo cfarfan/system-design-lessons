@@ -149,7 +149,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Choisir par type de donnée",
         "text": [
-          "CAP n'est pas un interrupteur unique pour toute l'entreprise. Un solde qui ne doit jamais être faux choisit la cohérence ; un compteur qui peut être brièvement faux choisit la disponibilité.",
+          "<b>CAP</b> (cohérence, disponibilité, tolérance aux partitions) n'est pas un interrupteur unique pour toute l'entreprise. Un solde qui ne doit jamais être faux choisit la cohérence ; un compteur qui peut être brièvement faux choisit la disponibilité.",
           "Demandez-vous : qu'est-ce qui fait le plus mal pendant une coupure, une erreur ou un mauvais chiffre ?"
         ],
         "takeaway": "Pendant une partition, vous gardez la cohérence ou la disponibilité, pas les deux."

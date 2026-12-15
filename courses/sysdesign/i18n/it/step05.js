@@ -149,7 +149,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Scegli per tipo di dato",
         "text": [
-          "CAP non è un unico interruttore per tutta l'azienda. Un saldo che non deve mai sbagliare sceglie la consistenza; un contatore che può essere sbagliato per poco sceglie la disponibilità.",
+          "<b>CAP</b> (consistenza, disponibilità, tolleranza alle partizioni) non è un unico interruttore per tutta l'azienda. Un saldo che non deve mai sbagliare sceglie la consistenza; un contatore che può essere sbagliato per poco sceglie la disponibilità.",
           "Chiediti: cosa fa più male durante una divisione, un errore o un numero sbagliato?"
         ],
         "takeaway": "Durante una partition tieni la consistenza o la disponibilità, non entrambe."

@@ -69,7 +69,7 @@ window.LESSONS.push({
     },
     {
       title: 'Choose per kind of data',
-      text: ['CAP is not one switch for the whole company. A balance that must never go wrong picks consistency; a counter that can be briefly off picks availability.', 'Ask: what hurts more during a split, an error or a wrong number?'],
+      text: ['<b>CAP</b> (Consistency, Availability, Partition tolerance) is not one switch for the whole company. A balance that must never go wrong picks consistency; a counter that can be briefly off picks availability.', 'Ask: what hurts more during a split, an error or a wrong number?'],
       focus: ['rule', 'east', 'west'],
       takeaway: 'During a partition you keep consistency or availability, not both.',
     },

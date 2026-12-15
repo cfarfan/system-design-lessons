@@ -82,7 +82,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Je nach Datenart wählen",
         "text": [
-          "CAP ist kein Schalter für die ganze Firma. Ein Saldo, der nie falsch sein darf, wählt Konsistenz; ein Zähler, der kurz danebenliegen darf, wählt Verfügbarkeit.",
+          "<b>CAP</b> (Konsistenz, Verfügbarkeit, Partitionstoleranz) ist kein Schalter für die ganze Firma. Ein Saldo, der nie falsch sein darf, wählt Konsistenz; ein Zähler, der kurz danebenliegen darf, wählt Verfügbarkeit.",
           "Frag: Was schmerzt während einer Teilung mehr, ein Fehler oder eine falsche Zahl?"
         ],
         "takeaway": "Während einer Partition behältst du Konsistenz oder Verfügbarkeit, nicht beides."
