@@ -292,7 +292,7 @@ Object.assign(FR_I18N.lessons, {
           }
         ],
         "flows": [
-          "2 300/с"
+          "2 300/⁠с"
         ]
       },
       {

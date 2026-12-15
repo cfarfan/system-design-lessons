@@ -31,7 +31,7 @@ Object.assign(FR_I18N.lessons, {
       "t8": { "label": "" },
       "t9": { "label": "" },
       "rule": {
-        "label": "Сплеск ≤ 10 · середнє ≤ 5/с",
+        "label": "Сплеск ≤ 10 · середнє ≤ 5/⁠с",
         "sub": "розмір відра · поповнення"
       }
     },
@@ -58,7 +58,7 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Поповнення",
-            "value": "5/с"
+            "value": "5/⁠с"
           }
         ]
       },
@@ -155,13 +155,13 @@ Object.assign(FR_I18N.lessons, {
           },
           {
             "label": "Постійно",
-            "value": "5/с"
+            "value": "5/⁠с"
           }
         ],
         "flows": [
-          "5/с",
+          "5/⁠с",
           null,
-          "+5/с"
+          "+5/⁠с"
         ]
       }
     ],

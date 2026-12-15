@@ -60,9 +60,9 @@ Object.assign(FR_I18N.lessons, {
         ],
         "subs": {
           "lb": "round-robin",
-          "s1": "300/с · CPU 40%",
-          "s2": "300/с · CPU 40%",
-          "s3": "300/с · CPU 40%"
+          "s1": "300/⁠с · CPU 40%",
+          "s2": "300/⁠с · CPU 40%",
+          "s3": "300/⁠с · CPU 40%"
         },
         "metrics": [
           {
