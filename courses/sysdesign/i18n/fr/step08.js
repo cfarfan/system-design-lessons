@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Le worker 1 se réveille et écrase",
         "text": [
-          "La pause du worker 1 se termine. De son point de vue, aucun temps n'a passé, donc il finit son écriture. Le stockage l'accepte et la version du worker 2 est perdue. Le verrou seul ne pouvait pas arrêter un client qui ignorait l'avoir perdu."
+          "La pause du worker 1 se termine. De son point de vue, aucun temps n'a passé, donc il finit son écriture. Le stockage l'accepte et écrase la version du worker 2 : une <b>mise à jour perdue</b>. Le verrou seul ne pouvait pas arrêter un client qui ignorait l'avoir perdu."
         ],
         "takeaway": "Un bail peut expirer pendant que son détenteur est en pause, et le détenteur ne le saura pas.",
         "subs": {
@@ -327,7 +327,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "L'écriture périmée est rejetée",
         "text": [
-          "Le worker 1 se réveille et écrit avec le token 33. Le stockage a déjà vu 34, donc 33 est plus ancien : rejeté. La version du worker 2 est sauve, et le worker 1 apprend qu'il a perdu le verrou."
+          "Le worker 1 se réveille et écrit avec le token 33. Le stockage a déjà vu 34, donc 33 est un <b>token périmé</b> : rejeté. La version du worker 2 est sauve, et le worker 1 apprend qu'il a perdu le verrou."
         ],
         "takeaway": "C'est le stockage, pas le client, qui fait respecter le verrou : rejeter tout token inférieur au plus haut vu.",
         "metrics": [

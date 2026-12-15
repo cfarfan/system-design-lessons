@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Worker 1 się budzi i nadpisuje",
         "text": [
-          "Pauza Workera 1 się kończy. Z jego perspektywy nie minął żaden czas, więc kończy swój zapis. Magazyn go przyjmuje i wersja Workera 2 przepada. Sam lock nie mógł zatrzymać klienta, który nie wiedział, że go stracił."
+          "Pauza Workera 1 się kończy. Z jego perspektywy nie minął żaden czas, więc kończy swój zapis. Magazyn go przyjmuje i nadpisuje wersję Workera 2: to <b>utracona aktualizacja</b>. Sam lock nie mógł zatrzymać klienta, który nie wiedział, że go stracił."
         ],
         "takeaway": "Lease może wygasnąć, gdy jego właściciel jest wstrzymany, a właściciel się o tym nie dowie.",
         "subs": {
@@ -327,7 +327,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Nieaktualny zapis się odbija",
         "text": [
-          "Worker 1 się budzi i pisze z tokenem 33. Magazyn widział już 34, więc 33 jest starszy: odrzucony. Wersja Workera 2 jest bezpieczna, a Worker 1 dowiaduje się, że stracił lock."
+          "Worker 1 się budzi i pisze z tokenem 33. Magazyn widział już 34, więc 33 to <b>przestarzały token</b>: odrzucony. Wersja Workera 2 jest bezpieczna, a Worker 1 dowiaduje się, że stracił lock."
         ],
         "takeaway": "To magazyn, nie klient, egzekwuje lock: odrzuca każdy token niższy niż najwyższy widziany.",
         "metrics": [

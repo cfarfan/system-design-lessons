@@ -142,7 +142,7 @@ window.LESSONS.push({
     },
     {
       title: 'Worker 1 wakes up and overwrites',
-      text: ['Worker 1\'s pause ends. From its point of view no time passed, so it finishes its write. Storage accepts it and Worker 2\'s version is lost. The lock alone could not stop a client that did not know it had lost it.'],
+      text: ['Worker 1\'s pause ends. From its point of view no time passed, so it finishes its write. Storage accepts it, overwriting Worker 2\'s version: a <b>lost update</b>. The lock alone could not stop a client that did not know it had lost it.'],
       focus: ['w1', 'st', 'w1-s'],
       flows: [{ edge: 'w1-s', label: 'stale write', tone: 'bad' }],
       states: { w1: 'bad', st: 'bad' },
@@ -161,7 +161,7 @@ window.LESSONS.push({
     },
     {
       title: 'The stale write bounces',
-      text: ['Worker 1 wakes and writes with token 33. Storage has already seen 34, so 33 is older: rejected. Worker 2\'s version is safe, and Worker 1 learns it lost the lock.'],
+      text: ['Worker 1 wakes and writes with token 33. Storage has already seen 34, so 33 is a <b>stale token</b>: rejected. Worker 2\'s version is safe, and Worker 1 learns it lost the lock.'],
       focus: ['w1', 'st', 'w1-s'],
       flows: [{ edge: 'w1-s', label: 'write #33', tone: 'warn' }, { edge: 'w1-s', label: 'rejected', tone: 'bad', reverse: true, delay: 1.0 }],
       states: { w1: 'bad', st: 'good' },

@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Worker 1 uyanır ve üzerine yazar",
         "text": [
-          "Worker 1'in duraklaması biter. Onun gözünden hiç zaman geçmedi, bu yüzden yazmasını tamamlar. Depo onu kabul eder ve Worker 2'nin sürümü kaybolur. Lock tek başına, onu kaybettiğini bilmeyen bir client'ı durduramadı."
+          "Worker 1'in duraklaması biter. Onun gözünden hiç zaman geçmedi, bu yüzden yazmasını tamamlar. Depo onu kabul eder ve Worker 2'nin sürümünün üstüne yazar: bir <b>kayıp güncelleme</b>. Lock tek başına, onu kaybettiğini bilmeyen bir client'ı durduramadı."
         ],
         "takeaway": "Bir lease, sahibi duraklamışken dolabilir ve sahibi bunu bilmez.",
         "subs": {
@@ -327,7 +327,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Eskimiş yazma geri döner",
         "text": [
-          "Worker 1 uyanır ve token 33 ile yazar. Depo 34'ü zaten görmüştür, yani 33 daha eskidir: reddedilir. Worker 2'nin sürümü güvende ve Worker 1 lock'u kaybettiğini öğrenir."
+          "Worker 1 uyanır ve token 33 ile yazar. Depo 34'ü zaten görmüştür, yani 33 <b>bayat bir token</b>: reddedilir. Worker 2'nin sürümü güvende ve Worker 1 lock'u kaybettiğini öğrenir."
         ],
         "takeaway": "Lock'u client değil depo uygular: görülen en yüksekten düşük her token'ı reddet.",
         "metrics": [

@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Worker 1 wordt wakker en overschrijft",
         "text": [
-          "De pauze van Worker 1 eindigt. Vanuit zijn standpunt is er geen tijd verstreken, dus maakt hij zijn write af. De storage accepteert die en de versie van Worker 2 is weg. De lock alleen kon een client die niet wist dat hij hem kwijt was niet tegenhouden."
+          "De pauze van Worker 1 eindigt. Vanuit zijn standpunt is er geen tijd verstreken, dus maakt hij zijn write af. De storage accepteert die en overschrijft de versie van Worker 2: een <b>lost update</b>. De lock alleen kon een client die niet wist dat hij hem kwijt was niet tegenhouden."
         ],
         "takeaway": "Een lease kan verlopen terwijl de houder gepauzeerd is, en de houder weet het niet.",
         "subs": {
@@ -327,7 +327,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "De verouderde write ketst af",
         "text": [
-          "Worker 1 wordt wakker en schrijft met token 33. De storage heeft 34 al gezien, dus 33 is ouder: geweigerd. De versie van Worker 2 is veilig, en Worker 1 leert dat hij de lock kwijt is."
+          "Worker 1 wordt wakker en schrijft met token 33. De storage heeft 34 al gezien, dus 33 is een <b>verouderd token</b>: geweigerd. De versie van Worker 2 is veilig, en Worker 1 leert dat hij de lock kwijt is."
         ],
         "takeaway": "De storage, niet de client, dwingt de lock af: weiger elk token lager dan het hoogste dat je zag.",
         "metrics": [

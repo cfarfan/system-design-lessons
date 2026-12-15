@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "O worker 1 acorda e sobrescreve",
         "text": [
-          "A pausa do worker 1 acaba. Do ponto de vista dele, nenhum tempo passou, então ele termina a escrita. O storage aceita e a versão do worker 2 se perde. O lock sozinho não conseguiu parar um cliente que não sabia que o tinha perdido."
+          "A pausa do worker 1 acaba. Do ponto de vista dele, nenhum tempo passou, então ele termina a escrita. O storage aceita e sobrescreve a versão do worker 2: uma <b>atualização perdida</b>. O lock sozinho não conseguiu parar um cliente que não sabia que o tinha perdido."
         ],
         "takeaway": "Um lease pode expirar enquanto o dono está pausado, e o dono não vai saber.",
         "subs": {
@@ -327,7 +327,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "A escrita velha é recusada",
         "text": [
-          "O worker 1 acorda e escreve com o token 33. O storage já viu 34, então 33 é mais antigo: recusado. A versão do worker 2 está a salvo, e o worker 1 descobre que perdeu o lock."
+          "O worker 1 acorda e escreve com o token 33. O storage já viu 34, então 33 é um <b>token velho</b>: recusado. A versão do worker 2 está a salvo, e o worker 1 descobre que perdeu o lock."
         ],
         "takeaway": "O storage, não o cliente, garante o lock: recuse qualquer token menor que o maior já visto.",
         "metrics": [

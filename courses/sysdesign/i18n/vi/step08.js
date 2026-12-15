@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Worker 1 tỉnh dậy và ghi đè",
         "text": [
-          "Lần dừng của Worker 1 kết thúc. Theo góc nhìn của nó chưa có giây nào trôi qua, nên nó ghi nốt. Storage nhận, và bản của Worker 2 bị mất. Riêng lock không chặn được một client không biết mình đã mất lock."
+          "Lần dừng của Worker 1 kết thúc. Theo góc nhìn của nó chưa có giây nào trôi qua, nên nó ghi nốt. Storage nhận và ghi đè bản của Worker 2: một <b>lost update</b>. Riêng lock không chặn được một client không biết mình đã mất lock."
         ],
         "takeaway": "Lease có thể hết hạn trong lúc người giữ đang bị dừng, và người giữ sẽ không biết.",
         "subs": {
@@ -327,7 +327,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Lần ghi lỗi thời bị dội lại",
         "text": [
-          "Worker 1 tỉnh dậy và ghi với token 33. Storage đã thấy 34, nên 33 là cũ hơn: bị từ chối. Bản của Worker 2 an toàn, và Worker 1 biết mình đã mất lock."
+          "Worker 1 tỉnh dậy và ghi với token 33. Storage đã thấy 34, nên 33 là <b>token cũ</b>: bị từ chối. Bản của Worker 2 an toàn, và Worker 1 biết mình đã mất lock."
         ],
         "takeaway": "Storage, không phải client, thực thi lock: từ chối mọi token thấp hơn token cao nhất đã thấy.",
         "metrics": [

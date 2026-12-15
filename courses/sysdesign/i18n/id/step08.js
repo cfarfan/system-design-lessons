@@ -281,7 +281,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Worker 1 bangun dan menimpa",
         "text": [
-          "Pause Worker 1 berakhir. Dari sudut pandangnya tak ada waktu yang berlalu, jadi ia menyelesaikan write-nya. Storage menerimanya dan versi Worker 2 hilang. Lock saja tak bisa menghentikan client yang tak tahu ia sudah kehilangan lock."
+          "Pause Worker 1 berakhir. Dari sudut pandangnya tak ada waktu yang berlalu, jadi ia menyelesaikan write-nya. Storage menerimanya dan menimpa versi Worker 2: sebuah <b>lost update</b>. Lock saja tak bisa menghentikan client yang tak tahu ia sudah kehilangan lock."
         ],
         "takeaway": "Lease bisa kedaluwarsa saat pemegangnya sedang pause, dan pemegangnya tak akan tahu.",
         "subs": {
@@ -327,7 +327,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Write basi terpental",
         "text": [
-          "Worker 1 bangun dan menulis dengan token 33. Storage sudah melihat 34, jadi 33 lebih lama: ditolak. Versi Worker 2 aman, dan Worker 1 tahu bahwa ia kehilangan lock."
+          "Worker 1 bangun dan menulis dengan token 33. Storage sudah melihat 34, jadi 33 adalah <b>token basi</b>: ditolak. Versi Worker 2 aman, dan Worker 1 tahu bahwa ia kehilangan lock."
         ],
         "takeaway": "Storage, bukan client, yang menegakkan lock: tolak token apa pun yang lebih rendah dari yang tertinggi.",
         "metrics": [

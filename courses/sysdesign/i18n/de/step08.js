@@ -165,7 +165,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Worker 1 wacht auf und überschreibt",
         "text": [
-          "Die Pause von Worker 1 endet. Aus seiner Sicht ist keine Zeit vergangen, also beendet er seinen Write. Der Speicher nimmt ihn an, und die Version von Worker 2 ist verloren. Der Lock allein konnte einen Client nicht stoppen, der nicht wusste, dass er ihn verloren hatte."
+          "Die Pause von Worker 1 endet. Aus seiner Sicht ist keine Zeit vergangen, also beendet er seinen Write. Der Speicher nimmt ihn an und überschreibt die Version von Worker 2: ein <b>Lost Update</b>. Der Lock allein konnte einen Client nicht stoppen, der nicht wusste, dass er ihn verloren hatte."
         ],
         "takeaway": "Eine Lease kann ablaufen, während ihr Inhaber pausiert, und der Inhaber merkt es nicht.",
         "subs": { "w1": "wach, „hat“ noch Lock", "st": "von W1 überschrieben" },
@@ -192,7 +192,7 @@ Object.assign(FR_I18N.lessons, {
       {
         "title": "Der veraltete Write prallt ab",
         "text": [
-          "Worker 1 wacht auf und schreibt mit Token 33. Der Speicher hat schon 34 gesehen, also ist 33 älter: abgelehnt. Die Version von Worker 2 ist sicher, und Worker 1 erfährt, dass er den Lock verloren hat."
+          "Worker 1 wacht auf und schreibt mit Token 33. Der Speicher hat schon 34 gesehen, also ist 33 ein <b>veralteter Token</b>: abgelehnt. Die Version von Worker 2 ist sicher, und Worker 1 erfährt, dass er den Lock verloren hat."
         ],
         "takeaway": "Der Speicher, nicht der Client, setzt den Lock durch: Lehne jedes Token unter dem höchsten gesehenen ab.",
         "metrics": [
