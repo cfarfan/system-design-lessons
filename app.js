@@ -670,9 +670,19 @@
   }
   function go(l, i) { if (i >= 0 && i < l.steps.length) location.hash = `#/l/${l.id}/${i + 1}`; }
 
+  // Quiz options are shown in a fixed shuffled order per question (seeded by lesson id and question number), so the
+  // right answer is not always in the same place. Same order on every visit and in every language; data-k keeps the
+  // original index, so `answer` and translations are unchanged.
+  function optionOrder(seed, n) {
+    let h = 2166136261;
+    for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+    const a = [...Array(n).keys()];
+    for (let i = n - 1; i > 0; i--) { h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0; const j = h % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
   function afterLesson(l, prev, next) {
     const q = (l.quiz || []).map((qq, n) => `<div class="quiz" data-n="${n}"><h3>${esc(t('quiz.check', { q: qq.q }))}</h3>
-      <ol>${qq.options.map((o, k) => `<li><button class="opt" type="button" data-k="${k}">${esc(o)}</button></li>`).join('')}</ol>
+      <ol>${optionOrder(l.id + '#' + n, qq.options.length).map(k => `<li><button class="opt" type="button" data-k="${k}">${esc(qq.options[k])}</button></li>`).join('')}</ol>
       <div class="why" hidden></div></div>`).join('');
     const more = (l.readMore || []).length ? `<div class="more"><h2>${esc(t('more.title'))}</h2>${t('more.note') ? `<p class="lede" style="font-size:13px">${esc(t('more.note'))}</p>` : ''}<ul>${l.readMore.map(r =>
       `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></li>`).join('')}</ul></div>` : '';
