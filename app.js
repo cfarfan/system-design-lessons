@@ -768,6 +768,7 @@
     progress = {}; store.set(KEY.progress, progress); localStorage.removeItem(KEY.read); localStorage.removeItem(KEY.last); route();
   };
   $('#siteName').textContent = SITE.name;
+  if (SITE.home) $('.brand').href = SITE.home;   // the site name goes to the hub, the landing for every course
   $('#navToggle').onclick = () => $('#sidebar').classList.toggle('open');
   // static text in index.html: data-i18n="key" sets the text, data-i18n-attr="attr:key;attr:key" sets attributes
   document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
