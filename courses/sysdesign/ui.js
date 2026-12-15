@@ -96,3 +96,15 @@ FR_I18N.courseUi["pl"] = {   // Polski
   "land.steps.lede": "Idź po kolei albo skocz do klocka, o którym zawsze zapominasz na rozmowach. Każda lekcja zajmuje około czterech minut.",
   "land.credit": "Tematy i listy lektur zaadaptowane z {roadmap} od DesignGurus.io (CC BY 4.0), przegrupowane i napisane na nowo; bez poparcia ze strony DesignGurus.io. Lekcje i diagramy są oryginalne.",
 };
+
+FR_I18N.courseUi["id"] = {   // Bahasa Indonesia
+  "site.title": "{site} · System Design dalam Pelajaran Animasi",
+  "brand.sub": "System design, beranimasi",
+  "roadmap.name": "Grokking System Design",
+  "land.kicker": "System design · {n} pelajaran animasi",
+  "land.title": "Lihat request-nya berjalan, lalu desain sendiri",
+  "land.lede": "Building block dari setiap wawancara system design, dari cache sampai konsensus, lalu desain klasik yang menggabungkannya. {steps} langkah, {n} diagram yang bergerak, dan cek singkat setelah setiap pelajaran.",
+  "land.steps.title": "{n} langkah, dari satu server sampai Uber",
+  "land.steps.lede": "Ikuti berurutan, atau lompat ke block yang selalu kamu lupakan saat wawancara. Setiap pelajaran butuh sekitar empat menit.",
+  "land.credit": "Topik dan daftar bacaan diadaptasi dari {roadmap} oleh DesignGurus.io (CC BY 4.0), dikelompokkan ulang dan ditulis ulang; tidak didukung (endorsed) oleh DesignGurus.io. Pelajaran dan diagram adalah karya orisinal.",
+};
