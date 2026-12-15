@@ -8,7 +8,7 @@
 window.COURSE = {
   id: 'sysdesign',
   stepFiles: 13,                                  // lessons/step00.js .. step12.js
-  translations: ['es', 'pt-BR', 'de', 'fr', 'it', 'nl', 'pl', 'tr', 'id'],                               // folders in i18n/; other languages fall back to English text
+  translations: ['es', 'pt-BR', 'de', 'fr', 'it', 'nl', 'pl', 'tr', 'id', 'vi'],                               // folders in i18n/; other languages fall back to English text
   color: '#7ee2a8',                               // the course's color: course home stripe, sidebar mark, its card on the hub
   stepIcons: ['target', 'memory', 'split', 'database', 'layers', 'scale', 'queue', 'shield', 'vote', 'file', 'zap', 'network', 'car'],
 };

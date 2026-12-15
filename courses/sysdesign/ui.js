@@ -120,3 +120,15 @@ FR_I18N.courseUi["tr"] = {   // Türkçe
   "land.steps.lede": "Sırayla git ya da mülakatlarda hep unuttuğun bloğa atla. Her ders yaklaşık dört dakika sürer.",
   "land.credit": "Konular ve okuma listeleri, DesignGurus.io'nun {roadmap} kaynağından (CC BY 4.0) uyarlanmış, yeniden gruplanmış ve yeniden yazılmıştır; DesignGurus.io tarafından onaylanmamıştır. Dersler ve diyagramlar özgündür.",
 };
+
+FR_I18N.courseUi["vi"] = {   // Tiếng Việt
+  "site.title": "{site} · System Design qua các bài học động",
+  "brand.sub": "System design, có hoạt hình",
+  "roadmap.name": "Grokking System Design",
+  "land.kicker": "System design · {n} bài học động",
+  "land.title": "Xem request di chuyển, rồi tự mình thiết kế",
+  "land.lede": "Các khối cơ bản của mọi buổi phỏng vấn system design, từ cache tới consensus, rồi các thiết kế kinh điển kết hợp chúng. {steps} bước, {n} sơ đồ chuyển động, và một bài kiểm tra nhanh sau mỗi bài học.",
+  "land.steps.title": "{n} bước, từ một server tới Uber",
+  "land.steps.lede": "Học theo thứ tự, hoặc nhảy tới khối bạn hay quên khi phỏng vấn. Mỗi bài học mất khoảng bốn phút.",
+  "land.credit": "Chủ đề và danh sách đọc phỏng theo {roadmap} của DesignGurus.io (CC BY 4.0), đã sắp xếp lại và viết lại; không được DesignGurus.io xác nhận hay bảo trợ. Bài học và sơ đồ là nội dung gốc.",
+};
