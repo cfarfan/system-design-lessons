@@ -60,3 +60,15 @@ FR_I18N.courseUi["fr"] = {   // Français
   "land.steps.lede": "Suivez l'ordre, ou sautez directement à la brique que vous oubliez toujours en entretien. Chaque leçon prend environ quatre minutes.",
   "land.credit": "Sujets et listes de lecture adaptés de {roadmap} par DesignGurus.io (CC BY 4.0), regroupés et réécrits ; non approuvé par DesignGurus.io. Les leçons et les schémas sont originaux.",
 };
+
+FR_I18N.courseUi["it"] = {   // Italiano
+  "site.title": "{site} · System Design in lezioni animate",
+  "brand.sub": "System design, animato",
+  "roadmap.name": "Grokking System Design",
+  "land.kicker": "System design · {n} lezioni animate",
+  "land.title": "Guarda la richiesta viaggiare, poi progettala tu",
+  "land.lede": "I building block di ogni colloquio di system design, dalle cache al consenso, poi i design classici che li combinano. {steps} passi, {n} diagrammi che si muovono, e una verifica veloce dopo ogni lezione.",
+  "land.steps.title": "{n} passi, da un server a Uber",
+  "land.steps.lede": "Segui l'ordine, o salta al blocco che dimentichi sempre ai colloqui. Ogni lezione dura circa quattro minuti.",
+  "land.credit": "Argomenti e letture adattati da {roadmap} di DesignGurus.io (CC BY 4.0), riorganizzati e riscritti; non approvato da DesignGurus.io. Lezioni e diagrammi sono originali.",
+};
