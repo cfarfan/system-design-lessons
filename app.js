@@ -171,7 +171,16 @@
     { k: 'display', form: 'report-display.yml', tag: 'Display' },
     { k: 'other', form: 'report-other.yml', tag: 'Report' },
   ];
-  const reportRow = () => SITE.issues ? `<p class="report-row"><button type="button" class="report-open">${esc(t('report.link'))}</button></p>` : '';
+  const reportRow = () => '';
+  if (SITE.issues && !document.querySelector('.report-fab')) {
+    const fab = document.createElement('button');
+    fab.type = 'button';
+    fab.className = 'report-fab report-open';
+    fab.setAttribute('aria-label', t('report.link'));
+    fab.title = t('report.link');
+    fab.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg><span>${esc(t('report.link'))}</span>`;
+    document.body.appendChild(fab);
+  }
   function reportWhere() {                       // what the maintainer needs to find the spot: ids, not translated titles
     const h = location.hash.replace(/^#\/?/, '').split('/');
     if (h[0] === 'l' && current) return `${C.id} · step ${current.l.step} · lesson ${current.l.id} · lesson step ${current.i + 1}`;

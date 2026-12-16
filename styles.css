@@ -279,6 +279,14 @@ h2 { font-size: 19px; margin: 28px 0 10px; letter-spacing: -.01em; }
   text-decoration: underline; text-underline-offset: 3px; }
 .report-open:hover { color: var(--accent); }
 .course-foot .report-row { margin: 10px 0 0; }
+.report-fab { position: fixed; right: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 15px; font: 700 13px/1 var(--sans); color: var(--ink); background: var(--panel); border: 2px solid var(--ink);
+  border-radius: 999px; box-shadow: 4px 5px 0 var(--ink); cursor: pointer; text-decoration: none;
+  transition: transform .12s, box-shadow .12s, background-color .12s, color .12s; }
+.report-fab svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.report-fab:hover { background: var(--accent); color: #fff; transform: translate(-2px, -2px); box-shadow: 6px 7px 0 var(--ink); }
+.report-fab:active { transform: translate(2px, 3px); box-shadow: 2px 2px 0 var(--ink); }
+@media (max-width: 640px) { .report-fab { padding: 11px; right: 14px; bottom: 14px; } .report-fab span { display: none; } }
 .report-dlg { width: min(520px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--panel); color: var(--ink); padding: 22px 24px; box-shadow: var(--shadow); }
 .report-dlg::backdrop { background: rgb(0 0 0 / .35); }
